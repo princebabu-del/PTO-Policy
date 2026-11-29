@@ -117,6 +117,20 @@ button,input,select{font:inherit;color:inherit}
 .grouphead{padding:20px 0 4px;margin:0;border-top:1px solid var(--line);font-size:20px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
 .grouphead:first-child{border-top:0;padding-top:12px}
 .grouphead + .row{border-top:0}
+/* V1 (data-v="5"): the editor's sections, settings and their labels carry their own names —
+   section.section, div.setting, div.setting-label > label.setting-title — so what the shared .card / .row / .lab
+   above gave them is given again here, at the same low weight */
+:where(body[data-v="5"]) .section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:32px}
+@media (max-width:560px){:where(body[data-v="5"]) .section{padding:20px}}
+:where(body[data-v="5"] #v5-panels) .setting{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0;align-items:start}
+:where(body[data-v="5"] #v5-panels) .setting.top{align-items:start}
+:where(body[data-v="5"]) #v5-panels .setting + .setting{border-top:1px solid var(--line)}
+:where(body[data-v="5"] #v5-panels) .setting-label{font-size:16px;font-weight:600;line-height:1.35;color:var(--ink)}
+:where(body[data-v="5"] #v5-panels) .setting-label .desc{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:5px;line-height:1.45}
+:where(body[data-v="5"]) .grouphead + .setting{border-top:0}
+:where(body[data-v="5"]) .more > .setting:first-child{border-top:0}
+:where(body[data-v="5"] #v5-panels) .setting-label:empty + .ctl{margin-top:-4px}
+:where(body[data-v="5"]) .setting-title{font:inherit;color:inherit}
 /* policy details in the header — stacked label-over-field, name + category side by side, tenure full width */
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:20px 24px 18px;
   border-bottom:1px solid var(--line)}
@@ -1873,14 +1887,14 @@ body[data-v="5"] .dmtab[aria-selected="true"]{color:#2970FF;border-bottom-color:
 body[data-v="5"] .dmcount{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:99px;
   background:#ECEFF2;font-size:14px;font-weight:600;line-height:1.15;color:#394553}
 /* the body no longer opens with the name block, so its first visible item sits flush (tier tabs) or 24px down (cards) */
-body[data-v="5"] #v5-drawer .dbody > .tabs{margin-top:0}
+body[data-v="5"] #v5-drawer .editor__body > .tabs{margin-top:0}
 body[data-v="5"].no-tiers5 #v5-panels{margin-top:24px}
 /* with no tier tabs above, the summary's top lines up with the first card's, at rest and while it sticks */
-body[data-v="5"].no-tiers5 #v5-sumrail{margin-top:24px;top:24px}
+body[data-v="5"].no-tiers5 .editor__aside{margin-top:24px;top:24px}
 /* Assigned Employees: everything that belongs to Policy Settings steps aside */
 body[data-v="5"] #v5-drawer.emp-view .dbody > .tabs,
 body[data-v="5"] #v5-drawer.emp-view #v5-panels,
-body[data-v="5"] #v5-drawer.emp-view #v5-sumrail{display:none}
+body[data-v="5"] #v5-drawer.emp-view .editor__aside{display:none}
 /* the employees card: header with Add, then the table */
 /* New Leave Policy (and Upload, which reuses it) has no Employees card: they are assigned from the category's table.
    Its markup stays for the scripts that use it; hidden, it also drops out of the section steps */
@@ -2001,14 +2015,14 @@ body[data-v="5"] .dmempty p{margin:0;font-size:14px;color:var(--muted)}
   body[data-v="5"] #v5-drawer{max-width:calc(100% - 70px)}
   body[data-v="5"] #v5-drawer .dclose{right:calc(100% + 12px)}
   body[data-v="5"] #v5-drawer .dmeta{padding:12px 8px 0}
-  body[data-v="5"].no-tiers5 #v5-panels,body[data-v="5"] .dbody > .empcard{margin-top:16px}
+  body[data-v="5"].no-tiers5 #v5-panels,body[data-v="5"] .editor__body > .empcard{margin-top:16px}
 }
 #v5-panels > [role="tabpanel"]{display:flex;flex-direction:column;gap:12px}
 /* 12-column grid: 24px side margin (the .dbody padding), 16px gutter; settings 9 cols, summary 3 */
 body[data-v="5"] .dbody{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-items:start}
 body[data-v="5"] .dbody > .details,body[data-v="5"] .dbody > .tabs{grid-column:1/-1}
-body[data-v="5"] .dbody > #v5-panels{grid-column:1/span 9}
-body[data-v="5"] .dbody > #v5-sumrail{grid-column:10/span 3}
+body[data-v="5"] .editor__body > #v5-panels{grid-column:1/span 9}
+body[data-v="5"] .editor__body > .editor__aside{grid-column:10/span 3}
 body[data-v="5"] .dbody > .details{background:var(--card);margin:0 -24px;padding:20px 24px 18px}
 body[data-v="5"] .dbody > .tabs{position:sticky;top:0;z-index:4;align-self:start;overflow:visible;flex-wrap:wrap;
   background:var(--card);margin:-14px -24px 0;padding:0 24px;
@@ -2026,20 +2040,20 @@ body[data-v="5"] .dbody > .tabs .tab[aria-selected="true"] .tag{color:var(--blue
 @media (max-width:560px){body[data-v="5"] .dbody > .tabs{margin:-14px -16px 0;padding:0 16px}}
 body[data-v="5"] #v5-panels{margin-top:calc(24px - 14px)}
 @media (max-width:560px){body[data-v="5"] #v5-panels{margin-top:calc(16px - 14px)}}
-body[data-v="5"] #v5-panels .row{padding:0}
-body[data-v="5"] #v5-panels .lab{font-size:14px;font-weight:600}
-body[data-v="5"] #v5-panels .lab .desc{font-size:12px;font-weight:500;color:var(--muted);margin-top:4px;max-width:62ch}
-body[data-v="5"] .lab,body[data-v="5"] .details .lab{margin-bottom:8px}
-body[data-v="5"] .lab .desc{margin-top:4px}
-body[data-v="5"] .row{gap:0}
-body[data-v="5"] .lab:empty + .ctl{margin-top:0}
+body[data-v="5"] #v5-panels .setting{padding:0}
+body[data-v="5"] #v5-panels .setting-label{font-size:14px;font-weight:600}
+body[data-v="5"] #v5-panels .setting-label .desc{font-size:12px;font-weight:500;color:var(--muted);margin-top:4px;max-width:62ch}
+body[data-v="5"] #v5-panels .setting-label,body[data-v="5"] .details .setting-label{margin-bottom:8px}
+body[data-v="5"] #v5-panels .setting-label .desc{margin-top:4px}
+body[data-v="5"] #v5-panels .setting{gap:0}
+body[data-v="5"] #v5-panels .setting-label:empty + .ctl{margin-top:0}
 body[data-v="5"] #v5-panels .opt .lbl,body[data-v="5"] #v5-panels .cbline .lbl{font-size:14px;font-weight:500}
 body[data-v="5"] #v5-panels .opt .help,body[data-v="5"] #v5-panels .cbline .help{font-size:13.5px;font-weight:400;color:var(--muted)}
 body[data-v="5"] #v5-panels .grouphead{font-size:17px;padding:0;border-bottom:0}
 body[data-v="5"] #v5-panels .gdesc{font-size:12px;font-weight:500;line-height:1.45;color:var(--muted);margin-top:4px;max-width:none}
 body[data-v="5"] #v5-panels .fieldnote,body[data-v="5"] #v5-panels .err{font-size:13px}
 /* "Select an option." reads like the footer's "Fill all required fields." */
-body[data-v="5"] #v5-panels .row[data-q="eolOutcome"] .opts > .err{margin:0;font-size:14px;font-weight:500;line-height:20px}
+body[data-v="5"] #v5-panels .setting[data-q="eolOutcome"] .opts > .err{margin:0;font-size:14px;font-weight:500;line-height:20px}
 body[data-v="5"] #v5-panels .subq{font-size:14px;font-weight:500;color:#344054}
 /* Figma 688:18854 — a 44px icon button, sitting right after the row's 44px field; its name is a hover tooltip */
 body[data-v="5"] #v5-panels .rmbtn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;
@@ -2085,8 +2099,9 @@ body[data-v="5"] #v5-panels .pickcombo[data-pick="eolExp"],
 body[data-v="5"] #v5-panels .pickcombo[data-pick="eolNeg"],
 body[data-v="5"] #v5-panels .pickcombo[data-pick="termAccrual"]{width:240px}
 /* a setting's own dropdown is as wide as Category's (320px); one nested under an option keeps its width above */
-body[data-v="5"] #v5-panels .row > .ctl .pickcombo:not(:is(.indent,.nestopt) .pickcombo){width:320px}
-body[data-v="5"] #v5-panels .mdcombo{display:inline-block;width:168px;max-width:100%}
+body[data-v="5"] #v5-panels .setting > .ctl .pickcombo:not(:is(.indent,.nestopt) .pickcombo){width:320px}
+/* a month-and-day (calendar) field: 200px */
+body[data-v="5"] #v5-panels .mdcombo{display:inline-block;width:200px;max-width:100%}
 body[data-v="5"] #v5-panels .mdmenu{min-width:0;left:0;right:auto;width:252px;padding:10px}
 body[data-v="5"] #v5-panels .mdhead{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 2px 8px}
 body[data-v="5"] #v5-panels .mdmonth{font-size:14px;font-weight:600;color:#101828}
@@ -2158,12 +2173,12 @@ body[data-v="5"] #v5-panels .mscombo .menu-item .label b{flex:1;min-width:0;font
 body[data-v="5"] #v5-panels .mscombo .menu-item[aria-selected="true"] .label b{font-weight:600}
 body[data-v="5"] #v5-panels .mscombo .menu-item .tick{flex:none;font-size:15px;color:var(--blue);visibility:hidden}
 body[data-v="5"] #v5-panels .mscombo .menu-item[aria-selected="true"] .tick{visibility:visible}
-body[data-v="5"] #v5-panels .row[data-q] .indent{margin-left:8px;padding-left:17px;
+body[data-v="5"] #v5-panels .setting[data-q] .indent{margin-left:8px;padding-left:17px;
   border-left-width:2px;border-left-style:solid;border-left-color:#EAECF0}
 /* proration forecasting (Figma 776:34139): View / Hide Proration Forecasting, then the forecast in a white card under it */
 /* Prorate leave: 12px between the checkbox, the basis picker and View Proration Forecasting */
-body[data-v="5"] #v5-panels .row[data-q="prorate"] .opts,
-body[data-v="5"] #v5-panels .row[data-q="prorate"] .indent[data-when="prorate"]{gap:12px}
+body[data-v="5"] #v5-panels .setting[data-q="prorate"] .opts,
+body[data-v="5"] #v5-panels .setting[data-q="prorate"] .indent[data-when="prorate"]{gap:12px}
 /* radio groups: 12px between options; a group nested under an option sits 4px below it (the 12px gap pulled up 8px)
    and opens with 12px of its own, with 12px between its rows */
 body[data-v="5"] #v5-drawer .opts{gap:12px}
@@ -2251,7 +2266,7 @@ body[data-v="5"] .selcombo .menu{right:auto;min-width:100%;width:max-content;max
 body[data-v="5"] .selcombo .menu-list{max-height:none;overflow:visible;scrollbar-gutter:auto}
 body[data-v="5"] .selcombo .menu-item .label{font-size:14px;line-height:1.4;font-weight:500;white-space:nowrap}
 /* an option's secondary text (reference/single-select): 12/18 medium, tertiary, 2px under its first line */
-body[data-v="5"] .selcombo .menu-item .label .od{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:18px;color:#667085}
+body[data-v="5"] .selcombo .menu-item .label .od{display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:20px;color:#667085}
 body[data-v="5"] .emfilters .selcombo{display:block;width:100%}
 body[data-v="5"] #v5-panels .sentence,body[data-v="5"] #v5-panels .sentence .unit{color:#101828}
 body[data-v="5"] input.text,
@@ -2317,41 +2332,42 @@ body[data-v="5"] .pickfield .chev,
 body[data-v="5"] .menu-search svg{width:20px;height:20px;flex:none}
 body[data-v="5"] .pickfield .chev.ph,
 body[data-v="5"] .menu-search .ph{font-size:20px;width:auto;height:auto}
-body[data-v="5"] .details .lab,body[data-v="5"] #v5-panels .lab{font-size:14px;font-weight:600}
-body[data-v="5"] #v5-panels .grouphead,body[data-v="5"] #v5-panels .row{margin:0}
-body[data-v="5"] #v5-panels .row{
+body[data-v="5"] .details .setting-label,body[data-v="5"] #v5-panels .setting-label{font-size:14px;font-weight:600}
+body[data-v="5"] #v5-panels .grouphead,body[data-v="5"] #v5-panels .setting{margin:0}
+body[data-v="5"] #v5-panels .setting{
   grid-template-columns:240px minmax(0,1fr);
   gap:0 40px;
   padding:0;
 }
-body[data-v="5"] #v5-panels .row + .row{border-top:0;padding-top:0}
-body[data-v="5"] #v5-panels .row > .lab{margin-bottom:0;padding-top:1px}
-body[data-v="5"] #v5-panels .lab .desc{max-width:none}
-body[data-v="5"] #v5-panels .row > .ctl{grid-column:2}
-body[data-v="5"] #v5-panels .lab:empty + .ctl{margin-top:0}
-@media (max-width:820px){body[data-v="5"] #v5-panels .row{grid-template-columns:minmax(0,1fr);gap:0}}
-@media (max-width:820px){body[data-v="5"] #v5-panels .row > .ctl{grid-column:1}}
-@media (max-width:820px){body[data-v="5"] #v5-panels .row > .lab{margin-bottom:8px}}
+body[data-v="5"] #v5-panels .setting + .setting{border-top:0;padding-top:0}
+body[data-v="5"] #v5-panels .setting > .setting-label{margin-bottom:0;padding-top:1px}
+body[data-v="5"] #v5-panels .setting-label .desc{max-width:none}
+body[data-v="5"] #v5-panels .setting > .ctl{grid-column:2}
+body[data-v="5"] #v5-panels .setting-label:empty + .ctl{margin-top:0}
+@media (max-width:820px){body[data-v="5"] #v5-panels .setting{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (max-width:820px){body[data-v="5"] #v5-panels .setting > .ctl{grid-column:1}}
+@media (max-width:820px){body[data-v="5"] #v5-panels .setting > .setting-label{margin-bottom:8px}}
 body[data-v="5"] #v5-panels .more{display:flex;flex-direction:column;gap:32px;padding-top:32px;margin-top:0}
 body[data-v="5"] #v5-panels .addwrap{padding:0;border-top:0}
 body[data-v="5"] #v5-panels .addbtn{padding:4px 0}
-body[data-v="5"] #v5-panels .card{transition:box-shadow .2s ease;scroll-margin-top:72px}
+body[data-v="5"] #v5-panels .section{transition:box-shadow .2s ease;scroll-margin-top:72px}
 /* settings cards share the summary card's border (Figma Gray/200) */
-body[data-v="5"] #v5-panels .card{border-color:#EAECF0}
+body[data-v="5"] #v5-panels .section{border-color:#EAECF0}
 /* the highlight lands at once on click and only fades on the way out */
-body[data-v="5"] #v5-panels .card.flash{transition:none;box-shadow:0 0 0 2px var(--blue),0 14px 30px -26px rgba(11,20,32,.35)}
+body[data-v="5"] #v5-panels .section.flash{transition:none;box-shadow:0 0 0 2px var(--blue),0 14px 30px -26px rgba(11,20,32,.35)}
 /* ---- summary card (Figma 700:18955): tinted header, borderless sections, 16px checks ---- */
 /* Figma 700:18955: a blue frame round the header, the list on a white inset */
-body[data-v="5"] :is(#v5-sumrail,#v5-vacSumRail) .sumcard{padding:1px;border:0;border-radius:8px;box-shadow:none;background:#D1E0FF}
-body[data-v="5"] :is(#v5-sumrail,#v5-vacSumRail) .sumhd{background:none;padding:12px 16px;border-bottom:0}
-body[data-v="5"] :is(#v5-sumrail,#v5-vacSumRail) .sumhd h3{font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.48px;color:#344054}
+/* the summary card (div.summary): a 1px blue frame round the white summary */
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) .editor__aside .summary{padding:1px;border:0;border-radius:8px;box-shadow:none;background:#D1E0FF;overflow:hidden}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) .editor__aside .sumhd{background:none;padding:12px 16px;border-bottom:0}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) .editor__aside .sumhd h3{font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.48px;color:#344054}
 /* caution under the summary (Figma 725:22935): what editing a policy later does */
-body[data-v="5"] .v5caution{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px;border:1px solid #FEDF89;border-radius:8px;
+body[data-v="5"] .caution{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px;border:1px solid #FEDF89;border-radius:8px;
   background:#FFFAEB;color:#344054}
 body[data-v="5"] .v5cautionhd{display:flex;align-items:flex-start;gap:8px}
 body[data-v="5"] .v5cautionhd img{flex:none;display:block;margin-top:2px}
 body[data-v="5"] .v5cautionhd p{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px}
-body[data-v="5"] .v5caution ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;
+body[data-v="5"] .caution ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;
   font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0;list-style:disc}
 body[data-v="5"] :is(#v5-sumBody,#v5-vacSumBody){display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;border-radius:8px}
 body[data-v="5"] :is(#v5-sumBody,#v5-vacSumBody):empty{display:none}
@@ -2359,37 +2375,43 @@ body[data-v="5"] :is(#v5-sumBody,#v5-vacSumBody) .sumline{grid-template-columns:
   font-size:14px;font-weight:400;line-height:1.4;letter-spacing:.14px;color:#344054}
 body[data-v="5"] :is(#v5-sumBody,#v5-vacSumBody) .sumline b{color:#344054;font-weight:600}
 body[data-v="5"] :is(#v5-sumBody,#v5-vacSumBody) .sline-ic{display:block;width:16px;height:16px;margin-top:2px}
-@media (max-width:1240px){body[data-v="5"] .dbody > #v5-panels,body[data-v="5"] .dbody > #v5-sumrail{grid-column:1/-1}}
+@media (max-width:1240px){body[data-v="5"] .editor__body > #v5-panels,body[data-v="5"] .editor__body > .editor__aside{grid-column:1/-1}}
 /* ---- V5 page (Figma 7757:20995): the editor fills the window, no scrim or slide-in ---- */
 body[data-v="5"] #v5-drawer.drawer{left:0;width:auto;max-width:none;transform:none;transition:none;box-shadow:none;background:#F2F4F7}
 /* sub header (Figma 7757:21023): Exit | title on the left, Create on the right */
-body[data-v="5"] .v5bar{flex:none;display:flex;align-items:center;gap:16px;min-height:75px;padding:16px 32px;background:var(--card);border-bottom:1px solid #EAECF0}
+body[data-v="5"] .editor__header{flex:none;display:flex;align-items:center;gap:16px;min-height:75px;padding:16px 32px;background:var(--card);border-bottom:1px solid #EAECF0}
 body[data-v="5"] .v5exit{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;
   font-size:16px;font-weight:600;color:#344054}
 body[data-v="5"] .v5exit:hover{color:#101828}
 body[data-v="5"] .v5rule{flex:none;width:1px;height:28px;background:#EAECF0}
-body[data-v="5"] .v5bar h1{font-size:20px;font-weight:600;line-height:1.2;color:#101828;white-space:nowrap}
-body[data-v="5"] .v5bar .msg{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--muted)}
-body[data-v="5"] .v5bar .msg.bad{color:var(--danger)}
-body[data-v="5"] .v5bar .msg.good{color:var(--green)}
-body[data-v="5"] .v5bar .btn{height:43px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600}
-body[data-v="5"] .v5bar .btn:not(.primary){border-color:#D0D5DD;color:#344054}
+body[data-v="5"] .editor__header h1{font-size:20px;font-weight:600;line-height:1.2;color:#101828;white-space:nowrap}
+body[data-v="5"] .editor__header .msg{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--muted)}
+body[data-v="5"] .editor__header .msg.bad{color:var(--danger)}
+body[data-v="5"] .editor__header .msg.good{color:var(--green)}
+body[data-v="5"] .editor__header .btn{height:43px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600}
+body[data-v="5"] .editor__header .btn:not(.primary){border-color:#D0D5DD;color:#344054}
 body[data-v="5"] .v5create{background:#2970FF;border-color:#2970FF}
 body[data-v="5"] .v5create:hover{background:#155EEF;border-color:#155EEF}
 
 /* body (Figma 7757:21031): the setup area scrolls */
 body[data-v="5"] .v5main{flex:1;min-height:0;display:flex}
+/* the editor: one body under its header, which scrolls (what .v5main + .dbody did, in one) */
+body[data-v="5"] #v5-drawer .editor__body{min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
 /* steps | cards | summary: the cards grow to 900px; the three are centred as one group */
-body[data-v="5"] #v5-drawer .dbody{flex:1;min-width:0;display:grid;grid-template-columns:240px minmax(0,1200px) 320px;justify-content:center;
-  column-gap:16px;row-gap:0;align-items:start;padding:0 32px 48px;background:#F2F4F7}
+body[data-v="5"] #v5-drawer .editor__body{flex:1;min-width:0;display:grid;grid-template-columns:240px minmax(0,1200px) 320px;justify-content:center;
+  column-gap:16px;row-gap:0;align-items:start;padding:24px 32px 40px;background:#F2F4F7}
 
 /* section steps (Figma 7757:21033): 48px rows, the current one on white */
 /* the 24px top inset is padding on both columns, not on the body, so steps and the first card share a top edge
    and the steps keep it while pinned */
 /* Figma 737:23140: 4px between steps, 8 × 12 padding, the current one on white */
-body[data-v="5"] .v5steps{position:sticky;top:0;padding-top:24px;display:flex;flex-direction:column;gap:4px}
+/* the body's 24px top padding sets the columns down; the steps and the summary stick at top:0, which already keeps
+   them inside that padding (a sticky offset is measured from inside the scrolling body's padding, so 24px here would double it) */
+body[data-v="5"] .editor__nav{position:sticky;top:0;padding-top:0;display:flex;flex-direction:column;gap:0}
+/* the right column (aside.editor__aside): the summary and caution; each page places and pins it */
+body[data-v="5"] .editor__aside{min-width:0;align-self:start}
 body[data-v="5"] .v5step{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:0;border-radius:8px;
-  background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.07px;color:#344054}
+  background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.07px;color:#344054}
 body[data-v="5"] .v5lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] .v5step:hover{background:rgba(255,255,255,.6)}
 body[data-v="5"] .v5step.on{background:var(--card)}
@@ -2398,65 +2420,73 @@ body[data-v="5"] .v5num{flex:none;display:grid;place-items:center;width:20px;hei
 body[data-v="5"] .v5step.on .v5num{border-color:#2970FF;color:#2970FF}
 
 /* section cards (Figma 7757:21037): 16px corners, 32px in, numbered headings to match the steps */
-body[data-v="5"] .v5center{min-width:0;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+body[data-v="5"] .editor__main{min-width:0;padding-top:0;display:flex;flex-direction:column;gap:12px}
 /* question-led (from the old V4): every setting is asked as a question; as in V1 the question sits left
    and its answer right, stacking once the cards are too narrow for both */
-body[data-v="5"] #v5-panels .row > .lab{font-size:14px;font-weight:600;line-height:1.4;color:#101828;text-wrap:balance}
+/* a setting's title (left column) is secondary text; section titles stay primary */
+body[data-v="5"] #v5-panels .setting > .setting-label{font-size:14px;font-weight:600;line-height:1.4;color:#344054;text-wrap:balance}
 /* a setting whose answer starts with a 44px field: a one-line name sits on the field's centre line; a name with a
    description under it is top-aligned with the field, as Tenure is (radios and checkboxes keep it at the top) */
 @media (min-width:821px){
-  body[data-v="5"] #v5-panels .row:is(:has(> .ctl > .cbrow:first-child),:has(> .ctl > .pickcombo:first-child),
-    :has(> .ctl > .opts:first-child > :is(.cbrow,.pickcombo):first-child)) > .lab:not(:has(.desc)){padding-top:12px}
+  body[data-v="5"] #v5-panels .setting:is(:has(> .ctl > .cbrow:first-child),:has(> .ctl > .pickcombo:first-child),
+    :has(> .ctl > .opts:first-child > :is(.cbrow,.pickcombo):first-child)) > .setting-label:not(:has(.desc)){padding-top:12px}
 }
 @media (max-width:1279px){
-  body[data-v="5"] #v5-panels .row{grid-template-columns:minmax(0,1fr);gap:0}
-  body[data-v="5"] #v5-panels .row > .ctl{grid-column:1}
-  body[data-v="5"] #v5-panels .row > .lab{margin-bottom:14px}
+  body[data-v="5"] #v5-panels .setting{grid-template-columns:minmax(0,1fr);gap:0}
+  body[data-v="5"] #v5-panels .setting > .ctl{grid-column:1}
+  body[data-v="5"] #v5-panels .setting > .setting-label{margin-bottom:14px}
 }
-body[data-v="5"] #v5-panels .row > .lab .desc{margin-top:4px;max-width:66ch;font-size:12px;font-weight:500;line-height:18px;color:#667085;text-wrap:pretty}
+body[data-v="5"] #v5-panels .setting > .setting-label .desc{margin-top:4px;max-width:66ch;font-size:12px;font-weight:500;line-height:18px;color:#667085;text-wrap:pretty}
 /* a section not unlocked yet: its heading and a lock, nothing else */
-body[data-v="5"] #v5-panels .card.v5locked > :not(.grouphead){display:none}
-body[data-v="5"] #v5-panels .card.v5locked > .grouphead{margin:0}
+body[data-v="5"] #v5-panels .section.v5locked > :not(.grouphead){display:none}
+body[data-v="5"] #v5-panels .section.v5locked > .grouphead{margin:0}
 body[data-v="5"] #v5-panels .grouphead[data-lock]{position:relative;padding-right:32px}
 body[data-v="5"] #v5-panels .v5lockic{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px}
-body[data-v="5"] #v5-panels .card.v5locked .v5lockic{display:block}
+body[data-v="5"] #v5-panels .section.v5locked .v5lockic{display:block}
 body[data-v="5"] .v5steplock{margin-left:auto;width:16px;height:16px;flex:none}
 /* a picker set in the first tier reads as fixed in the others */
 body[data-v="5"] #v5-panels .combo .combo-btn:disabled,
-body[data-v="5"] #v5-panels .combo .combo-btn:disabled:hover{background:#F9FAFB;border-color:#D0D5DD;color:var(--muted);cursor:not-allowed}
+body[data-v="5"] #v5-panels .combo .combo-btn:disabled:hover{background-color:#F9FAFB;border-color:#D0D5DD;color:var(--muted);cursor:not-allowed}
 /* the card a step jumps to is outlined in blue for a moment */
-body[data-v="5"] .v5center .card.v5hl,body[data-v="5"] #v5-panels .card.v5hl{border-color:#2970FF}
-/* a step an answer has just added to the sidebar holds a blue border for 300ms, then fades back
-   (an inset ring, so the step does not grow) */
-@keyframes v5arrive{0%,60%{box-shadow:inset 0 0 0 1px #2970FF}100%{box-shadow:inset 0 0 0 1px rgba(41,112,255,0)}}
-body[data-v="5"] .v5steps .v5step.v5new{animation:v5arrive .5s ease-out}
-body[data-v="5"] .v5center #v5-panels{margin-top:0}
+body[data-v="5"] .editor__main .section.v5hl,body[data-v="5"] #v5-panels .section.v5hl{border-color:#2970FF}
+/* a step an answer has just added to the sidebar: it fades and slides 4px down into place over 0–300ms (ease-out) while,
+   over 650ms, a light blue fill (#EFF4FF) appears at 150ms, holds 300ms and fades out over the last 200ms. The fill is an inset
+   shadow wide enough to cover the step: it sits over the step's own background and under its text, keeps to its 8px corners,
+   and leaves that background alone once it ends. Its 150ms wait is in its keyframes, so one animation-delay steers both */
+@keyframes v5navIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes v5navBg{
+  0%,23%{box-shadow:inset 0 0 0 200px rgba(239,244,255,0)}
+  23.1%,69.2%{box-shadow:inset 0 0 0 200px #EFF4FF}
+  100%{box-shadow:inset 0 0 0 200px rgba(239,244,255,0)}}
+body[data-v="5"] .editor__nav .v5step.v5new{animation:v5navIn .3s ease-out both,v5navBg .65s linear both}
+@media (prefers-reduced-motion:reduce){body[data-v="5"] .editor__nav .v5step.v5new{animation:none}}
+body[data-v="5"] .editor__main #v5-panels{margin-top:0}
 body[data-v="5"] #v5-panels > [role="tabpanel"]{gap:12px}
-body[data-v="5"] #v5-panels .card{border-radius:16px;padding:32px;scroll-margin-top:24px}
-body[data-v="5"] #v5-panels .card[data-sec]{counter-increment:v5sec}
+body[data-v="5"] #v5-panels .section{border-radius:16px;padding:32px;scroll-margin-top:24px}
+body[data-v="5"] #v5-panels .section[data-sec]{counter-increment:v5sec}
 body[data-v="5"] #v5-panels .grouphead{font-size:20px;line-height:1.2;color:#101828}
 /* a divider above each section's Add Additional Settings button, 16px above it */
-body[data-v="5"] #v5-panels .card > .addwrap{padding-top:16px;border-top:1px solid #EAECF0}
+body[data-v="5"] #v5-panels .section > .addwrap{padding-top:16px;border-top:1px solid #EAECF0}
 /* the last section sits at the foot of the page, so its Add Additional Settings menu opens upward */
-body[data-v="5"] #v5-panels .card[data-sec="requests"] > .addwrap .addmenu{top:auto;bottom:calc(100% + 2px)}
-@media (max-width:560px){body[data-v="5"] #v5-panels .card{padding:20px}}
+body[data-v="5"] #v5-panels .section[data-sec="requests"] > .addwrap .addmenu{top:auto;bottom:calc(100% + 2px)}
+@media (max-width:560px){body[data-v="5"] #v5-panels .section{padding:20px}}
 /* tier tabs, when the policy has tenure: V1's chips, one per tier, under Policy Details */
-body[data-v="5"] .v5center > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;background:none;overflow:visible}
-body[data-v="5"] .v5center > .tabs .tierslabel{font-size:14px;font-weight:600;color:#344054;white-space:nowrap;margin-right:4px}
-body[data-v="5"] .v5center > .tabs .tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
+body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;background:none;overflow:visible}
+body[data-v="5"] .editor__main > .tabs .tierslabel{font-size:14px;font-weight:600;color:#344054;white-space:nowrap;margin-right:4px}
+body[data-v="5"] .editor__main > .tabs .tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
   background:#fff;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#344054}
-body[data-v="5"] .v5center > .tabs .tab:hover{background:#F9FAFB;color:#101828}
-body[data-v="5"] .v5center > .tabs .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#2970FF;color:#2970FF}
-body[data-v="5"] .v5center > .tabs .tab[aria-selected="true"]::after{display:none}
-body[data-v="5"] .v5center > .tabs .tab:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
-body[data-v="5"].no-tiers5 .v5center > .tabs{display:none}
-body[data-v="5"] .v5center > .tabs .tab[hidden]{display:none}
+body[data-v="5"] .editor__main > .tabs .tab:hover{background:#F9FAFB;color:#101828}
+body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#2970FF;color:#2970FF}
+body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]::after{display:none}
+body[data-v="5"] .editor__main > .tabs .tab:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
+body[data-v="5"].no-tiers5 .editor__main > .tabs{display:none}
+body[data-v="5"] .editor__main > .tabs .tab[hidden]{display:none}
 
 /* Policy Details fields (were the Policy Settings panel): name, category, tenure, pay */
 body[data-v="5"] .v5fields{display:flex;flex-direction:column;gap:20px}
-body[data-v="5"] .v5field{display:flex;flex-direction:column;gap:8px}
-body[data-v="5"] .v5lbl{font-size:14px;font-weight:600;line-height:1.4;color:#101828}
-body[data-v="5"] .v5lbl .req{color:#101828}
+body[data-v="5"] :is(.v5fields,#v5-vacDrawer) .setting{display:flex;flex-direction:column;gap:8px}
+body[data-v="5"] .setting-title{font-size:14px;font-weight:600;line-height:1.4;color:#344054}
+body[data-v="5"] .setting-title .req{color:inherit}
 body[data-v="5"] .v5inp{display:block;width:100%;height:44px;margin:0;padding:0 14px;border:1px solid #D0D5DD;border-radius:8px;
   background:var(--field);font:inherit;font-size:16px;color:#101828}
 body[data-v="5"] .v5inp::placeholder{color:#98A2B3}
@@ -2504,13 +2534,13 @@ body[data-v="5"] .v5pair{display:grid;grid-template-columns:repeat(2,minmax(0,1f
 /* Policy Details reads as the other cards do: the label left, its field right, one row each */
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure){gap:32px}
 body[data-v="5"] #v5-details .v5pair{display:contents}
-body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;align-items:start}
-body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field > .v5lbl{padding-top:12px}
+body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;align-items:start}
+body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label{padding-top:12px}
 /* a label with a description starts level with the top of its field */
-body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field > .v5lblwrap{padding-top:0}
+body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label:has(.v5desc){padding-top:0}
 @media (max-width:1279px){
-  body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field{grid-template-columns:minmax(0,1fr);gap:8px}
-  body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field > .v5lbl,body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5field > .v5lblwrap{padding-top:0}
+  body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting{grid-template-columns:minmax(0,1fr);gap:8px}
+  body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label,body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label:has(.v5desc){padding-top:0}
 }
 /* the tier dropdowns' fixed widths and two-line options do not apply here: tenure fills its column like category */
 body[data-v="5"] :is(#v5-details,#v5-tenure) .pickcombo{display:block;width:320px;max-width:100%;position:relative}
@@ -2523,17 +2553,17 @@ body[data-v="5"] #v5-panels .accstart{display:contents}
 body[data-v="5"] #v5-panels .onceat{display:contents}
 body[data-v="5"] #v5-panels .onceat[hidden]{display:none}
 body[data-v="5"] #v5-panels .pickcombo[data-pick="onceAt"]{width:240px}
-body[data-v="5"].v5flat #v5-panels .row[data-q="accStart"]{display:none!important}
+body[data-v="5"].v5flat #v5-panels .setting[data-q="accStart"]{display:none!important}
 body[data-v="5"] #v5-panels .accstart[hidden]{display:none}
 /* Cards asks where in each period leave is added (above), so the start-date question is not asked there */
 body[data-v="5"] #v5-panels .cbrow[data-when="dated"]{display:none}
 /* Probation Period is shown only when ticked in Scenarios */
-body[data-v="5"]:not(.v5prob) #v5-probCard{display:none!important}
+body[data-v="5"]:not(.v5prob) #probation-period{display:none!important}
 /* so is Who is eligible?; Assigned users stays */
 body[data-v="5"]:not(.v5elig) #v5-elig > .v5fieldopt{display:none!important}
 /* ---- Tenure › Table: its own section with a table of the per-tier settings, and no tier tabs ---- */
-body[data-v="5"]:not(.v5tiertbl) #v5-tenureCard,body[data-v="5"] #v5-tenureCard.v5wait{display:none}
-body[data-v="5"].v5tiertbl .v5center > .tabs{display:none}
+body[data-v="5"]:not(.v5tiertbl) #tenure,body[data-v="5"] #tenure.v5wait{display:none}
+body[data-v="5"].v5tiertbl .editor__main > .tabs{display:none}
 /* as the Settings page's policy table: a 12px frame, a 44px grey header split by 1px rules, 14px medium text, 16px sides;
    rows are 56px, their 44px fields centred */
 body[data-v="5"] .v5tiertable{border:1px solid #EAECF0;border-radius:12px;background:#fff;overflow-x:auto}
@@ -2577,45 +2607,46 @@ body[data-v="5"] .v5menufoot button:hover{background:#F2F4F7;color:#344054}
 body[data-v="5"] .v5menufoot button:focus-visible{outline:2px solid #2970FF;outline-offset:-2px}
 body[data-v="5"] .v5menufoot svg{display:block;flex:none}
 /* a label with a line of description under it, as the tier questions have */
-body[data-v="5"] .v5lblwrap{display:flex;flex-direction:column;gap:4px;min-width:0}
+body[data-v="5"] :is(.v5fields,#v5-vacDrawer) .setting-label{display:flex;flex-direction:column;gap:4px;min-width:0}
 body[data-v="5"] .v5desc{font-size:12px;font-weight:500;line-height:18px;color:#667085;text-wrap:pretty}
 /* Policy Details and Employees: section cards either side of the tier's own, numbered with them */
-body[data-v="5"] .v5center{counter-reset:v5sec}
-body[data-v="5"] .v5center > .v5card{position:static;max-height:none;overflow:visible;margin:0;gap:32px;padding:32px;
+body[data-v="5"] .editor__main{counter-reset:v5sec}
+body[data-v="5"] .editor__main > .section{position:static;max-height:none;overflow:visible;margin:0;gap:32px;padding:32px;
   border:1px solid #EAECF0;border-radius:16px;background:var(--card);scroll-margin-top:24px;counter-increment:v5sec}
 /* 32px from the heading to the content, as in the tier cards — all of it the card's gap */
-body[data-v="5"] .v5center > .v5card > .grouphead{margin:0;padding:0;border-top:0;border-bottom:0;
+body[data-v="5"] .editor__main > .section > .grouphead{margin:0;padding:0;border-top:0;border-bottom:0;
   font-size:20px;line-height:1.2;color:#101828}
 body[data-v="5"] #v5-panels .unlhide{display:none!important}
 body[data-v="5"] #v5-empTitle .dmcount{margin-left:4px;vertical-align:middle}
 /* a new policy has no one assigned, so the count would only ever read 0 */
-body[data-v="5"] #v5-empPanel:has(#v5-empEmpty:not([hidden])) #v5-empTitle .dmcount{display:none}
-@media (max-width:560px){body[data-v="5"] .v5center > .v5card{padding:20px}}
+body[data-v="5"] #employees:has(#v5-empEmpty:not([hidden])) #v5-empTitle .dmcount{display:none}
+@media (max-width:560px){body[data-v="5"] .editor__main > .section{padding:20px}}
 /* ---- White layout (toggled by #v5-look): no grey page, no cards; a 2px rule between each section ---- */
-body[data-v="5"].v5flat #v5-drawer.drawer,body[data-v="5"].v5flat #v5-drawer .dbody{background:#fff}
-body[data-v="5"].v5flat #v5-drawer .dbody{column-gap:40px}
-/* 24px from the header to the steps, the sections and the summary (each column carries its own inset) */
-@media (min-width:961px){
-  body[data-v="5"].v5flat :is(.v5steps,.v5center),body[data-v="5"].v5flat #v5-drawer .dbody > #v5-sumrail{padding-top:24px}
-}
+body[data-v="5"].v5flat #v5-drawer.drawer,body[data-v="5"].v5flat #v5-drawer .editor__body{background:#fff}
+body[data-v="5"].v5flat #v5-drawer .editor__body{column-gap:40px}
+/* 24px from the header to the steps, the sections and the summary: the body's own top padding */
 body[data-v="5"].v5flat .v5step:hover{background:#F9FAFB}
 body[data-v="5"].v5flat .v5step.on{background:#F2F4F7}
 /* 80px between sections: 40px of gap, then a 2px rule and 40px more above every section after the first */
-body[data-v="5"].v5flat .v5center,body[data-v="5"].v5flat #v5-panels > [role="tabpanel"]{gap:40px}
+body[data-v="5"].v5flat .editor__main,body[data-v="5"].v5flat #v5-panels > [role="tabpanel"]{gap:40px}
 /* the heading-to-settings gap stays the card's own */
-body[data-v="5"].v5flat .v5center > .v5card,body[data-v="5"].v5flat #v5-panels .card{margin:0;padding:0;border:0;
+body[data-v="5"].v5flat .editor__main > .section,body[data-v="5"].v5flat #v5-panels .section{margin:0;padding:0;border:0;
   border-radius:0;background:none;box-shadow:none}
 /* the rule sits between sections, not under their headings */
-body[data-v="5"].v5flat :is(.v5center > .v5card,#v5-panels .card):not(#v5-detailsCard){padding-top:40px;border-top:2px solid #EAECF0}
-body[data-v="5"].v5flat :is(.v5center > .v5card,#v5-panels .card) > .grouphead{padding-bottom:0;border-bottom:0}
+body[data-v="5"].v5flat :is(.editor__main > .section,#v5-panels .section):not(#policy-details){padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5flat :is(.editor__main > .section,#v5-panels .section) > .grouphead{padding-bottom:0;border-bottom:0}
 /* Policy Details sits 8px further down than the other columns */
-body[data-v="5"].v5flat .v5center > #v5-detailsCard{padding-top:8px}
+/* White: the body is 24px from the header and 24px from its foot; Policy Details has no padding of its own */
+body[data-v="5"].v5flat .editor__main > #policy-details{padding-top:0}
+body[data-v="5"].v5flat #v5-drawer .editor__body{padding-top:24px;padding-bottom:24px}
+/* the settings column: 8px more at its top (its first section sits a little below the steps), 24px at its foot */
+body[data-v="5"].v5flat #v5-drawer .editor__main{padding-top:8px;padding-bottom:24px}
 /* Additional Options follows the settings without a rule of its own */
-body[data-v="5"].v5flat #v5-panels .card > .addwrap{padding-top:0;border-top:0}
+body[data-v="5"].v5flat #v5-panels .section > .addwrap{padding-top:0;border-top:0}
 /* with no card padding to reach into, the button starts at the column's edge rather than 12px outside it */
-body[data-v="5"].v5flat #v5-drawer #v5-panels .card > .addwrap .addbtn{margin-left:0}
+body[data-v="5"].v5flat #v5-drawer #v5-panels .section > .addwrap .addbtn{margin-left:0}
 /* Policy Details' heading carries "Enable" and its 36×20 switch at its right end */
-body[data-v="5"] .v5center > .v5card > .v5headrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+body[data-v="5"] .editor__main > .section > .v5headrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
 body[data-v="5"] .v5switch{display:inline-flex;align-self:start;align-items:center;gap:8px;font-size:14px;font-weight:500;line-height:20px;color:#344054;cursor:pointer}
 body[data-v="5"] .v5switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 body[data-v="5"] .v5track{position:relative;flex:none;width:36px;height:20px;border-radius:99px;background:#F2F4F7;transition:background .15s ease}
@@ -2625,11 +2656,11 @@ body[data-v="5"] .v5switch input:checked + .v5track{background:#2970FF}
 body[data-v="5"] .v5switch input:checked + .v5track::after{transform:translateX(16px)}
 body[data-v="5"] .v5switch input:focus-visible + .v5track{box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 /* Policy Details' pay answers: radios and a checkbox, their labels level with the first option */
-body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5fieldopt > .v5lbl{padding-top:0}
+body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5fieldopt > .setting-label{padding-top:0}
 body[data-v="5"] #v5-prob .cbline .help{margin-top:2px;font-size:12px;font-weight:500;line-height:1.4;color:#667085}
 body[data-v="5"] #v5-prob .cbline[hidden]{display:none}
 /* Probation Period sits among the open tier's cards (after Leave Year); it keeps the 32px under its heading */
-body[data-v="5"] #v5-panels #v5-probCard{display:flex;flex-direction:column;gap:32px}
+body[data-v="5"] #v5-panels #probation-period{display:flex;flex-direction:column;gap:32px}
 /* ---- Users › Who is eligible?: rules on crew, department, branch and employment type ---- */
 body[data-v="5"] #v5-elig .v5rules[hidden],body[data-v="5"] #v5-elig .v5rulecount:empty{display:none}
 body[data-v="5"] #v5-elig .v5rules{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -2672,8 +2703,8 @@ body[data-v="5"] #v5-drawer.v5creating .v5assigned .v5tablebox .dmempty{align-it
 }
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .opt .lbl,body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .cbline .lbl{font-size:14px;font-weight:500}
 /* summary: V1's rail in the third column, pinned beside the cards as the steps are */
-body[data-v="5"] #v5-drawer .dbody > #v5-sumrail{grid-column:3;position:sticky;top:0;margin:0;padding-top:24px;
-  max-height:calc(100vh - 80px);overflow-y:auto}
+body[data-v="5"] #v5-drawer .editor__body > .editor__aside{grid-column:3;position:sticky;top:0;margin:0;padding-top:0;
+  max-height:calc(100vh - 104px);overflow-y:auto}
 /* employees: the table, then Add */
 body[data-v="5"] .v5tablebox{border:1px solid #EAECF0;border-radius:12px;overflow:hidden;background:var(--card)}
 body[data-v="5"] .v5tablebox .emptable th,body[data-v="5"] .v5tablebox .emptable td{padding:12px 16px}
@@ -2741,13 +2772,14 @@ body[data-v="5"] .v5add .ph{font-size:20px}
 /* narrower windows: the steps fold away */
 @media (max-width:960px){
   body[data-v="5"] .v5main{position:relative}
-  body[data-v="5"] #v5-drawer .dbody{grid-template-columns:minmax(0,1fr);padding:0 16px 16px}
-  body[data-v="5"] .v5center{padding-top:16px}
-  body[data-v="5"] #v5-drawer .dbody > #v5-sumrail{grid-column:1;position:static;max-height:none;padding-top:16px}
-  body[data-v="5"] .v5steps{display:none}
-  body[data-v="5"] .v5bar{flex-wrap:wrap;gap:12px;padding:12px 16px}
-  body[data-v="5"] .v5bar .msg{order:9;flex-basis:100%;text-align:left}
-  body[data-v="5"] .v5bar h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  body[data-v="5"] #v5-drawer .editor__body{position:relative}
+  body[data-v="5"] #v5-drawer .editor__body{grid-template-columns:minmax(0,1fr);padding:16px 16px 40px}
+  body[data-v="5"] .editor__main{padding-top:0}
+  body[data-v="5"] #v5-drawer .editor__body > .editor__aside{grid-column:1;position:static;max-height:none;padding-top:16px}
+  body[data-v="5"] .editor__nav{display:none}
+  body[data-v="5"] .editor__header{flex-wrap:wrap;gap:12px;padding:12px 16px}
+  body[data-v="5"] .editor__header .msg{order:9;flex-basis:100%;text-align:left}
+  body[data-v="5"] .editor__header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 body.no-tiers4 #v4-drawer .tabs{display:none}
 
@@ -2955,7 +2987,7 @@ body[data-v="5"] #v5-tenDrawer .dhead{padding:20px 24px}
 body[data-v="5"] #v5-tenDrawer .dhead h1{margin:0;font-size:24px;font-weight:600;line-height:1.2;color:#101828}
 body[data-v="5"] #v5-tenDrawer .dbody{display:block;max-width:none;margin:0;padding:24px}
 body[data-v="5"] #v5-tenDrawer .v5catdlgft{padding:16px 24px;border-top:1px solid #EAECF0;background:#fff}
-body[data-v="5"] .v5tencard{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #EAECF0;border-radius:12px;background:#fff}
+body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section){display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #EAECF0;border-radius:12px;background:#fff}
 body[data-v="5"] .v5tenname,body[data-v="5"] .v5tenbr{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px}
 body[data-v="5"] .v5tenbr{grid-template-columns:120px 80px auto 80px minmax(0,1fr) 44px}
 body[data-v="5"] .v5tenname .v5catlbl,body[data-v="5"] .v5tenbr .v5catlbl{font-weight:500}
@@ -2965,7 +2997,7 @@ body[data-v="5"] .v5tenbr > span:not(.v5catlbl){font-size:14px;line-height:20px;
 body[data-v="5"] .v5tenrule{height:1px;margin:0;border:0;background:#EAECF0}
 body[data-v="5"] .v5tennote{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#101828}
 body[data-v="5"] .v5tenlist{display:flex;flex-direction:column;gap:12px}
-body[data-v="5"] .v5tencard .v5catdlgerr{margin:-8px 0 0}
+body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section) .v5catdlgerr{margin:-8px 0 0}
 body[data-v="5"] #v5-tenDrawer .v5catact{align-self:flex-start;margin-left:-12px}
 /* Vacation Payout Configuration: the Add Tenure drawer's frame, 720px; a white card per part, its title over a rule */
 body[data-v="5"] #v5-vacScrim{z-index:40}
@@ -2981,56 +3013,57 @@ body[data-v="5"] #v5-vacDrawer [hidden]{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacScrim{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacDrawer.drawer{left:0;width:auto;max-width:none;transform:none;transition:none;box-shadow:none;background:#fff}
 body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{display:grid;grid-template-columns:240px minmax(0,900px) 320px;justify-content:center;column-gap:40px;
-  row-gap:40px;align-items:start;padding:0 32px 48px;background:#fff}
+  row-gap:40px;align-items:start;padding:8px 32px 48px;background:#fff}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsteps{grid-column:1;grid-row:1 / span 5;padding-top:24px}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsum{grid-column:3;grid-row:1 / span 5;position:sticky;top:0;margin:0;padding-top:24px;
+body[data-v="5"].v5vacpage #v5-vacDrawer .editor__aside{grid-column:3;grid-row:1 / span 5;position:sticky;top:0;margin:0;padding-top:24px;
   max-height:calc(100vh - 100px);overflow-y:auto}
 /* the summary drops under the sections once three columns don't fit */
 @media (max-width:1240px){
   body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:240px minmax(0,1fr)}
-  body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsum{grid-column:2;grid-row:auto;position:static;max-height:none}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .editor__aside{grid-column:2;grid-row:auto;position:static;max-height:none}
 }
 /* its settings read as the leave policy editor's: the label in a 240px column, its field right, 32px between rows;
    dropdowns 320px; the tiers and their note sit in the field column, under the dropdown */
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5tencard{gap:32px}
+body[data-v="5"].v5vacpage #v5-vacDrawer .section{gap:32px}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5fields{gap:32px}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5pair{display:contents}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5field{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;align-items:start}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5field > .v5lbl{padding-top:12px;align-self:start}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5field > .v5lblwrap{padding-top:0}
-body[data-v="5"].v5vacpage #v5-vacDrawer :is(.v5field,.v5vacctl) > .selcombo{width:320px;max-width:100%}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5field > .v5catdlgerr{grid-column:2}
+body[data-v="5"].v5vacpage #v5-vacDrawer .setting{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 40px;align-items:start}
+body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:12px;align-self:start}
+body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label:has(.v5desc){padding-top:0}
+body[data-v="5"].v5vacpage #v5-vacDrawer :is(.setting,.v5vacctl) > .selcombo{width:320px;max-width:100%}
+body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{grid-column:2}
 @media (max-width:1279px){
-  body[data-v="5"].v5vacpage #v5-vacDrawer .v5field{grid-template-columns:minmax(0,1fr);gap:8px}
-  body[data-v="5"].v5vacpage #v5-vacDrawer .v5field > .v5lbl{padding-top:0}
-  body[data-v="5"].v5vacpage #v5-vacDrawer .v5field > .v5catdlgerr{grid-column:1}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .setting{grid-template-columns:minmax(0,1fr);gap:8px}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:0}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{grid-column:1}
 }
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5step:hover{background:#F9FAFB}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5step.on{background:#F2F4F7}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5tencard{grid-column:2;padding:0;border:0;border-radius:0;background:none}
-/* the first section starts 32px under the sub header, 8px below the steps, as Policy Details does in the editor */
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5tencard:first-of-type{padding-top:32px}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5tencard + .v5tencard{padding-top:40px;border-top:2px solid #EAECF0}
-body[data-v="5"].v5vacpage #v5-vacDrawer .v5tencard > h2{padding-bottom:0;border-bottom:0;font-size:20px;line-height:1.2}
+body[data-v="5"].v5vacpage #v5-vacDrawer .section{grid-column:2;padding:0;border:0;border-radius:0;background:none}
+/* as the White editor: 8px at the top of the page body, then the steps, first section and summary each 24px in;
+   24px + 24px at the foot */
+body[data-v="5"].v5vacpage #v5-vacDrawer .section:first-of-type{padding-top:24px}
+body[data-v="5"].v5vacpage #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5vacpage #v5-vacDrawer .section > h2{padding-bottom:0;border-bottom:0;font-size:20px;line-height:1.2}
 @media (max-width:900px){
   body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:minmax(0,1fr);padding:0 16px 16px}
   body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsteps{display:none!important}
-  body[data-v="5"].v5vacpage #v5-vacDrawer :is(.v5tencard,.v5vacsum){grid-column:1}
+  body[data-v="5"].v5vacpage #v5-vacDrawer :is(.section,.editor__aside){grid-column:1}
 }
 /* every card spans the drawer's width */
-body[data-v="5"] #v5-vacDrawer .v5tencard{align-self:stretch;width:auto;box-sizing:border-box}
+body[data-v="5"] #v5-vacDrawer .section{align-self:stretch;width:auto;box-sizing:border-box}
 /* White layout: Vacation Payout and Add Tenure sit on white as Add Category does — no card boxes,
    40px between sections with a 2px rule between them, not under their headings */
 body[data-v="5"].v5flat :is(#v5-vacDrawer,#v5-tenDrawer),body[data-v="5"].v5flat :is(#v5-vacDrawer,#v5-tenDrawer) .dbody{background:#fff}
 body[data-v="5"].v5flat #v5-vacDrawer .dbody{gap:40px}
-body[data-v="5"].v5flat :is(#v5-vacDrawer,#v5-tenDrawer) .v5tencard{padding:0;border:0;border-radius:0;background:none}
-body[data-v="5"].v5flat #v5-vacDrawer .v5tencard + .v5tencard{padding-top:40px;border-top:2px solid #EAECF0}
-body[data-v="5"].v5flat #v5-vacDrawer .v5tencard > h2{padding-bottom:0;border-bottom:0}
-body[data-v="5"] #v5-vacDrawer .v5tencard > h2{margin:0;padding-bottom:0;border-bottom:0;font-size:16px;font-weight:600;line-height:24px;color:#101828}
+body[data-v="5"].v5flat :is(#v5-vacDrawer .section,#v5-tenDrawer .v5tencard){padding:0;border:0;border-radius:0;background:none}
+body[data-v="5"].v5flat #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5flat #v5-vacDrawer .section > h2{padding-bottom:0;border-bottom:0}
+body[data-v="5"] #v5-vacDrawer .section > h2{margin:0;padding-bottom:0;border-bottom:0;font-size:16px;font-weight:600;line-height:24px;color:#101828}
 body[data-v="5"] #v5-vacDrawer .v5catact{align-self:flex-start;margin-left:-12px}
 body[data-v="5"] #v5-vacDrawer .v5catact:disabled img{filter:grayscale(1);opacity:.4}
-body[data-v="5"] #v5-vacDrawer .v5lbl{display:inline-flex;align-items:center;gap:4px}
-body[data-v="5"] #v5-vacDrawer .v5lbl label{cursor:pointer}
+body[data-v="5"] #v5-vacDrawer .setting-title{display:inline-flex;align-items:center;gap:4px}
+body[data-v="5"] #v5-vacDrawer .setting-title label{cursor:pointer}
 body[data-v="5"] #v5-vacDrawer textarea.v5inp{height:auto;min-height:96px;padding:12px 14px;resize:vertical;font:inherit;font-size:16px;line-height:1.5}
 /* the page's field dropdown: the field's full width; in the overrides table, 36px as the table's fields are */
 body[data-v="5"] #v5-vacDrawer .selcombo{display:block;width:100%;max-width:none}
@@ -3046,7 +3079,7 @@ body[data-v="5"] .v5vacctl.v5vaclist{gap:8px}
 body[data-v="5"] #v5-vacDrawer .v5catact:disabled{color:#D0D5DD;cursor:not-allowed;background:none}
 body[data-v="5"] .v5vactbl tbody th{width:40%}
 body[data-v="5"] .v5vacinfo[hidden]{display:none}
-body[data-v="5"] .v5vactiers > .v5lbl{font-weight:500;color:#344054}
+body[data-v="5"] .v5vactiers > .setting-title{font-weight:500;color:#344054}
 body[data-v="5"] .v5vactiers > .dash{text-align:center;color:#667085}
 body[data-v="5"] .v5vactiers .v5inp[readonly]{background:#F9FAFB;color:#667085}
 body[data-v="5"] .v5vacamt{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#344054}
@@ -3209,9 +3242,9 @@ body[data-v="5"] .v5upcenter.review{padding:0;overflow:hidden;background:#F2F4F7
 body[data-v="5"] .v5upcenter.review > .v5file{flex:none;padding:16px 32px;border:0;border-bottom:1px solid #EAECF0;border-radius:0}
 body[data-v="5"] .v5upcenter.review > #v5-upReview{position:relative;flex:1;min-height:0}
 body[data-v="5"] #v5-upload #v5-drawer.drawer{position:absolute;inset:0;z-index:auto;width:auto;max-width:none;transform:none;transition:none;box-shadow:none}
-body[data-v="5"] #v5-upload #v5-drawer .v5bar,body[data-v="5"] #v5-upload #v5-drawer .v5steps{display:none}
-body[data-v="5"] #v5-upload #v5-drawer .dbody{grid-template-columns:minmax(0,1200px) 320px}
-body[data-v="5"] #v5-upload #v5-drawer .dbody > #v5-sumrail{grid-column:2;max-height:calc(100vh - 160px)}
+body[data-v="5"] #v5-upload #v5-drawer .editor__header,body[data-v="5"] #v5-upload #v5-drawer .editor__nav{display:none}
+body[data-v="5"] #v5-upload #v5-drawer .editor__body{grid-template-columns:minmax(0,1200px) 320px}
+body[data-v="5"] #v5-upload #v5-drawer .editor__body > .editor__aside{grid-column:2;max-height:calc(100vh - 160px)}
 /* a setting the document left unsaid: an error under its answers, as the editor's own errors read, until it is answered */
 body[data-v="5"] #v5-panels .v5missnote{margin-top:8px;font-size:13px;font-weight:500;color:var(--danger)}
 body[data-v="5"] .v5inp.bad{border-color:var(--danger)}
@@ -3233,8 +3266,8 @@ body[data-v="5"] .v5viewbody .sline-ic{display:block;width:16px;height:16px;marg
 body[data-v="5"] .v5view .emft .emcount{flex:1}
 body[data-v="5"] .v5upleave p{padding:0 24px 20px;font-size:14px;color:#667085}
 @media (max-width:960px){
-  body[data-v="5"] #v5-upload #v5-drawer .dbody{grid-template-columns:minmax(0,1fr)}
-  body[data-v="5"] #v5-upload #v5-drawer .dbody > #v5-sumrail{grid-column:1}
+  body[data-v="5"] #v5-upload #v5-drawer .editor__body{grid-template-columns:minmax(0,1fr)}
+  body[data-v="5"] #v5-upload #v5-drawer .editor__body > .editor__aside{grid-column:1}
   body[data-v="5"] .v5upcenter.review > .v5file{padding:12px 16px}
 }
 @media (max-width:900px){
@@ -3416,17 +3449,17 @@ body[data-v="5"] .nav .v5logo img{display:block;flex:none}
 @media (max-width:560px){body[data-v="5"] .v5polrow{grid-template-columns:minmax(0,1fr) 96px 96px}body[data-v="5"] .v5tenrow{grid-template-columns:minmax(0,1fr) 72px 112px 52px}}
 
 /* ---- V5 settings page: Time Off Policies label column, then Tenure and Leave Category ---- */
-/* ---- V5 settings page: a fixed Settings header and section list; the section's content scrolls ---- */
+/* ---- V5 settings page: the Settings header scrolls away with the page; the section list stays, under the 64px top nav ---- */
 body[data-v="5"] .v5setpage{padding:0 clamp(16px,6vw,100px)}
-body[data-v="5"] .v5sethd{position:sticky;top:64px;z-index:4;display:flex;align-items:flex-end;height:100px;padding:0 clamp(16px,6vw,100px) 22px;
+body[data-v="5"] .v5sethd{position:relative;display:flex;align-items:flex-end;height:100px;padding:0 clamp(16px,6vw,100px) 22px;
   margin:0 calc(-1 * clamp(16px,6vw,100px));background:#fff}
 /* the white runs edge to edge so nothing scrolls past beside it; the rule keeps to the page gutters */
 body[data-v="5"] .v5sethd::after{content:"";position:absolute;left:max(clamp(16px,6vw,100px),(100% - 1446px) / 2);right:max(clamp(16px,6vw,100px),(100% - 1446px) / 2);bottom:0;height:1px;background:#F2F4F7}
 /* settings stop at 1446px wide: the 240px list, a 56px gap, then 1150px of section content; past that the title, section list and content sit centred */
 body[data-v="5"] .v5sethd h1{flex:1;max-width:1446px;margin:0 auto;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.6px;color:#101828}
 body[data-v="5"] .v5setbody{max-width:1446px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
-body[data-v="5"] .v5setnav{position:sticky;top:164px;align-self:start;display:flex;flex-direction:column;gap:6px;min-height:calc(100vh - 164px);
-  max-height:calc(100vh - 164px);overflow-y:auto;padding:20px 40px 20px 20px;border-right:1px solid #EAECF0}
+body[data-v="5"] .v5setnav{position:sticky;top:64px;align-self:start;display:flex;flex-direction:column;gap:6px;min-height:calc(100vh - 64px);
+  max-height:calc(100vh - 64px);overflow-y:auto;padding:20px 40px 20px 20px;border-right:1px solid #EAECF0}
 body[data-v="5"] .v5setnavi{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;padding:7px 12px;
   border:0;border-radius:8px;background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:600;line-height:20px;color:#344054}
 body[data-v="5"] .v5setnavi:hover{background:#F9FAFB}
@@ -3575,9 +3608,10 @@ body[data-v="5"] #v5-drawer .combo .menu-item .label{display:grid;grid-template-
 body[data-v="5"] #v5-drawer .combo .menu-item .label > *{grid-column:1;min-width:0}
 body[data-v="5"] #v5-drawer .combo .menu-item .label b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:14px;line-height:20px;font-weight:500;color:#101828}
-/* the secondary line wraps rather than cutting off the policy wording (reference: one line, ellipsed) */
+/* the secondary line wraps rather than cutting off the policy wording (reference: one line, ellipsed);
+   14px regular in tertiary text, as descriptions are elsewhere in the editor */
 body[data-v="5"] #v5-drawer .combo .menu-item .label .od{display:block;margin-top:2px;white-space:normal;
-  font-size:12px;line-height:18px;font-weight:500;color:#667085}
+  font-size:14px;line-height:20px;font-weight:400;color:#667085}
 body[data-v="5"] #v5-drawer .combo .menu-item:is(:hover,.on) .label{background:#F9FAFB}
 body[data-v="5"] #v5-drawer .combo .menu-item:focus-visible .label{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label{background:#F2F4F7;color:#101828}
@@ -3685,7 +3719,7 @@ body[data-v="5"] :is(#v5-drawer,#v5-upload) .v5upgo:focus-visible{outline:none;b
 /* link gray (Exit): no box, 16/600 as the header's lg size; the label underlines on hover, the icon doesn't */
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit{height:auto;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:#475467}
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled){background:none;color:#344054}
-body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled){text-decoration:underline;text-underline-offset:2px}
+body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled) > span{text-decoration:underline;text-underline-offset:2px}
 /* tertiary blue (Build with AI keeps its gradient label) */
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd){color:#2970FF}
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd):hover:not(:disabled){background:#EFF4FF;color:#155EEF}
@@ -3697,7 +3731,9 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5cat
 /* link blue: no box (Watch tutorial, View Proration Forecasting, Additional Options) */
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn){height:auto;padding:0;border:0;border-radius:4px;background:none;
   font-size:14px;font-weight:600;line-height:20px;color:#2970FF;text-decoration:none;cursor:pointer}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover{color:#155EEF;text-decoration:underline;text-underline-offset:2px}
+/* only the label underlines on hover, never the icon: the words are the button's span */
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover{color:#155EEF;text-decoration:none}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover > span{text-decoration:underline;text-underline-offset:2px}
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#475467}
 /* a link starts at the content's edge; open, it keeps its blue */
@@ -3758,6 +3794,16 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* a disabled picker keeps its own chevron only; the background one is for fields that don't draw one */
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:has(> .chev){background-image:none}
+/* in the editor a picker's chevron is its background, 12px from the right end, enabled or not: disabled, it only turns #D0D5DD
+   (its own inline chevron stays hidden, which would otherwise sit inside the 40px right padding, further left) */
+body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled > .chev{display:none}
+/* hovering a disabled field changes nothing: the one chevron stays put, the fill and border as they were */
+body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:is(:hover,:not(:hover)){
+  background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;background-color:#F9FAFB;border-color:#D0D5DD;box-shadow:none}
+/* Leave year renews on: the menu is as wide as its field, its descriptions wrapping inside it */
+body[data-v="5"] #v5-drawer #v5-panels .pickcombo[data-pick="reset"] > .menu:not(.mdmenu){width:100%;min-width:0;max-width:none}
+body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:not(.bad){
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* number stepper: 36px right padding for the buttons; 26px buttons inset 4px, 2px apart, 4px corners,
    #F2F4F7 with a #667085 chevron, shown on hover or focus (120ms fade); hover #EAECF0, pressed #D0D5DD,
    at the limit #D0D5DD; hidden while the field is disabled */
@@ -3771,7 +3817,7 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .numspin button:active:not(:disabled){background:#D0D5DD;color:#344054}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .numspin button:disabled{background:#F2F4F7;color:#D0D5DD;cursor:default}
 /* White layout: every description in the editor — a question's, a section's, an answer's — is 14px regular in tertiary text */
-body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-panels .opt .help,#v5-panels .cbline .help,#v5-prob .cbline .help){
+body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v5desc,#v5-panels .opt .help,#v5-panels .cbline .help,#v5-prob .cbline .help){
   font-size:14px;font-weight:400;line-height:20px;color:#667085}
 </style>
 
@@ -4638,7 +4684,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
           <h2 id="v5-polHd">Custom Leaves</h2>
           <p>Group similar leave policies into categories, and set how users earn and use time off in each.</p>
           <!-- the entry point to the help videos on setting up policies -->
-          <button type="button" class="v5tutorial" id="v5-tutorialBtn"><img src="assets/play-blue-20.svg" width="20" height="20" alt="">Watch tutorial</button>
+          <button type="button" class="v5tutorial" id="v5-tutorialBtn"><img src="assets/play-blue-20.svg" width="20" height="20" alt=""><span>Watch tutorial</span></button>
         </div>
         <div class="v5setmain v5polmain">
         <!-- Figma 856:838 — enabled and disabled categories on separate tabs, each with its count -->
@@ -4807,46 +4853,46 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     </div>
   </header>
   <!-- Full page (Scenarios › Vacation Payout): the leave policy editor's sub header — Exit, the title, then Save -->
-  <header class="v5bar v5vacbar" hidden>
-    <button type="button" class="v5exit" id="v5-vacExit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
+  <div class="editor__header v5vacbar" hidden>
+    <button type="button" class="v5exit" id="v5-vacExit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span></button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-vacPageTitle">New Vacation Payout</h1>
     <span class="msg" aria-hidden="true"></span>
     <button type="button" class="btn primary v5create" id="v5-vacPageSave">Save</button>
-  </header>
+  </div>
   <div class="dbody">
     <!-- Full page: one step per section, as the leave policy editor's -->
-    <nav class="v5steps v5vacsteps" id="v5-vacSteps" aria-label="Vacation payout sections" hidden>
+    <nav class="editor__nav v5vacsteps" id="v5-vacSteps" aria-label="Vacation payout sections" hidden>
       <button type="button" class="v5step on" data-goto="v5-vacDetHd"><span class="v5lab">Configuration Details</span></button>
       <button type="button" class="v5step" data-goto="v5-vacTenHd"><span class="v5lab">Tenure</span></button>
       <button type="button" class="v5step" data-goto="v5-vacOvrHd"><span class="v5lab">Overrides</span></button>
       <button type="button" class="v5step" data-goto="v5-vacAppHd"><span class="v5lab">Applies</span></button>
     </nav>
-    <section class="v5tencard" aria-labelledby="v5-vacDetHd">
+    <section class="section" id="payout-details" aria-labelledby="v5-vacDetHd">
       <h2 id="v5-vacDetHd">Configuration Details</h2>
       <div class="v5fields">
         <div class="v5pair">
-          <div class="v5field">
-            <label class="v5lbl" for="v5-vacName">Payout Name <span class="req" aria-hidden="true">*</span></label>
+          <div class="setting">
+            <div class="setting-label"><label class="setting-title" for="v5-vacName">Payout Name <span class="req" aria-hidden="true">*</span></label></div>
             <input class="v5inp" type="text" id="v5-vacName" placeholder="Enter name" autocomplete="off" maxlength="60" aria-describedby="v5-vacErr">
             <p class="v5catdlgerr" id="v5-vacErr" hidden></p>
           </div>
-          <div class="v5field">
-            <div class="v5lblwrap"><label class="v5lbl" for="v5-vacMethod">Method <span class="req" aria-hidden="true">*</span></label>
+          <div class="setting">
+            <div class="setting-label"><label class="setting-title" for="v5-vacMethod">Method <span class="req" aria-hidden="true">*</span></label>
               <span class="v5desc" id="v5-vacMethodDesc">Accrue &amp; hold banks vacation pay as a balance to pay out later. Pay as you go adds it to every cheque.</span></div>
             <select class="sel" id="v5-vacMethod" aria-describedby="v5-vacMethodDesc"><option>Accrue &amp; hold</option><option>Pay as you go</option></select>
           </div>
         </div>
-        <div class="v5field">
-          <label class="v5lbl" for="v5-vacNotes">Notes</label>
+        <div class="setting">
+          <div class="setting-label"><label class="setting-title" for="v5-vacNotes">Notes</label></div>
           <textarea class="v5inp" id="v5-vacNotes" rows="3" placeholder="Add notes..."></textarea>
         </div>
       </div>
     </section>
-    <section class="v5tencard" aria-labelledby="v5-vacTenHd">
+    <section class="section" id="payout-tenure" aria-labelledby="v5-vacTenHd">
       <h2 id="v5-vacTenHd">Tenure</h2>
-      <div class="v5field">
-        <div class="v5lblwrap"><label class="v5lbl" for="v5-vacTenure">Tenure <span class="req" aria-hidden="true">*</span></label>
+      <div class="setting">
+        <div class="setting-label"><label class="setting-title" for="v5-vacTenure">Tenure <span class="req" aria-hidden="true">*</span></label>
           <span class="v5desc" id="v5-vacTenureDesc">The tiers come from the tenure configuration; set the vacation pay rate for each.</span></div>
         <!-- the dropdown, then (with a tenure) its tiers as a table and the note, in the field's own column -->
         <div class="v5vacctl">
@@ -4858,10 +4904,10 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       <!-- no tenure: the single amount, a row of its own -->
       <div class="v5vactiers" id="v5-vacTiers" role="group" aria-label="Vacation pay rate"></div>
     </section>
-    <section class="v5tencard" aria-labelledby="v5-vacOvrHd">
+    <section class="section" id="payout-overrides" aria-labelledby="v5-vacOvrHd">
       <h2 id="v5-vacOvrHd">Overrides</h2>
-      <div class="v5field">
-        <div class="v5lblwrap"><span class="v5lbl" id="v5-vacOvrLbl">Earning type overrides</span>
+      <div class="setting">
+        <div class="setting-label"><label class="setting-title" id="v5-vacOvrLbl">Earning type overrides</label>
           <span class="v5desc" id="v5-vacOvrDesc">Pay a different rate, or use a different method, for specific earning types.</span></div>
         <div class="v5vacctl v5vaclist">
           <div class="v5poltbl" id="v5-vacOvr" role="table" aria-labelledby="v5-vacOvrLbl" aria-describedby="v5-vacOvrDesc"></div>
@@ -4869,10 +4915,10 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
         </div>
       </div>
     </section>
-    <section class="v5tencard" aria-labelledby="v5-vacAppHd">
+    <section class="section" id="payout-applies" aria-labelledby="v5-vacAppHd">
       <h2 id="v5-vacAppHd">Applies</h2>
-      <div class="v5field">
-        <div class="v5lblwrap"><span class="v5lbl" id="v5-vacAppLbl">Employees</span>
+      <div class="setting">
+        <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Employees</label>
           <span class="v5desc" id="v5-vacAppDesc">Who this configuration applies to, and from when.</span></div>
         <div class="v5vacctl v5vaclist">
           <div class="v5poltbl" id="v5-vacApplies" role="table" aria-labelledby="v5-vacAppLbl" aria-describedby="v5-vacAppDesc"></div>
@@ -4881,8 +4927,8 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       </div>
     </section>
     <!-- Full page: the leave policy editor's Policy summary rail, said back from the answers so far -->
-    <aside class="sumrail v5vacsum" id="v5-vacSumRail" hidden>
-      <div class="sumcard">
+    <aside class="editor__aside" id="vac-aside" hidden>
+      <div class="summary">
         <div class="sumhd"><h3>Policy summary</h3></div>
         <div id="v5-vacSumBody" aria-live="polite"></div>
       </div>
@@ -4899,37 +4945,36 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
 <aside class="drawer" id="v5-drawer" role="dialog" aria-modal="true" aria-labelledby="v5-drawerTitle" hidden>
   <!-- Figma 7757:21023 — sub header: Exit, the page's title, then Create -->
-  <header class="v5bar">
+  <div class="editor__header">
     <button type="button" class="v5exit" id="v5-cancelBtn">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span>
     </button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-drawerTitle">New Leave Policy</h1>
     <span class="msg" id="v5-footMsg" aria-live="polite"></span>
     <button type="button" class="v5aiopen" id="v5-aiBtn" aria-haspopup="dialog" hidden><img src="assets/stars-02-gradient-16.svg" width="20" height="20" alt=""><span class="v5aibtn"><span>Build with AI</span></span></button>
     <button type="button" class="btn primary v5create" id="v5-saveBtn">Create Policy</button>
-  </header>
+  </div>
 
-  <div class="v5main">
-    <div class="dbody">
+  <div class="editor__body">
       <!-- the policy's tenure: chosen in the Policy Details section; None means one set of settings, no tiers -->
       <input type="hidden" id="v5-tenureSet" value="None">
 
       <!-- Figma 7757:21033 — one step per section card, numbered as the cards are -->
-      <nav class="v5steps" id="v5-steps" aria-label="Policy sections"></nav>
+      <nav class="editor__nav" id="v5-steps" aria-label="Policy sections"></nav>
 
-      <div class="v5center">
+      <div class="editor__main">
         <!-- shared by every tier: name, category, tenure and pay; the tier tabs follow it -->
-        <section class="card v5card" id="v5-detailsCard" data-sec="policy-details" aria-labelledby="v5-detailsTitle">
+        <section class="section" id="policy-details" data-sec="policy-details" aria-labelledby="v5-detailsTitle">
           <div class="grouphead v5headrow"><span id="v5-detailsTitle">Policy Details</span></div>
           <div class="v5fields" id="v5-details">
-          <div class="v5field">
-            <label class="v5lbl" for="v5-policyName">Policy Name <span class="req" aria-hidden="true">*</span></label>
+          <div class="setting">
+            <div class="setting-label"><label class="setting-title" for="v5-policyName">Policy Name <span class="req" aria-hidden="true">*</span></label></div>
             <input class="v5inp" type="text" id="v5-policyName" value="" placeholder="Enter policy name" required>
           </div>
           <div class="v5pair">
-            <div class="v5field">
-              <span class="v5lbl" id="v5-catLbl">Category <span class="req" aria-hidden="true">*</span></span>
+            <div class="setting">
+              <div class="setting-label"><label class="setting-title" id="v5-catLbl">Category <span class="req" aria-hidden="true">*</label></div></span>
               <!-- the category can be changed only while the policy is new; creating it locks the category -->
               <div class="combo dccat" id="v5-catCombo">
                 <button type="button" class="dmpick" id="v5-leaveCategory" aria-haspopup="listbox" aria-expanded="false" aria-controls="v5-catMenu"><span class="txt">Sick Leave</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" stroke="#667085"/></svg></button>
@@ -4941,16 +4986,16 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
             </div>
           </div>
           <!-- the unit is a foundation for everything below it, so it is asked once, with the policy's details -->
-          <div class="v5field v5fieldopt" role="radiogroup" aria-labelledby="v5-unitLbl">
-            <span class="v5lbl" id="v5-unitLbl">Track leave in <span class="req" aria-hidden="true">*</span></span>
+          <div class="setting v5fieldopt" role="radiogroup" aria-labelledby="v5-unitLbl">
+            <div class="setting-label"><label class="setting-title" id="v5-unitLbl">Track leave in <span class="req" aria-hidden="true">*</label></div></span>
             <div class="opts" id="v5-unitPick">
               <label class="opt"><input type="radio" name="v5unit" value="hours" checked><span class="lbl">Hours</span></label>
               <label class="opt"><input type="radio" name="v5unit" value="days"><span class="lbl">Days</span></label>
             </div>
           </div>
           <!-- paid or unpaid, the pay statement and whether it is enabled are set on the policy's category (Add Category) -->
-          <div class="v5field" id="v5-tenureField">
-            <div class="v5lblwrap"><span class="v5lbl" id="v5-tenureLbl">Tenure</span><span class="v5desc" id="v5-tenureDesc">Set different leave settings for each tier based on length of service.</span></div>
+          <div class="setting" id="v5-tenureField">
+            <div class="setting-label"><label class="setting-title" id="v5-tenureLbl">Tenure</label><span class="v5desc" id="v5-tenureDesc">Set different leave settings for each tier based on length of service.</span></div>
             <!-- the policy's tenure for every tier; None keeps one set of settings, anything else gives each tier its own tab -->
             <div class="combo pickcombo" data-pick="tenure" id="v5-tenureCombo">
               <input type="hidden" id="v5-tenurePick" data-f="tenure" value="None">
@@ -4966,11 +5011,11 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
           </div>
         </section>
         <!-- Probation Period: what applies while a user is on probation, shared by every tier -->
-        <section class="card v5card" id="v5-probCard" data-sec="probation-period" aria-labelledby="v5-probTitle">
+        <section class="section" id="probation-period" data-sec="probation-period" aria-labelledby="v5-probTitle">
           <div class="grouphead" id="v5-probTitle">Probation Period</div>
           <div class="v5fields" id="v5-prob">
-          <div class="v5field v5fieldopt" role="group" aria-labelledby="v5-probLbl">
-            <span class="v5lbl" id="v5-probLbl">During probation</span>
+          <div class="setting v5fieldopt" role="group" aria-labelledby="v5-probLbl">
+            <div class="setting-label"><label class="setting-title" id="v5-probLbl">During probation</label></div>
             <div class="opts">
               <!-- unlimited leave earns nothing, so there is no accrual to pause -->
               <label class="cbline" id="v5-probPauseLine"><input type="checkbox" id="v5-probPause"><span class="lbl">Pause Accrual</span><span class="help">PTO will not accrue during probation.</span></label>
@@ -4984,7 +5029,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
         <!-- Tenure › Table only: the policy's tenure (its field moves here from Policy Details) and, once one is picked, a table of
              the settings that change from tier to tier; every other answer is shared by all tiers. Tabs keeps the field in Policy Details -->
-        <section class="card v5card" id="v5-tenureCard" data-sec="tenure" aria-labelledby="v5-tenureTitle">
+        <section class="section" id="tenure" data-sec="tenure" aria-labelledby="v5-tenureTitle">
           <div class="grouphead" id="v5-tenureTitle">Tenure</div>
           <div class="v5fields" id="v5-tenure"></div>
           <div class="v5tiertable" id="v5-tierTable" hidden></div>
@@ -4993,11 +5038,11 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
         <!-- the users this policy applies to, always the last section: who is eligible (everyone, or rules on crew, department,
              branch and employment type), then who is assigned. Users are assigned only once the policy exists,
              so while creating it the assigned list is locked; the rules can be set either way -->
-        <section class="card v5card empcard" id="v5-empPanel" data-sec="employees" aria-labelledby="v5-empTitle">
+        <section class="section empcard" id="employees" data-sec="employees" aria-labelledby="v5-empTitle">
           <div class="grouphead" id="v5-empTitle">Assignment <span class="dmcount" aria-label="0 users">0</span></div>
           <div class="v5fields" id="v5-elig">
-            <div class="v5field v5fieldopt" role="radiogroup" aria-labelledby="v5-eligLbl" aria-describedby="v5-eligDesc">
-              <div class="v5lblwrap"><span class="v5lbl" id="v5-eligLbl">Who is eligible?</span><span class="v5desc" id="v5-eligDesc">Eligible users are assigned this policy automatically, including new users who match later.</span></div>
+            <div class="setting v5fieldopt" role="radiogroup" aria-labelledby="v5-eligLbl" aria-describedby="v5-eligDesc">
+              <div class="setting-label"><label class="setting-title" id="v5-eligLbl">Who is eligible?</label><span class="v5desc" id="v5-eligDesc">Eligible users are assigned this policy automatically, including new users who match later.</span></div>
               <div class="opts">
                 <label class="opt"><input type="radio" name="v5elig" value="all" checked><span class="lbl">All users</span></label>
                 <label class="opt"><input type="radio" name="v5elig" value="rules"><span class="lbl">Users who match rules</span></label>
@@ -5012,8 +5057,8 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
                 <p class="v5rulecount" id="v5-ruleCount" aria-live="polite"></p>
               </div>
             </div>
-            <div class="v5field v5assigned">
-              <div class="v5lblwrap"><span class="v5lbl" id="v5-assignedLbl">Assigned users<img class="v5assignlock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked"></span><span class="v5desc">Users who have this policy today.</span></div>
+            <div class="setting v5assigned">
+              <div class="setting-label"><label class="setting-title" id="v5-assignedLbl">Assigned users<img class="v5assignlock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked"></label><span class="v5desc">Users who have this policy today.</span></div>
               <div class="v5assignedctl">
           <!-- above the table: search on the left, Add on the right; hidden while creating, as users are assigned once the policy exists -->
           <div class="v5emptools" hidden>
@@ -5047,13 +5092,13 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       </div>
 
       <!-- the policy's answers at a glance, as one list -->
-      <aside class="sumrail" id="v5-sumrail">
-        <div class="sumcard">
+      <aside class="editor__aside">
+        <div class="summary">
           <div class="sumhd"><h3>Policy summary</h3></div>
           <div id="v5-sumBody"></div>
         </div>
         <!-- the edit screen's caution, said ahead of time: changing a policy once it is in use is costly -->
-        <div class="v5caution" role="note" aria-labelledby="v5-cautionTitle">
+        <div class="caution" role="note" aria-labelledby="v5-cautionTitle">
           <div class="v5cautionhd">
             <img src="assets/alert-triangle-fill-16.svg" width="16" height="16" alt="">
             <p id="v5-cautionTitle">Read this before creating</p>
@@ -5067,7 +5112,6 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       </aside>
 
 
-    </div>
   </div>
 
   <!-- the row actions menu, moved beside whichever row's ⋯ opened it -->
@@ -5283,15 +5327,15 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 <!-- policies read from the documents are listed on the right, pre-filled; the admin reviews and creates each one.
      Nothing is kept between visits: Exit discards whatever has not been created. -->
 <aside class="drawer" id="v5-upload" role="dialog" aria-modal="true" aria-labelledby="v5-upTitle" hidden>
-  <header class="v5bar">
+  <div class="editor__header">
     <button type="button" class="v5exit" id="v5-upCancel">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span>
     </button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-upTitle">Upload Policies</h1>
     <span class="msg" id="v5-upMsg" aria-live="polite"></span>
     <button type="button" class="btn primary v5create" id="v5-upCreate" disabled>Create Policy</button>
-  </header>
+  </div>
   <div class="v5main">
     <div class="v5upbody">
       <nav class="v5uplist" aria-labelledby="v5-upListTitle">
@@ -12032,7 +12076,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
   /* one label/control row, exactly the anatomy of the existing dialog */
   function row(label,desc,ctl,attrs){
-    return '<div class="row"'+(attrs||'')+'><div class="lab">'+label+(desc?'<span class="desc">'+desc+'</span>':'')+'</div><div class="ctl">'+ctl+'</div></div>';
+    return '<div class="setting"'+(attrs||'')+'><div class="setting-label"><label class="setting-title">'+label+'</label>'+(desc?'<span class="desc">'+desc+'</span>':'')+'</div><div class="ctl">'+ctl+'</div></div>';
   }
 
   function panelHTML(t,d){
@@ -12338,7 +12382,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
     H+='<div class="addwrap" data-needs="earn">'+
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
-          '<i class="ph ph-plus" aria-hidden="true"></i>Additional Options</button>'+
+          '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
         '<div class="addmenu" role="menu" hidden>'+
           '<button type="button" role="menuitem" data-addopt="minWorked">Minimum Hours Worked</button>'+
           '<button type="button" role="menuitem" data-addopt="minBal">Minimum Balance</button>'+
@@ -12438,7 +12482,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
     H+='<div class="addwrap">'+
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
-          '<i class="ph ph-plus" aria-hidden="true"></i>Additional Options</button>'+
+          '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
         '<div class="addmenu" role="menu" hidden>'+
           '<button type="button" role="menuitem" data-addopt="shiftOnly">Restrict to Shift Hours</button>'+
           '<button type="button" role="menuitem" data-addopt="usage">Annual Usage Cap</button>'+
@@ -12448,13 +12492,13 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
           '<button type="button" role="menuitem" data-addopt="eolMaxPay">Maximum Payout</button>'+
         '</div></div>';
 
-    return sectionize(H);
+    return sectionize(H,p);
   }
 
   /* each "grouphead" and the rows that follow it become their own card */
-  function sectionize(H){
+  function sectionize(H,tier){
     var parts=H.split('<div class="grouphead"'), out='';
-    if(parts[0].trim()) out+='<section class="card">'+parts[0]+'</section>';
+    if(parts[0].trim()) out+='<section class="section">'+parts[0]+'</section>';
     for(var k=1;k<parts.length;k++){
       var body='<div class="grouphead"'+parts[k];
       var head=body.match(/^<div class="grouphead"([^>]*)>/);
@@ -12464,7 +12508,9 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       /* a section that is not unlocked yet keeps its heading, with a lock at its end */
       if(when&&when[0].indexOf('data-lock')===0)
         body=body.replace(/^(<div class="grouphead"[^>]*>[^<]*)/,'$1<img class="v5lockic" src="assets/lock-03-20.svg" width="20" height="20" alt="Locked">');
-      out+='<section class="card" data-sec="'+title.toLowerCase().replace(/[^a-z]+/g,'-')+'"'+
+      /* each section is named by its heading; a tier after the first adds its id, so every id stays unique */
+      var sec=title.toLowerCase().replace(/[^a-z]+/g,'-');
+      out+='<section class="section" id="'+sec+(tier&&tier!=='t1'?'-'+tier:'')+'" data-sec="'+sec+'"'+
            (when?' '+when[0]:'')+'>'+body+'</section>';
     }
     return out;
@@ -12548,19 +12594,19 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     show(panel,'limited',limited);
     /* Accruals always holds the limit question; with no limit, that question is all it shows */
     /* settings added to Accruals wait on a limit */
-    panel.querySelectorAll('.card[data-sec="accruals"] > .row[data-add], .card[data-sec="accruals"] > .addwrap').forEach(function(el){
+    panel.querySelectorAll('.section[data-sec="accruals"] > .setting[data-add], .section[data-sec="accruals"] > .addwrap').forEach(function(el){
       el.classList.toggle('unlhide',!limited);
     });
     /* everything past the accrual itself waits on an earning method being chosen */
     show(panel,'earning',limited&&!!earn);
     /* the sections past Accruals stay off the page until a limit and an earning method are set */
-    panel.querySelectorAll('.card[data-lock="earning"]').forEach(function(c){ c.hidden=!(limited&&earn); });
+    panel.querySelectorAll('.section[data-lock="earning"]').forEach(function(c){ c.hidden=!(limited&&earn); });
     show(panel,'fixed',fixed);
     /* a leave year that starts on each work anniversary makes every first year a full one, so there is nothing to prorate */
     var anniv=get(panel,'reset')==='anniversary';
     /* only new hires are prorated, and they start in the first tier, so later tiers do not ask */
     var firstTier=panel.dataset.tier==='t1';
-    panel.querySelectorAll('.row[data-q="prorate"]').forEach(function(r){ r.hidden=!fixed||anniv||!firstTier; });
+    panel.querySelectorAll('.setting[data-q="prorate"]').forEach(function(r){ r.hidden=!fixed||anniv||!firstTier; });
     if(anniv&&prOpener&&panel.contains(prOpener)) closeForecast();
     show(panel,'worked',worked);
     show(panel,'prorate',fixed&&isOn(panel,'prorate'));
@@ -12688,7 +12734,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 
     /* a group with nothing left to show is pointless */
     panel.querySelectorAll('.more').forEach(function(m){
-      var rows=m.querySelectorAll(':scope > .row');
+      var rows=m.querySelectorAll(':scope > .setting');
       var any=Array.prototype.some.call(rows,function(r){return !r.hidden;});
       if(!any) m.hidden=true; else if(!m.hasAttribute('data-when')) m.hidden=false;
     });
@@ -12935,7 +12981,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     return true;
   }
   function clearErrors(panel){
-    panel.querySelectorAll('input.num.bad,.row.bad').forEach(function(i){i.classList.remove('bad');});
+    panel.querySelectorAll('input.num.bad,.setting.bad').forEach(function(i){i.classList.remove('bad');});
     panel.querySelectorAll('.err').forEach(function(e){e.hidden=true;});
   }
   function validate(panel){
@@ -12952,7 +12998,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       }
     });
     /* a choice that must be made: a message under it until one is picked */
-    panel.querySelectorAll('.row[data-q="eolOutcome"]').forEach(function(r){
+    panel.querySelectorAll('.setting[data-q="eolOutcome"]').forEach(function(r){
       if(!visible(r,panel)||r.querySelector('[data-f="eolOutcome"]:checked')) return;
       r.classList.add('bad');
       r.querySelector('.opts > .err').hidden=false;
@@ -12997,8 +13043,8 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     });
     if(only) return;
     /* settings added on demand come across too */
-    src.querySelectorAll('.row[data-add]').forEach(function(row){
-      var to=dst.querySelector('.row[data-add="'+row.getAttribute('data-add')+'"]'); if(!to) return;
+    src.querySelectorAll('.setting[data-add]').forEach(function(row){
+      var to=dst.querySelector('.setting[data-add="'+row.getAttribute('data-add')+'"]'); if(!to) return;
       if(row.hasAttribute('data-added')) to.setAttribute('data-added','1'); else to.removeAttribute('data-added');
     });
   }
@@ -13013,7 +13059,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       panelOf(t.id).hidden=t.id!==id;
     });
     sync(panelOf(id));
-    document.querySelector('#v5-drawer .dbody').scrollTop=0;
+    document.querySelector('#v5-drawer .editor__body').scrollTop=0;
   }
 
   /* "Add Setting": pick a setting from the menu and its row appears in the section */
@@ -13169,7 +13215,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       o.c[p[0]]={t:t?t.textContent:null,k:t?t.className:null,ch:ch?ch.innerHTML:null,v:c.getAttribute('data-view'),
         s:[].map.call(c.querySelectorAll('.menu-item'),function(b){return [b.getAttribute('data-value'),b.getAttribute('aria-selected')];})};
     });
-    panel.querySelectorAll('.row[data-add]').forEach(function(r){ o.a[r.getAttribute('data-add')]=r.hasAttribute('data-added'); });
+    panel.querySelectorAll('.setting[data-add]').forEach(function(r){ o.a[r.getAttribute('data-add')]=r.hasAttribute('data-added'); });
     return o;
   }
   function restorePanel(panel,o){
@@ -13192,7 +13238,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
           lab=hid&&hid.value&&c.querySelector('.menu-item[data-value="'+hid.value+'"] .label b');
       if(t&&lab){ t.textContent=lab.textContent; t.classList.remove('phold'); }
     });
-    panel.querySelectorAll('.row[data-add]').forEach(function(r){
+    panel.querySelectorAll('.setting[data-add]').forEach(function(r){
       if(o.a[r.getAttribute('data-add')]) r.setAttribute('data-added','1'); else r.removeAttribute('data-added');
     });
     clearErrors(panel);
@@ -13231,7 +13277,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     },
     /* an on-demand setting, added as if picked from Add Additional Settings */
     addRow:function(key){
-      var r=panelOf('t1').querySelector('.row[data-add="'+key+'"]'); if(!r) return;
+      var r=panelOf('t1').querySelector('.setting[data-add="'+key+'"]'); if(!r) return;
       r.setAttribute('data-added','1'); sync(panelOf('t1'));
     },
     /* the same check Create Policy runs: the first amount still needed, or null.
@@ -13445,11 +13491,11 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 /* ---- on-demand settings can be taken back off again ---- */
 (function(){
   "use strict";
-  document.querySelectorAll('#v5-panels .row[data-add]').forEach(function(row){
+  document.querySelectorAll('#v5-panels .setting[data-add]').forEach(function(row){
     var b=document.createElement('button');
     b.type='button'; b.className='rmbtn';
     b.setAttribute('data-remove',row.getAttribute('data-add'));
-    var name=row.querySelector('.lab');
+    var name=row.querySelector('.setting-title');
     b.setAttribute('aria-label','Remove '+(name?name.firstChild.textContent.trim():'setting'));
     b.setAttribute('data-tip','Remove');
     /* trash-04, as exported from Figma (822:781): a 16.25px glyph centred in its 20px frame */
@@ -13969,10 +14015,10 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   }
   document.getElementById('v5-prob').addEventListener('change',function(){ rerender(); });
   /* the card is one for the whole policy, shown after the open tier's Leave Year card (before Requests): it moves with the tier tabs */
-  var probCard=document.getElementById('v5-probCard'), tierBox=document.getElementById('v5-panels');
+  var probCard=document.getElementById('probation-period'), tierBox=document.getElementById('v5-panels');
   function placeProb(){
     var tier=tierBox.querySelector(':scope > [role="tabpanel"]:not([hidden])'); if(!tier) return;
-    var req=tier.querySelector(':scope > .card[data-sec="requests"]');
+    var req=tier.querySelector(':scope > .section[data-sec="requests"]');
     if(req){ if(req.previousElementSibling!==probCard) tier.insertBefore(probCard,req); }
     else if(probCard.parentNode!==tier) tier.appendChild(probCard);
   }
@@ -14298,7 +14344,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       all[(i+(e.key==='ArrowDown'?1:-1)+all.length)%all.length].focus();
     });
     document.addEventListener('click',function(e){ if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('.empmore')) closeMenu(); });
-    [].forEach.call(drawerEl.querySelectorAll('.dbody'),function(el){ el.addEventListener('scroll',function(){ closeMenu(); }); });
+    [].forEach.call(drawerEl.querySelectorAll('.editor__body'),function(el){ el.addEventListener('scroll',function(){ closeMenu(); }); });
 
     /* Add Employee modal */
     var scrimEl=document.getElementById('v5-addScrim'), modal=document.getElementById('v5-addModal');
@@ -14550,7 +14596,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     });
   }
 
-  var drawn='', card=document.getElementById('v5-tenureCard');
+  var drawn='', card=document.getElementById('tenure');
   function paint(){
     var list=tiers(), c=cols();
     /* the Tenure section waits for an accrual amount: until then there is nothing to vary by tier */
@@ -14667,13 +14713,13 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 (function(){
   "use strict";
   var drawer=document.getElementById('v5-drawer'), panels=document.getElementById('v5-panels');
-  var nav=document.getElementById('v5-steps'), scroller=drawer.querySelector('.dbody');
+  var nav=document.getElementById('v5-steps'), scroller=drawer.querySelector('.editor__body');
   var current=null, lock=0;
 
   /* the cards on show, in page order: Policy Details, the open tier's, then Employees —
      a card hidden by an answer, or in a tier that is not open, drops out of the list */
   function cards(){
-    return [].slice.call(drawer.querySelectorAll('.v5center .card[data-sec]')).filter(function(c){
+    return [].slice.call(drawer.querySelectorAll('.editor__main .section[data-sec]')).filter(function(c){
       return !c.hidden&&!c.closest('[role="tabpanel"][hidden]')&&c.offsetParent!==null;
     });
   }
@@ -14699,20 +14745,29 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     var keys=list.map(function(c){ return c.dataset.sec; });
     mark(keys.indexOf(current)>-1?current:keys[0]);
     /* steps whose cards were not on show last time have just been added by an answer —
-       not while the page is opening and filling in, and not on a tier switch (same keys) */
-    if(seen) [].forEach.call(nav.querySelectorAll('.v5step'),function(b){ if(seen.indexOf(b.dataset.goto)<0) arrive(b); });
+       not while the page is opening and filling in, and not on a tier switch (same keys); all of them at once */
+    var now=Date.now();
+    if(seen) keys.forEach(function(k){ if(seen.indexOf(k)<0) until[k]=now+ARRIVE; });
     if(seen) seen=keys;
+    [].forEach.call(nav.querySelectorAll('.v5step'),function(b){ arrive(b,now); });
   }
   /* the cards on show once the page has opened and filled in are the baseline */
   var seen=null, wasOpen=false, settleT=0;
   new MutationObserver(function(){
     var on=drawer.classList.contains('open'); if(on===wasOpen) return;
-    wasOpen=on; seen=null; clearTimeout(settleT);
+    /* leaving the editor forgets what was on show, so opening it again is a first render */
+    wasOpen=on; seen=null; until={}; clearTimeout(settleT);
     if(on) settleT=setTimeout(function(){ seen=cards().map(function(c){ return c.dataset.sec; }); },600);
   }).observe(drawer,{attributes:true,attributeFilter:['class']});
-  function arrive(step){
+  /* when each new step's animation ends (650ms after it appeared), by its key */
+  var ARRIVE=650, until={};
+  function arrive(step,now){
+    var end=until[step.dataset.goto];
+    if(!end||end<=now) return;
+    /* a step still on its animation keeps it; one the repaint rebuilt picks it up where it was, not from the start */
+    if(step.classList.contains('v5new')) return;
+    step.style.animationDelay='-'+(ARRIVE-(end-now))+'ms';
     step.classList.add('v5new');
-    step.addEventListener('animationend',function(){ step.classList.remove('v5new'); },{once:true});
   }
   /* answers show and hide cards, and tier tabs swap panels — repaint once per frame either way */
   var queued=false;
@@ -14737,7 +14792,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     function go(){
       if(done) return; done=true;
       scroller.removeEventListener('scrollend',go);
-      drawer.querySelectorAll('.card.v5hl').forEach(function(c){ c.classList.remove('v5hl'); });
+      drawer.querySelectorAll('.section.v5hl').forEach(function(c){ c.classList.remove('v5hl'); });
       card.classList.add('v5hl');
       clearTimeout(flashT); flashT=setTimeout(function(){ card.classList.remove('v5hl'); },500);
     }
@@ -14997,10 +15052,10 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   var MISSING={carry:{label:'Carryover',f:'eolOutcome'},reset:{label:'Leave year renewal',f:'reset'}};
   function missingRow(key){
     var t1=document.getElementById('v5-panel-t1'), m=MISSING[key]; if(!m) return null;
-    var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.row');
+    var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.setting');
   }
   function clearMissing(){
-    editor.querySelectorAll('.row.v5miss').forEach(function(r){
+    editor.querySelectorAll('.setting.v5miss').forEach(function(r){
       r.classList.remove('v5miss'); r.removeAttribute('data-miss');
       var n=r.querySelector('.v5missnote'); if(n) n.remove();
     });
@@ -15017,7 +15072,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   }
   function resolveMissing(e){
     if(!embedded||loading) return;
-    var r=e.target.closest&&e.target.closest('.row.v5miss'); if(!r) return;
+    var r=e.target.closest&&e.target.closest('.setting.v5miss'); if(!r) return;
     if(e.type==='click'&&!e.target.closest('.menu-item')) return;
     var p=byId(active); if(!p) return;
     var key=r.getAttribute('data-miss'), i=p.check.indexOf(key);
@@ -15068,7 +15123,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   }
   /* empty amounts, leaving out a setting already counted as missing from the document */
   function badCount(){
-    return [].filter.call(editor.querySelectorAll('#v5-panels input.num.bad'),function(i){ return !i.closest('.row.v5miss'); }).length;
+    return [].filter.call(editor.querySelectorAll('#v5-panels input.num.bad'),function(i){ return !i.closest('.setting.v5miss'); }).length;
   }
   /* check every policy, each in turn in the editor, then come back to the one on screen */
   function checkAll(){
@@ -15742,7 +15797,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     vTiers.hidden=!none; tbl.hidden=none;
     vTiers.innerHTML=''; tbl.innerHTML='';
     if(none){
-      vTiers.innerHTML='<div class="v5field"><div class="v5lblwrap"><label class="v5lbl" for="v5-vacRate">Amount % of eligible Earnings</label>'+
+      vTiers.innerHTML='<div class="setting"><div class="setting-label"><label class="setting-title" for="v5-vacRate">Amount % of eligible Earnings</label>'+
         '<span class="v5desc">The share of the employee\u2019s eligible earnings paid as vacation pay.</span></div>'+
         pct(rates&&rates[0]!=null?rates[0]:'','Amount % of eligible Earnings','v5-vacRate')+'</div>';
       nums(vTiers);
@@ -15859,7 +15914,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     document.body.classList.toggle('v5vacpage',page);
     vDrw.querySelector('.dheader').hidden=page; vDrw.querySelector('.dfoot').hidden=page;
     vDrw.querySelector('.v5vacbar').hidden=!page; document.getElementById('v5-vacSteps').hidden=!page;
-    document.getElementById('v5-vacSumRail').hidden=!page;
+    document.getElementById('vac-aside').hidden=!page;
     vDrw.setAttribute('aria-labelledby',page?'v5-vacPageTitle':'v5-vacTitle');
     vacBtns.forEach(function(b){ b.setAttribute('aria-checked',String(b.dataset.vac===m)); });
     /* only a choice made in the panel is remembered, so the default can change later */
@@ -16258,7 +16313,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       window.__pay5.set(window.__pay5.forCat(cat));
     }
     window.__emp5.set([]);
-    drawer.querySelector('.dbody').scrollTop=0;
+    drawer.querySelector('.editor__body').scrollTop=0;
     window.__drawer5.open(trigger);
   }
   /* the policy's saved answers, or its category's starting setup, in the editor */
@@ -16277,7 +16332,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
     fill(p,cat);
     chrome(true);
     window.__emp5.set(p.codes||empFor(p.emp));
-    drawer.querySelector('.dbody').scrollTop=0;
+    drawer.querySelector('.editor__body').scrollTop=0;
     clean=snapshot(); save.disabled=true;
     window.__drawer5.open(trigger);
   }
@@ -16383,7 +16438,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
       found=document.getElementById('v5-aiFound'), itemsEl=document.getElementById('v5-aiItems'),
       save=document.getElementById('v5-saveBtn'), footMsg=document.getElementById('v5-footMsg'),
       nameIn=document.getElementById('v5-policyName');
-  var behind=[editor.querySelector('.v5bar'),editor.querySelector('.v5main')];
+  var behind=[editor.querySelector('.editor__header'),editor.querySelector('.editor__body')];
   var EXT=/\.(pdf|docx?|txt)$/i, MAX=10*1024*1024;
   var openState=false, doc=null, policies=[], applied=null, check=[], timer=null;
 
@@ -16502,11 +16557,11 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   /* ---- Use this policy: the editor takes the document's answers, and what it leaves unsaid is flagged ---- */
   function missingRow(key){
     var m=missing()[key], t1=document.getElementById('v5-panel-t1'); if(!m||!t1) return null;
-    var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.row');
+    var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.setting');
   }
   function clearMissing(){
     check=[];
-    editor.querySelectorAll('#v5-panels .row.v5miss').forEach(function(r){
+    editor.querySelectorAll('#v5-panels .setting.v5miss').forEach(function(r){
       r.classList.remove('v5miss'); r.removeAttribute('data-miss');
       var n=r.querySelector('.v5missnote'); if(n) n.remove();
     });
@@ -16543,7 +16598,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
   ['input','change','click'].forEach(function(t){
     editor.addEventListener(t,function(e){
       if(!check.length||(window.__upload5&&window.__upload5.isOpen())) return;
-      var r=e.target.closest&&e.target.closest('#v5-panels .row.v5miss'); if(!r) return;
+      var r=e.target.closest&&e.target.closest('#v5-panels .setting.v5miss'); if(!r) return;
       if(e.type==='click'&&!e.target.closest('.menu-item')) return;
       var key=r.getAttribute('data-miss'), i=check.indexOf(key);
       if(i>-1) check.splice(i,1);
@@ -16772,7 +16827,7 @@ body[data-v="5"].v5flat :is(#v5-panels .lab .desc,#v5-panels .gdesc,.v5desc,#v5-
 (function(){
   "use strict";
   var KEY='lp-v5-reload-2', HARD='lp-v5-hard';
-  var editor=document.getElementById('v5-drawer'), scroller=editor.querySelector('.dbody');
+  var editor=document.getElementById('v5-drawer'), scroller=editor.querySelector('.editor__body');
   function store(){ try{ return window.sessionStorage; }catch(e){ return null; } }
   var ss=store(); if(!ss) return;
 
