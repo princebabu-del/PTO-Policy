@@ -3666,12 +3666,11 @@ body[data-v="5"] #v5-drawer .v5rulechk input{appearance:none;-webkit-appearance:
   border:1.5px solid #D0D5DD;border-radius:6px;background:#fff no-repeat center / 14px 14px;cursor:pointer;transition:background-color .12s,border-color .12s}
 body[data-v="5"] #v5-drawer .v5rulechk:hover input:not(:checked){border-color:#98A2B3}
 body[data-v="5"] #v5-drawer .v5rulechk input:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
-/* every checkbox in the editor is the reference one (reference/checkbox/Checkbox.tsx):
-   md 20px in forms and settings, sm 16px in tables */
-body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]){appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:20px;height:20px;margin:0;
-  border:1.5px solid #D0D5DD;border-radius:6px;background:#fff no-repeat center / 14px 14px;cursor:pointer;
+/* every checkbox in the editor is the reference one (reference/checkbox/Checkbox.tsx), kept at the 16px it already was
+   (the sm size: 1px border, 4px radius, 12px check); each keeps its own margins */
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]){appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:16px;height:16px;
+  border:1px solid #D0D5DD;border-radius:4px;background:#fff no-repeat center / 12px 12px;cursor:pointer;
   vertical-align:middle;transition:background-color .12s,border-color .12s}
-body[data-v="5"] #v5-drawer :is(.opt,.cbline) input[type=checkbox]{margin-top:0}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):hover:not(:disabled):not(:checked):not(:indeterminate),
 body[data-v="5"] #v5-drawer label:hover > input[type=checkbox]:not([role=switch]):not(:disabled):not(:checked):not(:indeterminate){border-color:#98A2B3}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):checked{border-color:#2970FF;background-color:#2970FF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -3681,7 +3680,12 @@ body[data-v="5"] #v5-drawer label:hover > input[type=checkbox]:not([role=switch]
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled{border-color:#D0D5DD;background-color:#F2F4F7;cursor:not-allowed}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23D0D5DD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
-body[data-v="5"] #v5-drawer .emptable input[type=checkbox]{width:16px;height:16px;border-width:1px;border-radius:4px;background-size:12px 12px}
+/* box and label sit centred on each other; with a description under the label, the box lines up with the label's line instead */
+body[data-v="5"] #v5-drawer :is(.opt,.cbline){align-items:center}
+body[data-v="5"] #v5-drawer :is(.opt,.cbline) > input{margin:0}
+body[data-v="5"] #v5-drawer :is(.opt,.cbline) > .lbl{line-height:20px}
+body[data-v="5"] #v5-drawer :is(.opt,.cbline):has(> .help){align-items:start}
+body[data-v="5"] #v5-drawer :is(.opt,.cbline):has(> .help) > input{margin-top:2px}
 
 /* multi-select field: chips in pick order on one 46px line */
 body[data-v="5"] #v5-drawer .combo > .msbtn{height:46px;padding:6px 40px 6px 8px;gap:6px}
@@ -12366,7 +12370,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       addedAmount('minWorkedOn','minWorked','1','hours per pay period','','Minimum hours worked per pay period')+
       /* only hourly users log time, so the minimum can only hold them back */
       '<div class="notebanner" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
-        '<span>Applies to hourly users only, as salaried users don\u2019t log time.</span></div>',
+        '<span>This minimum applies only to hourly users. Salaried users don\u2019t log hours, so they earn leave without it.</span></div>',
       ' data-add="minWorked" hidden');
 
     /* which hours count as worked is its own decision, so it gets its own setting */
@@ -12498,7 +12502,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     /* always asked (not one of Additional Options): a box, off unless ticked */
     H+=row('Restrict to shift hours','Users can request leave only within their scheduled shift hours.',
       '<div class="cbrow"><label class="cbline"><input type="checkbox" id="'+i('shiftOnly')+'" data-f="shiftOnly"'+ck(d.shiftOnly)+'>'+
-        '<span class="lbl">Restrict</span></label></div>',
+        '<span class="lbl">Restrict leave requests to shift hours</span></label></div>',
       ' data-when="limited"');
 
     H+=row('Annual usage cap','Limit how much leave users can use in a leave year, regardless of their available balance.',
@@ -12517,7 +12521,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     H+=row('Payout requests','Users can ask for a cash payout during the leave year.',
       '<div class="opts">'+
         '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
-          '<span class="lbl">Allow</span></label>'+
+          '<span class="lbl">Allow upon user\u2019s request</span></label>'+
       '</div>',' data-when="limited"');
 
     H+=row('Minimum payout','',
@@ -16027,6 +16031,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   }
   ['input','change','click'].forEach(function(t){ vDrw.addEventListener(t,function(){ if(!vDrw.hidden) setTimeout(vSummary,0); }); });
   window.__vacSummary5=vSummary;
+  /* for reload: which configuration's page is open (null for a new one), and opening it again by name */
+  window.__vac5={isOpen:function(){ return !vDrw.hidden; },name:function(){ return vAt&&vAt.v?vAt.v.name:null; },
+    open:function(name){ vOpen(VAC.filter(function(v){ return v.name===name; })[0]||null,null); }};
   /* the steps: a click brings its section to the top; scrolling marks the section in view */
   var vSteps=document.getElementById('v5-vacSteps'), vBody=vDrw.querySelector('.dbody');
   vSteps.addEventListener('click',function(e){
@@ -16895,7 +16902,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
    as it was left: the policies table and its categories, and the editor's unsaved answers, users and scroll.
    Cmd+Shift+R comes back to the same page as the prototype first loads it: the sample policies, a blank New Leave Policy,
    an Edit opened on the policy as it was set up. Kept in sessionStorage, so a new tab starts fresh. The browser doesn't say
-   which reload it was, so the shortcut is noted as it is pressed. Upload and Build with AI start over either way: nothing in them is saved. */
+   which reload it was, so the shortcut is noted as it is pressed. Upload and Build with AI start over either way: nothing in them is saved,
+   and so does a Vacation Payout page: it opens again on the configuration as it was saved (or blank, for a new one). */
 (function(){
   "use strict";
   var KEY='lp-v5-reload-2', HARD='lp-v5-hard';
@@ -16909,6 +16917,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   function page(){
     if(window.__upload5&&window.__upload5.isOpen()) return {page:'upload'};
+    if(window.__vac5&&window.__vac5.isOpen()) return {page:'vac',name:window.__vac5.name()};
     if(!window.__drawer5.isOpen()) return {page:'settings'};
     var p=window.__edit5.editing();
     return window.__edit5.mode()==='edit'&&p?{page:'edit',i:window.__pols5.indexOf(p),name:p.name}:{page:'new'};
@@ -16931,6 +16940,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     (d.data.cats||[]).forEach(window.__catPick5.add);
   }
   if(d.page==='upload'){ window.__upload5.open(); return; }
+  if(d.page==='vac'){ window.__vac5.open(d.name); return; }
   if(d.page==='new'){
     window.__edit5.openNew(null,null);
     if(!hard){ window.__state5.load(d.state); window.__emp5.set(d.emp||[]); }
