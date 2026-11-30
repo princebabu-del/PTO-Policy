@@ -2609,6 +2609,9 @@ body[data-v="5"] .v5tiertable thead th:first-child{border-right:0}
 body[data-v="5"] .v5tiertable.pinned.scrolled :is(thead,tbody) th:first-child{box-shadow:inset -1px 0 0 #EAECF0,6px 0 8px -6px rgba(16,24,40,.18)}
 body[data-v="5"] .v5tiertable .v5tsub{display:block;font-size:12px;font-weight:500;line-height:18px;color:#667085}
 body[data-v="5"] .v5tiertable .v5tiernote{margin:0;padding:16px;font-size:14px;line-height:20px;color:#667085}
+/* fields inside a table (the tier tables, the payout's overrides) are the small size: 36px tall, 14px text */
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) :is(.v5tiertable,#v5-vacOvr) :is(input.num,input.text,select.sel,.pickfield,.combo-btn,.dmpick){
+  height:36px;min-height:36px;padding-top:0;padding-bottom:0;font-size:14px;line-height:20px}
 /* a dropdown's chosen option sits on gray, in the usual ink, not blue */
 body[data-v="5"] .menu-item[aria-selected="true"] .label{background:#F2F4F7;color:#101828}
 /* the tenure menu's footer: Add Tenure, under a rule, opens the tenure configuration */
