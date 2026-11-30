@@ -16686,6 +16686,7 @@ window.__hasErr5=function(sec){
     dAt=o;
     document.getElementById('v5-doneTitle').textContent=o.title;
     document.getElementById('v5-doneName').textContent=o.name;
+    document.getElementById('v5-doneAssign').textContent=o.assign||'Assign Users';
     dScrim.hidden=false;
     document.getElementById('v5-doneOk').focus();
   };
@@ -16700,7 +16701,7 @@ window.__hasErr5=function(sec){
   window.__created5=function(){
     var st=window.__state5.save(), name=document.getElementById('v5-policyName').value.trim();
     var i=window.__pols5.add(st.cat,name,st,window.__editor5.facts());
-    window.__doneDlg5({title:'Leave policy created',name:name,
+    window.__doneDlg5({title:'Leave policy created',name:name,assign:'Assign',
       onDone:function(){ window.__drawer5.close(); },
       onAssign:function(){
         window.__pols5.edit(i);
