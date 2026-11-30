@@ -4064,13 +4064,13 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var saved=null; try{saved=localStorage.getItem('lp-v5prob');}catch(e){}
   apply(saved==='1');
 })();
-/* V2's Who is eligible? is off unless ticked; without it the users section is Assignment, not Eligibility Criteria */
+/* V1's Who is eligible? is off unless ticked; either way the users section is called Assignment */
 (function(){
   "use strict";
   var opt=document.getElementById('v5-eligOpt');
-  function title(on){
+  function title(){
     var h=document.getElementById('v5-empTitle');
-    if(h&&h.firstChild) h.firstChild.nodeValue=(on?'Eligibility Criteria':'Assignment')+' ';
+    if(h&&h.firstChild) h.firstChild.nodeValue='Assignment ';
   }
   function apply(on){
     document.body.classList.toggle('v5elig',on);
