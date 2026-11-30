@@ -2620,7 +2620,7 @@ body[data-v="5"] .v5menufoot button{box-sizing:border-box;display:flex;align-ite
   color:#475467;text-align:left;white-space:nowrap;transition:background-color .12s,color .12s}
 body[data-v="5"] .v5menufoot button:hover{background:#F2F4F7;color:#344054}
 body[data-v="5"] .v5menufoot button:focus-visible{outline:2px solid #2970FF;outline-offset:-2px}
-body[data-v="5"] .v5menufoot svg{display:block;flex:none}
+body[data-v="5"] .v5menufoot :is(svg,i.ph){display:block;flex:none}
 /* a label with a line of description under it, as the tier questions have */
 body[data-v="5"] :is(.v5fields,#v5-vacDrawer) .setting-label{display:flex;flex-direction:column;gap:4px;min-width:0}
 body[data-v="5"] .v5desc{font-size:12px;font-weight:500;line-height:18px;color:#667085;text-wrap:pretty}
@@ -2770,8 +2770,8 @@ body[data-v="5"] .v5emppg .pgdots{display:grid;place-items:center;min-width:36px
 body[data-v="5"] .v5emppg .selcombo{min-width:0;width:auto}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield{width:auto;height:36px;padding:0 38px 0 14px;border-color:#D0D5DD;background-color:#fff;
   box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:600;line-height:20px;color:#344054;
-  background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23344054' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 12.5L10 7.5L5 12.5' stroke='%23101828' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23344054' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23101828' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:hover,[aria-expanded="true"]){border-color:#D0D5DD;background-color:#F9FAFB;color:#101828}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:focus,:focus-visible){outline:none;border-color:#D0D5DD;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px rgba(152,162,179,.14)}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):focus:not(:focus-visible):not([aria-expanded="true"]){box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -3395,8 +3395,8 @@ body[data-v="5"] .v5grp .gsub{display:flex;align-items:center;gap:6px;font-size:
 /* a group's row: chevron, "Name (N)", then More Options */
 body[data-v="5"] .v5grp{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px;box-sizing:border-box;border-top:1px solid #EAECF0;background:#fff;cursor:pointer}
 body[data-v="5"] .v5grp .cv{display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
-body[data-v="5"] .v5grp .cv img{display:block;transition:transform .15s ease}
-body[data-v="5"] .v5grp .cv[aria-expanded="true"] img{transform:rotate(90deg)}
+body[data-v="5"] .v5grp .cv :is(img,i.ph){display:block;transition:transform .15s ease}
+body[data-v="5"] .v5grp .cv[aria-expanded="true"] :is(img,i.ph){transform:rotate(90deg)}
 body[data-v="5"] .v5grp .gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#101828}
 /* a disabled category says so beside its name */
@@ -3482,10 +3482,27 @@ body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible) img{di
 body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible) img.on{display:block}
 /* Phosphor icons in place of the exported SVGs, sized by font-size; they take their button's colour
    (icon buttons: #475467, darker on hover, #D0D5DD disabled; Delete in a row menu turns red with its label) */
-body[data-v="5"] i.ph:is(.ic16,.ic20,.ic24){display:block;flex:none;line-height:1}
-body[data-v="5"] i.ph.ic16{font-size:16px}
-body[data-v="5"] i.ph.ic20{font-size:20px}
-body[data-v="5"] i.ph.ic24{font-size:24px}
+/* the size classes weigh nothing (:where), so a rule that hides or places an icon still wins */
+:where(body[data-v="5"]) :where(i:is(.ph,.ph-fill):is(.ic12,.ic16,.ic20,.ic24)){display:block;flex:none;line-height:1}
+:where(body[data-v="5"]) :where(i:is(.ph,.ph-fill)).ic12{font-size:12px}
+:where(body[data-v="5"]) :where(i:is(.ph,.ph-fill)).ic16{font-size:16px}
+:where(body[data-v="5"]) :where(i:is(.ph,.ph-fill)).ic20{font-size:20px}
+:where(body[data-v="5"]) :where(i:is(.ph,.ph-fill)).ic24{font-size:24px}
+/* icons that were exported in a colour of their own keep it; the rest take their button's or text's colour */
+body[data-v="5"] :is(.v5catsearch,.empsearch) > i.ph,
+body[data-v="5"] .v5setnavi > i.ph,
+body[data-v="5"] .v5grp .cv > i.ph,
+body[data-v="5"] .prcal > i.ph{color:#667085}
+body[data-v="5"] .v5dropic > i.ph{color:#475467}
+body[data-v="5"] .v5polmenu [role="menuitem"]:not(.del) > i.ph{color:#475467}
+body[data-v="5"] :is(.v5aiopen,.v5aibtn,.v5upgo,.v5aihd) > i.ph-sparkle{color:#2970FF}
+body[data-v="5"] .v5cautionhd > i:is(.ph,.ph-fill){margin-top:2px;font-size:16px;color:#DC6803}
+/* the locks: filled, gray, sized by their own class */
+body[data-v="5"] :is(.v5assignlock,.v5steplock,.v5lockic){color:#98A2B3;line-height:1}
+body[data-v="5"] :is(.v5assignlock,.v5steplock){font-size:16px}
+body[data-v="5"] .v5lockic{font-size:20px}
+/* the kebab (Figma 885:1472) */
+body[data-v="5"] svg.kebab{display:block;flex:none}
 body[data-v="5"] .empclear i.ph{color:#98A2B3}
 body[data-v="5"] i.ph.sline-ic{font-size:16px;line-height:16px;color:#079455}
 body[data-v="5"] .v5polempty{padding:12px 16px;border-top:1px solid #EAECF0;font-size:14px;color:#667085}
@@ -3631,9 +3648,9 @@ body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick){position:relative;d
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) > .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) .phold{color:#98A2B3}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick){background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23667085' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick)[aria-expanded="true"]{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 12.5L10 7.5L5 12.5' stroke='%23667085' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick) > .chev{display:none}
 body[data-v="5"] #v5-drawer .mdcombo > .pickfield > .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;color:#667085}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):hover{border-color:#98A2B3}
@@ -3644,7 +3661,7 @@ body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick).bad{border-color:#D
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick).bad:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(220,38,38,.16)}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):is(:disabled,:disabled:hover){background-color:#F9FAFB;border-color:#D0D5DD;color:#98A2B3;cursor:not-allowed}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):is(:disabled,:disabled:hover){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
 
 /* the menu */
 body[data-v="5"] #v5-drawer .combo > .menu:not(.mdmenu){top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:45;
@@ -3672,7 +3689,7 @@ body[data-v="5"] #v5-drawer .combo .menu-item:is(:hover,.on) .label{background:#
 body[data-v="5"] #v5-drawer .combo .menu-item:focus-visible .label{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label{background:#F2F4F7;color:#101828}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label::after{content:"";grid-column:2;grid-row:1;width:16px;height:16px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M13.3333 4L6 11.3333L2.66667 8' stroke='%232970FF' stroke-width='1.33333' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath fill='%232970FF' d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") no-repeat center}
 /* with a description under it, the check (or checkbox) is centred on both lines */
 body[data-v="5"] #v5-drawer .combo .menu-item .label:has(.od)::after,
 body[data-v="5"] #v5-drawer .combo .menu-item .label:has(.od)::before{grid-row:1 / span 2}
@@ -3884,9 +3901,9 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):disabled .chev path{stroke:#D0D5DD}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):disabled .chev.ph{color:#D0D5DD}
 /* the native select draws the same 20px chevron as the pickers: #667085, #D0D5DD when disabled */
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23667085' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
 /* a disabled picker keeps its own chevron only; the background one is for fields that don't draw one */
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:has(> .chev){background-image:none}
 /* in the editor a picker's chevron is its background, 12px from the right end, enabled or not: disabled, it only turns #D0D5DD
@@ -3898,7 +3915,7 @@ body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disab
 /* Leave year renews on: the menu is as wide as its field, its descriptions wrapping inside it */
 body[data-v="5"] #v5-drawer #v5-panels .pickcombo[data-pick="reset"] > .menu:not(.mdmenu){width:100%;min-width:0;max-width:none}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:not(.bad){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
 /* number stepper: 36px right padding for the buttons; 26px buttons inset 4px, 2px apart, 4px corners,
    #F2F4F7 with a #667085 chevron, shown on hover or focus (120ms fade); hover #EAECF0, pressed #D0D5DD,
    at the limit #D0D5DD; hidden while the field is disabled */
@@ -4687,11 +4704,11 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <button type="button" class="v5setnavi" data-setnav="tracking">Time Tracking</button>
         <button type="button" class="v5setnavi" data-setnav="timeoff" aria-current="page">Time Off</button>
         <button type="button" class="v5setnavi">Expenses</button>
-        <button type="button" class="v5setnavi" aria-expanded="false">Payroll<img src="assets/chevron-down-20.svg" width="20" height="20" alt=""></button>
-        <button type="button" class="v5setnavi" aria-expanded="false">Onboarding<img src="assets/chevron-down-20.svg" width="20" height="20" alt=""></button>
+        <button type="button" class="v5setnavi" aria-expanded="false">Payroll<i class="ph ph-caret-down ic20" aria-hidden="true"></i></button>
+        <button type="button" class="v5setnavi" aria-expanded="false">Onboarding<i class="ph ph-caret-down ic20" aria-hidden="true"></i></button>
         <button type="button" class="v5setnavi">HR</button>
         <button type="button" class="v5setnavi">Company Info</button>
-        <button type="button" class="v5setnavi" aria-expanded="false">API Integration<img src="assets/chevron-down-20.svg" width="20" height="20" alt=""></button>
+        <button type="button" class="v5setnavi" aria-expanded="false">API Integration<i class="ph ph-caret-down ic20" aria-hidden="true"></i></button>
         <button type="button" class="v5setnavi">Form I-9</button>
         <button type="button" class="v5setnavi">Org Chart</button>
       </nav>
@@ -4714,7 +4731,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             <div class="v5tenrow" role="row"><span role="cell">Union – WATG Config</span><span role="cell" class="n">3</span><span role="cell" class="n">60 months</span><span role="cell"><button type="button" class="v5tenedit" aria-label="Edit Union – WATG Config"><i class="ph ph-pencil-simple" aria-hidden="true"></i></button></span></div>
             <div class="v5tenrow" role="row"><span role="cell">Union – UGS – Config</span><span role="cell" class="n">3</span><span role="cell" class="n">96 months</span><span role="cell"><button type="button" class="v5tenedit" aria-label="Edit Union – UGS – Config"><i class="ph ph-pencil-simple" aria-hidden="true"></i></button></span></div>
           </div>
-          <button type="button" class="v5catact" id="v5-addTenureBtn"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Tenure Configuration</button>
+          <button type="button" class="v5catact" id="v5-addTenureBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Tenure Configuration</button>
         </div>
       </section>
       </div>
@@ -4736,11 +4753,11 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <button type="button" role="tab" aria-selected="true" data-on="1">Enabled<span class="cnt"></span></button>
           <button type="button" role="tab" aria-selected="false" data-on="0">Disabled<span class="cnt"></span></button>
         </div>
-        <label class="v5catsearch v5polsearch"><img src="assets/search-md-20.svg" width="20" height="20" alt=""><input type="search" id="v5-sickSearch" placeholder="Search" aria-label="Search state mandated sick leave" autocomplete="off"></label>
+        <label class="v5catsearch v5polsearch"><i class="ph ph-magnifying-glass ic20" aria-hidden="true"></i><input type="search" id="v5-sickSearch" placeholder="Search" aria-label="Search state mandated sick leave" autocomplete="off"></label>
         </div>
         <div class="v5poltbl v5grptbl" id="v5-sickTbl" role="table" aria-labelledby="v5-sickHd"></div>
         <div class="v5catacts">
-          <button type="button" class="v5catact" id="v5-addSickBtn"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Category</button>
+          <button type="button" class="v5catact" id="v5-addSickBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Category</button>
         </div>
         </div>
       </section>
@@ -4754,7 +4771,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <div class="v5setmain v5polmain">
         <div class="v5poltbl" id="v5-vacTbl" role="table" aria-labelledby="v5-vacHd"></div>
         <div class="v5catacts">
-          <button type="button" class="v5catact" id="v5-addVacBtn"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Vacation Payout</button>
+          <button type="button" class="v5catact" id="v5-addVacBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Vacation Payout</button>
         </div>
         </div>
       </section>
@@ -4782,7 +4799,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <h2 id="v5-polHd">Custom Leaves</h2>
           <p>Group similar leave policies into categories, and set how users earn and use time off in each.</p>
           <!-- the entry point to the help videos on setting up policies -->
-          <button type="button" class="v5tutorial" id="v5-tutorialBtn"><img src="assets/play-blue-20.svg" width="20" height="20" alt=""><span>Watch tutorial</span></button>
+          <button type="button" class="v5tutorial" id="v5-tutorialBtn"><i class="ph ph-play-circle ic20" aria-hidden="true"></i><span>Watch tutorial</span></button>
         </div>
         <div class="v5setmain v5polmain">
         <!-- Figma 856:838 — enabled and disabled categories on separate tabs, each with its count -->
@@ -4791,14 +4808,14 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <button type="button" role="tab" aria-selected="true" data-on="1">Enabled<span class="cnt"></span></button>
           <button type="button" role="tab" aria-selected="false" data-on="0">Disabled<span class="cnt"></span></button>
         </div>
-        <label class="v5catsearch v5polsearch"><img src="assets/search-md-20.svg" width="20" height="20" alt=""><input type="search" id="v5-catSearch" placeholder="Search" aria-label="Search leave categories and policies" autocomplete="off"></label>
+        <label class="v5catsearch v5polsearch"><i class="ph ph-magnifying-glass ic20" aria-hidden="true"></i><input type="search" id="v5-catSearch" placeholder="Search" aria-label="Search leave categories and policies" autocomplete="off"></label>
         </div>
         <div class="v5poltbl v5grptbl" id="v5-polTbl" role="table" aria-labelledby="v5-polHd"></div>
         <!-- under the table: a new category, or Upload policy documents to open them, pre-filled, for review;
              a new policy is added inside its category, under the category's policies -->
         <div class="v5catacts">
-          <button type="button" class="v5catact" id="v5-addCatBtn"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Category</button>
-          <button type="button" class="v5catact v5aibtn" id="v5-uploadBtn"><img src="assets/stars-02-gradient-16.svg" width="20" height="20" alt=""><span>Build with AI</span></button>
+          <button type="button" class="v5catact" id="v5-addCatBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Category</button>
+          <button type="button" class="v5catact v5aibtn" id="v5-uploadBtn"><i class="ph ph-sparkle ic20" aria-hidden="true"></i><span>Build with AI</span></button>
         </div>
         </div>
       </section>
@@ -4932,7 +4949,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <p class="v5tennote" id="v5-tenNote">Tenure is calculated starting from Month 0 (i.e., Year 1 = Months 0-11)</p>
       <div class="v5tenlist" id="v5-tenList" aria-describedby="v5-tenNote"></div>
       <p class="v5catdlgerr" id="v5-tenErr" role="alert" hidden></p>
-      <button type="button" class="v5catact" id="v5-tenAdd"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Tenure Bracket</button>
+      <button type="button" class="v5catact" id="v5-tenAdd"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Tenure Bracket</button>
     </div>
   </div>
   <div class="dfoot v5catdlgft">
@@ -4952,7 +4969,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   </header>
   <!-- Full page (Scenarios › Vacation Payout): the leave policy editor's sub header — Exit, the title, then Save -->
   <div class="editor__header v5vacbar" hidden>
-    <button type="button" class="v5exit" id="v5-vacExit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span></button>
+    <button type="button" class="v5exit" id="v5-vacExit"><i class="ph ph-x ic20" aria-hidden="true"></i><span>Exit</span></button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-vacPageTitle">New Vacation Payout</h1>
     <span class="msg" aria-hidden="true"></span>
@@ -5008,7 +5025,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <span class="v5desc" id="v5-vacOvrDesc">Pay a different rate, or use a different method, for specific earning types.</span></div>
         <div class="v5vacctl v5vaclist">
           <div class="v5poltbl" id="v5-vacOvr" role="table" aria-labelledby="v5-vacOvrLbl" aria-describedby="v5-vacOvrDesc"></div>
-          <button type="button" class="v5catact" id="v5-vacAddOvr"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Override</button>
+          <button type="button" class="v5catact" id="v5-vacAddOvr"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Override</button>
         </div>
       </div>
     </section>
@@ -5017,12 +5034,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <!-- as the leave policy's Assignment: locked while the payout is new (no search or Add, an empty state saying why);
            once it exists, search on the left, Add on the right, and the users it applies to -->
       <div class="setting">
-        <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Assigned users<img class="v5assignlock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked"></label>
+        <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Assigned users<i class="ph-fill ph-lock v5assignlock" role="img" aria-label="Locked"></i></label>
           <span class="v5desc" id="v5-vacAppDesc">Users who have this payout today.</span></div>
         <div class="v5assignedctl">
           <div class="v5emptools" id="v5-vacAppTools" hidden>
             <label class="empsearch">
-              <img src="assets/search-md-20.svg" width="20" height="20" alt="">
+              <i class="ph ph-magnifying-glass ic20" aria-hidden="true"></i>
               <input type="search" id="v5-vacAppSearch" placeholder="Search" aria-label="Search assigned users by name or code" autocomplete="off">
               <button type="button" class="empclear" id="v5-vacAppClear" aria-label="Clear search" hidden><i class="ph ph-x ic20" aria-hidden="true"></i></button>
             </label>
@@ -5060,12 +5077,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   <!-- Figma 7757:21023 — sub header: Exit, the page's title, then Create -->
   <div class="editor__header">
     <button type="button" class="v5exit" id="v5-cancelBtn">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span>
+      <i class="ph ph-x ic20" aria-hidden="true"></i><span>Exit</span>
     </button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-drawerTitle">New Leave Policy</h1>
     <span class="msg" id="v5-footMsg" aria-live="polite"></span>
-    <button type="button" class="v5aiopen" id="v5-aiBtn" aria-haspopup="dialog" hidden><img src="assets/stars-02-gradient-16.svg" width="20" height="20" alt=""><span class="v5aibtn"><span>Build with AI</span></span></button>
+    <button type="button" class="v5aiopen" id="v5-aiBtn" aria-haspopup="dialog" hidden><i class="ph ph-sparkle ic20" aria-hidden="true"></i><span class="v5aibtn"><span>Build with AI</span></span></button>
     <button type="button" class="btn primary v5create" id="v5-saveBtn">Create Policy</button>
   </div>
 
@@ -5091,10 +5108,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
               <div class="setting-label"><label class="setting-title" id="v5-catLbl">Category <span class="req" aria-hidden="true">*</label></div></span>
               <!-- the category can be changed only while the policy is new; creating it locks the category -->
               <div class="combo dccat" id="v5-catCombo">
-                <button type="button" class="dmpick" id="v5-leaveCategory" aria-haspopup="listbox" aria-expanded="false" aria-controls="v5-catMenu"><span class="txt">Sick Leave</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" stroke="#667085"/></svg></button>
+                <button type="button" class="dmpick" id="v5-leaveCategory" aria-haspopup="listbox" aria-expanded="false" aria-controls="v5-catMenu"><span class="txt">Sick Leave</span><i class="ph ph-caret-down chev" aria-hidden="true"></i></button>
                 <div class="menu dcmenu" id="v5-catMenu" hidden>
                   <div class="menu-list" id="v5-catList" role="listbox" aria-labelledby="v5-catLbl"></div>
-                  <div class="v5menufoot"><button type="button" data-add-cat><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.16667V15.8333M4.16667 10H15.8333" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>Add Category</button></div>
+                  <div class="v5menufoot"><button type="button" data-add-cat><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Category</button></div>
                 </div>
               </div>
             </div>
@@ -5113,13 +5130,13 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             <!-- the policy's tenure for every tier; None keeps one set of settings, anything else gives each tier its own tab -->
             <div class="combo pickcombo" data-pick="tenure" id="v5-tenureCombo">
               <input type="hidden" id="v5-tenurePick" data-f="tenure" value="None">
-              <button type="button" class="dmpick combo-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="v5-tenureLbl v5-tenureTxt" aria-describedby="v5-tenureDesc"><span class="txt" id="v5-tenureTxt">None</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" stroke="#667085"/></svg></button>
+              <button type="button" class="dmpick combo-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="v5-tenureLbl v5-tenureTxt" aria-describedby="v5-tenureDesc"><span class="txt" id="v5-tenureTxt">None</span><i class="ph ph-caret-down chev" aria-hidden="true"></i></button>
               <div class="menu dcmenu" hidden><div class="menu-list" role="listbox" aria-labelledby="v5-tenureLbl">
                 <button type="button" class="menu-item" role="option" data-value="None" aria-selected="true"><span class="label"><b>None</b></span></button>
                 <button type="button" class="menu-item" role="option" data-value="Union – WATG Config" aria-selected="false"><span class="label"><b>Union – WATG Config</b></span></button>
                 <button type="button" class="menu-item" role="option" data-value="Union – UGS – Config" aria-selected="false"><span class="label"><b>Union – UGS – Config</b></span></button>
               </div>
-              <div class="v5menufoot"><button type="button" data-add-tenure><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.16667V15.8333M4.16667 10H15.8333" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>Add Tenure</button></div></div>
+              <div class="v5menufoot"><button type="button" data-add-tenure><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Tenure</button></div></div>
             </div>
           </div>
           </div>
@@ -5166,18 +5183,18 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
                     of these rules</div>
                   <div class="v5rulelist" id="v5-ruleList"></div>
                   <p class="v5ruleerr" id="v5-ruleErr" role="alert" hidden>Choose at least one value for each rule.</p>
-                  <button type="button" class="v5ruleadd" id="v5-ruleAdd"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Rule</button>
+                  <button type="button" class="v5ruleadd" id="v5-ruleAdd"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Rule</button>
                 </div>
                 <p class="v5rulecount" id="v5-ruleCount" aria-live="polite"></p>
               </div>
             </div>
             <div class="setting v5assigned">
-              <div class="setting-label"><label class="setting-title" id="v5-assignedLbl">Assigned users<img class="v5assignlock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked"></label><span class="v5desc">Users who have this policy today.</span></div>
+              <div class="setting-label"><label class="setting-title" id="v5-assignedLbl">Assigned users<i class="ph-fill ph-lock v5assignlock" role="img" aria-label="Locked"></i></label><span class="v5desc">Users who have this policy today.</span></div>
               <div class="v5assignedctl">
           <!-- above the table: search on the left, Add on the right; hidden while creating, as users are assigned once the policy exists -->
           <div class="v5emptools" hidden>
             <label class="empsearch">
-              <img src="assets/search-md-20.svg" width="20" height="20" alt="">
+              <i class="ph ph-magnifying-glass ic20" aria-hidden="true"></i>
               <input type="search" id="v5-empSearch" placeholder="Search" aria-label="Search assigned users by name or code" autocomplete="off">
               <button type="button" class="empclear" id="v5-empClear" aria-label="Clear search" hidden><i class="ph ph-x ic20" aria-hidden="true"></i></button>
             </label>
@@ -5214,7 +5231,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <!-- the edit screen's caution, said ahead of time: changing a policy once it is in use is costly -->
         <div class="caution" role="note" aria-labelledby="v5-cautionTitle">
           <div class="v5cautionhd">
-            <img src="assets/alert-triangle-fill-16.svg" width="16" height="16" alt="">
+            <i class="ph-fill ph-warning ic16" aria-hidden="true"></i>
             <p id="v5-cautionTitle">Read this before creating</p>
           </div>
           <ul>
@@ -5287,10 +5304,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <p class="prempty" data-prempty hidden></p>
         <div class="prlive" data-prlive>
           <div class="prdates">
-            <div class="prdate"><input type="text" id="v5-prFrom" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" aria-label="Hire date (MM/DD/YYYY)"><input type="date" class="prpick" tabindex="-1" aria-hidden="true"><button type="button" class="prcal" aria-label="Choose hire date"><img src="assets/calendar.svg" width="20" height="20" alt=""></button></div>
+            <div class="prdate"><input type="text" id="v5-prFrom" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" aria-label="Hire date (MM/DD/YYYY)"><input type="date" class="prpick" tabindex="-1" aria-hidden="true"><button type="button" class="prcal" aria-label="Choose hire date"><i class="ph ph-calendar-blank ic20" aria-hidden="true"></i></button></div>
             <span class="dash" aria-hidden="true">&ndash;</span>
             <!-- the accrual year's last day: shown for context, not editable -->
-            <div class="prdate"><input type="text" id="v5-prTo" aria-label="End of accrual year" readonly tabindex="-1"><span class="prcal" aria-hidden="true"><img src="assets/calendar.svg" width="20" height="20" alt=""></span></div>
+            <div class="prdate"><input type="text" id="v5-prTo" aria-label="End of accrual year" readonly tabindex="-1"><span class="prcal" aria-hidden="true"><i class="ph ph-calendar-blank ic20" aria-hidden="true"></i></span></div>
           </div>
           <!-- a dot at each month's first day; blue from the hire date to the accrual year's end -->
           <div class="prchart">
@@ -5314,7 +5331,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   <div class="v5aiscrim" id="v5-aiScrim" hidden></div>
   <aside class="v5ai" id="v5-ai" role="dialog" aria-modal="true" aria-labelledby="v5-aiTitle" hidden>
     <header class="v5aihd">
-      <img src="assets/stars-02-gradient-16.svg" width="20" height="20" alt="">
+      <i class="ph ph-sparkle ic20" aria-hidden="true"></i>
       <h2 id="v5-aiTitle"><span>Build with AI</span></h2>
       <button type="button" class="v5aix" id="v5-aiX" aria-label="Close"><i class="ph ph-x ic20" aria-hidden="true"></i></button>
     </header>
@@ -5326,7 +5343,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         </div>
         <label class="v5drop" id="v5-aiDrop">
           <input type="file" class="sr" id="v5-aiFile" accept=".pdf,.doc,.docx,.txt">
-          <span class="v5dropic" aria-hidden="true"><img src="assets/upload-cloud-02.svg" width="20" height="20" alt=""></span>
+          <span class="v5dropic" aria-hidden="true"><i class="ph ph-cloud-arrow-up ic20" aria-hidden="true"></i></span>
           <span class="v5dropbig">
             <b class="t">Upload your policy document</b>
             <span class="d">Drag &amp; Drop your file</span>
@@ -5339,7 +5356,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <div class="v5file" id="v5-aiDoc" hidden>
         <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-aiDocExt"></b></span>
         <div class="v5finfo"><b id="v5-aiDocName"></b><span class="st" id="v5-aiDocSt"></span><div class="v5bar2" id="v5-aiDocBar" hidden><i></i></div></div>
-        <button type="button" class="v5upgo" id="v5-aiGo"><img src="assets/stars-02-gradient-16.svg" width="16" height="16" alt=""><span>Upload</span></button>
+        <button type="button" class="v5upgo" id="v5-aiGo"><i class="ph ph-sparkle ic16" aria-hidden="true"></i><span>Upload</span></button>
         <button type="button" class="v5uptrash" id="v5-aiDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
         <button type="button" class="v5fileremove" id="v5-aiDocRemove">Replace</button>
       </div>
@@ -5443,7 +5460,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 <aside class="drawer" id="v5-upload" role="dialog" aria-modal="true" aria-labelledby="v5-upTitle" hidden>
   <div class="editor__header">
     <button type="button" class="v5exit" id="v5-upCancel">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exit</span>
+      <i class="ph ph-x ic20" aria-hidden="true"></i><span>Exit</span>
     </button>
     <span class="v5rule" aria-hidden="true"></span>
     <h1 id="v5-upTitle">Upload Policies</h1>
@@ -5487,7 +5504,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           </div>
           <label class="v5drop" id="v5-drop">
             <input type="file" class="sr" id="v5-upFile" accept=".pdf,.doc,.docx,.txt">
-            <span class="v5dropic" aria-hidden="true"><img src="assets/upload-cloud-02.svg" width="20" height="20" alt=""></span>
+            <span class="v5dropic" aria-hidden="true"><i class="ph ph-cloud-arrow-up ic20" aria-hidden="true"></i></span>
             <span class="v5dropbig">
               <b class="t">Upload your policy document</b>
               <span class="d">Drag &amp; Drop your file</span>
@@ -5502,7 +5519,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <div class="v5file" id="v5-upDoc" hidden>
           <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-upDocExt"></b></span>
           <div class="v5finfo"><b id="v5-upDocName"></b><span class="st" id="v5-upDocSt"></span><div class="v5bar2" id="v5-upDocBar" hidden><i></i></div></div>
-          <button type="button" class="v5upgo" id="v5-upGo"><img src="assets/stars-02-gradient-16.svg" width="16" height="16" alt=""><span>Upload</span></button>
+          <button type="button" class="v5upgo" id="v5-upGo"><i class="ph ph-sparkle ic16" aria-hidden="true"></i><span>Upload</span></button>
           <button type="button" class="v5uptrash" id="v5-upDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
           <button type="button" class="v5fileremove" id="v5-upDocRemove">Replace</button>
         </div>
@@ -5531,7 +5548,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <circle cx="168" cy="168" r="119.5"/><circle cx="168" cy="168" r="143.5"/><circle cx="168" cy="168" r="167.5"/></g>
     </svg>
     <div class="v5done-hd">
-      <span class="v5done-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="v5done-ic" aria-hidden="true"><i class="ph ph-check-circle ic24" aria-hidden="true"></i></span>
       <div class="v5done-txt">
         <h2 id="v5-doneTitle">Leave policy created</h2>
         <p id="v5-doneText"><b id="v5-doneName"></b> has been created successfully. Feel free to assign users to it.</p>
@@ -12245,10 +12262,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         '<div class="menu msmenu" hidden>'+
           /* search block, as in reference/multi-select/MultiSelect.tsx: it sits above the list and doesn't scroll */
           '<div class="dropdown__search"><div class="dropdown__searchbox">'+
-            '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m17.5 17.5-3.6-3.6m2.1-5a7.1 7.1 0 1 1-14.2 0 7.1 7.1 0 0 1 14.2 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+            '<i class="ph ph-magnifying-glass ic16" aria-hidden="true"></i>'+
             '<input type="search" class="mssearch" placeholder="Search" aria-label="Search" autocomplete="off">'+
             '<button type="button" class="msclear" aria-label="Clear search" title="Clear" hidden>'+
-              '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+              '<i class="ph ph-x ic16" aria-hidden="true"></i>'+
             '</button></div></div>'+
           '<div class="menu-list" role="listbox" aria-multiselectable="true">'+
           opts.map(function(o){
@@ -12650,7 +12667,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       var title=(body.match(/>([^<]+)(?:<span class="gdesc"|<\/div>)/)||[])[1]||'';
       /* a section that is not unlocked yet keeps its heading, with a lock at its end */
       if(when&&when[0].indexOf('data-lock')===0)
-        body=body.replace(/^(<div class="grouphead"[^>]*>[^<]*)/,'$1<img class="v5lockic" src="assets/lock-03-20.svg" width="20" height="20" alt="Locked">');
+        body=body.replace(/^(<div class="grouphead"[^>]*>[^<]*)/,'$1<i class="ph-fill ph-lock v5lockic" role="img" aria-label="Locked"></i>');
       /* each section is named by its heading; a tier after the first adds its id, so every id stays unique */
       var sec=title.toLowerCase().replace(/[^a-z]+/g,'-');
       out+='<section class="section" id="'+sec+(tier&&tier!=='t1'?'-'+tier:'')+'" data-sec="'+sec+'"'+
@@ -13584,12 +13601,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 /* ---- number fields: a caret stepper inside the field, in place of the browser's ---- */
 (function(){
   "use strict";
-  /* chevron-up / chevron-down, exactly as exported from Figma (701:11920, 701:11922) */
-  var CHEVRON={
-    up:'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">'+
-       '<path d="M9 7.5L6 4.5L3 7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    down:'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">'+
-       '<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+  /* chevron-up / chevron-down: Phosphor's carets, at 12px */
+  var CHEVRON={up:'<i class="ph ph-caret-up ic12" aria-hidden="true"></i>',down:'<i class="ph ph-caret-down ic12" aria-hidden="true"></i>'};
   /* the buttons always move by a whole unit; typing still accepts any decimal */
   var STEP=1;
   function tidy(n){ return parseFloat(n.toFixed(4)); }
@@ -13666,10 +13679,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var name=row.querySelector('.setting-title');
     b.setAttribute('aria-label','Remove '+(name?name.firstChild.textContent.trim():'setting'));
     b.setAttribute('data-tip','Remove');
-    /* trash-04, as exported from Figma (822:781): a 16.25px glyph centred in its 20px frame */
-    b.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path transform="translate(1.875 1.875)" '+
-      'd="M5.625 0.625H10.625M0.625 3.125H15.625M13.9583 3.125L13.3739 11.8911C13.2862 13.2063 13.2424 13.8639 12.9583 14.3625C12.7083 14.8015 12.331 15.1544 11.8764 15.3747C11.36 15.625 10.7009 15.625 9.38279 15.625H6.86721C5.54909 15.625 4.89003 15.625 4.37361 15.3747C3.91896 15.1544 3.54174 14.8015 3.29165 14.3625C3.00759 13.8639 2.96375 13.2063 2.87607 11.8911L2.29167 3.125" '+
-      'stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.innerHTML='<i class="ph ph-trash ic20" aria-hidden="true"></i>';
     (row.querySelector('.cbrow')||row).appendChild(b);
   });
 })();
@@ -13737,9 +13747,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var it=c.querySelector('.menu-item[data-value="'+v+'"]');
     return it?it.querySelector('b').textContent:v;
   }
-  /* x-close at 16px, as exported from Figma (689:18890) */
-  var XCLOSE='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">'+
-    '<path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* the chip's x: Phosphor's, at 16px */
+  var XCLOSE='<i class="ph ph-x ic16" aria-hidden="true"></i>';
   /* the field is one line: chips are kept while they fit, and a count stands in for the rest */
   function paint(c){
     var vals=values(c), box=c.querySelector('.mschips'), h='';
@@ -14461,8 +14470,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var noMatch=document.getElementById('v5-empNoMatch'), pager=document.getElementById('v5-empPager'),
         perSel=document.getElementById('v5-empPer'), pgInfo=document.getElementById('v5-empPgInfo'), pgNav=document.getElementById('v5-empPgNav');
     var PER=10, page=1;
-    var CHEV={prev:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      next:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+    var CHEV={prev:'<i class="ph ph-caret-left ic20" aria-hidden="true"></i>',next:'<i class="ph ph-caret-right ic20" aria-hidden="true"></i>'};
     /* up to 7 pages show every number; past that, the first and last stay, with the current page's neighbours and "…" between */
     function pageList(n){
       var out=[], k;
@@ -14503,7 +14511,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         return '<tr data-code="'+e.code+'"><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+esc(initials(e.name))+'</span>'+
           '<span class="v5empid"><span class="v5empname">'+esc(e.name)+'</span><span class="v5empcode">'+e.code+'</span></span></span></td>'+
           '<td>'+e.acc+'</td><td class="num">'+(Math.round(e.bal*100)/100)+'</td>'+
-          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button></td></tr>';
+          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
       }).join('');
       /* no users: the table keeps its headers and says so under them; a search with no match hides it */
       rows.closest('table').hidden=!list.length&&!!all.length;
@@ -14944,7 +14952,7 @@ window.__hasErr5=function(sec){
     var list=cards(), html='';
     list.forEach(function(c,i){
       html+='<button type="button" class="v5step" data-goto="'+c.dataset.sec+'"><span class="v5lab">'+title(c)+'</span>'+
-        (c.classList.contains('v5locked')?'<img class="v5steplock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked">':'')+'</button>';
+        (c.classList.contains('v5locked')?'<i class="ph-fill ph-lock v5steplock" role="img" aria-label="Locked"></i>':'')+'</button>';
     });
     if(nav.innerHTML!==html) nav.innerHTML=html;
     list.forEach(function(c){
@@ -15590,11 +15598,11 @@ window.__hasErr5=function(sec){
     });
     return g;
   }
-  var KEBAB='<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i>';
+  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function item(act,label,icon,cls,dis){
     return '<button type="button" role="menuitem" data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(dis?' disabled title="'+dis+'"':'')+'>'+icon+label+'</button>';
   }
-  var I={add:'<img src="assets/plus-gray-20.svg" width="20" height="20" alt="">',edit:'<img src="assets/edit-01-20.svg" width="20" height="20" alt="">',
+  var I={add:'<i class="ph ph-plus ic20" aria-hidden="true"></i>',edit:'<i class="ph ph-pencil-simple ic20" aria-hidden="true"></i>',
     del:'<i class="ph ph-trash ic20" aria-hidden="true"></i>',
     off:'<i class="ph ph-prohibit" aria-hidden="true"></i>',on:'<i class="ph ph-check-circle" aria-hidden="true"></i>'};
   function kebab(label,items){
@@ -15617,7 +15625,7 @@ window.__hasErr5=function(sec){
     return '<div class="v5polrow" role="row" data-i="'+i+'"><span class="nm" role="cell" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+
       '<span role="cell">'+fx+'</span><span class="n" role="cell">'+p.emp+'</span>'+
       '<span class="act" role="cell"><button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(p.name)+'">'+
-      '<img src="assets/users-plus-20.svg" width="20" height="20" alt=""></button>'+
+      '<i class="ph ph-user-plus ic20" aria-hidden="true"></i></button>'+
       /* a policy assigned to users can't be deleted until they're moved off it */
       kebab(p.name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',p.emp?'Assigned to users, so it can\u2019t be deleted. Move them off it first.':''))+'</span></div>';
   }
@@ -15647,7 +15655,7 @@ window.__hasErr5=function(sec){
       var open=t&&!byName?true:!!opened[g.key];
       html+='<div class="v5grp" role="row" data-g="'+esc(g.key)+'">'+
         '<button type="button" class="cv" aria-expanded="'+open+'" aria-label="'+(open?'Hide ':'Show ')+esc(g.key)+' policies">'+
-        '<img src="assets/chevron-right-gray-20.svg" width="20" height="20" alt=""></button>'+
+        '<i class="ph ph-caret-right ic20" aria-hidden="true"></i></button>'+
         '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.key)+'</span>'+gsub(g)+'</span>'+kebab(g.key,groupMenu(g))+'</div>';
       if(!open) return;
       html+='<div class="v5grpbody" role="rowgroup"><div class="v5grpinner" role="presentation">';
@@ -15656,7 +15664,7 @@ window.__hasErr5=function(sec){
       html+='</div>';
       /* an open category ends with its own Add Leave Policy */
       html+='<div class="v5grpadd" role="row"><span role="cell"><button type="button" class="v5catact" data-addpol aria-label="Add leave policy to '+esc(g.key)+'">'+
-        '<img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Leave Policy</button></span></div></div>';
+        '<i class="ph ph-plus ic20" aria-hidden="true"></i>Add Leave Policy</button></span></div></div>';
     });
     if(!any) html+='<div class="v5polempty" role="row"><span role="cell">'+(t?'No categories or policies match “'+esc(q.value.trim())+'”.':'No '+(showOn?'enabled':'disabled')+' categories.')+'</span></div>';
     tbl.innerHTML=html;
@@ -15749,8 +15757,8 @@ window.__hasErr5=function(sec){
     var name=row.firstElementChild.textContent, cell=row.lastElementChild;
     cell.classList.add('act');
     cell.innerHTML='<span class="v5polkebab"><button type="button" data-tip="More Options" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(name)+'">'+
-      '<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button>'+
-      '<span class="v5polmenu" role="menu" hidden><button type="button" role="menuitem" data-act="edit"><img src="assets/edit-01-20.svg" width="20" height="20" alt="">Edit</button>'+
+      '<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
+      '<span class="v5polmenu" role="menu" hidden><button type="button" role="menuitem" data-act="edit"><i class="ph ph-pencil-simple ic20" aria-hidden="true"></i>Edit</button>'+
       '<button type="button" role="menuitem" class="del" data-act="delete"><i class="ph ph-trash ic20" aria-hidden="true"></i>Delete</button></span></span>';
     cell.addEventListener('click',function(e){
       var k=e.target.closest('.v5polkebab > button');
@@ -15820,8 +15828,8 @@ window.__hasErr5=function(sec){
     var el=document.createElement('div'); el.className='toast'; el.textContent=t;
     document.body.appendChild(el); setTimeout(function(){ el.remove(); },3000);
   }
-  var KEBAB='<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i>';
-  var I={edit:'<img src="assets/edit-01-20.svg" width="20" height="20" alt="">',
+  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var I={edit:'<i class="ph ph-pencil-simple ic20" aria-hidden="true"></i>',
     del:'<i class="ph ph-trash ic20" aria-hidden="true"></i>'};
   function item(act,label,icon,cls,dis){
     return '<button type="button" role="menuitem" data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(dis?' disabled title="'+dis+'"':'')+'>'+icon+label+'</button>';
@@ -15831,7 +15839,7 @@ window.__hasErr5=function(sec){
       '<span class="v5polmenu" role="menu" hidden>'+items+'</span></span>';
   }
   function assign(name){
-    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><img src="assets/users-plus-20.svg" width="20" height="20" alt=""></button>';
+    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><i class="ph ph-user-plus ic20" aria-hidden="true"></i></button>';
   }
   function editDel(name,lock){ return kebab(name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',lock)); }
 
@@ -15864,7 +15872,7 @@ window.__hasErr5=function(sec){
       var open=t&&!byName?true:!!sOpen[g.cat], n=g.pols.length, u=users(g);
       html+='<div class="v5grp" role="row" data-g="'+gi+'">'+
         '<button type="button" class="cv" aria-expanded="'+open+'" aria-label="'+(open?'Hide ':'Show ')+esc(g.cat)+' policies">'+
-        '<img src="assets/chevron-right-gray-20.svg" width="20" height="20" alt=""></button>'+
+        '<i class="ph ph-caret-right ic20" aria-hidden="true"></i></button>'+
         '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.cat)+'</span>'+
         '<span class="gsub"><span class="v5grpbadge'+(g.meta.paid!=='unpaid'?' paid">Paid':'">Unpaid')+'</span>'+
         '<span aria-hidden="true">•</span>'+n+(n===1?' policy':' policies')+'<span aria-hidden="true">•</span>'+u+(u===1?' user':' users')+'</span></span>'+
@@ -15881,7 +15889,7 @@ window.__hasErr5=function(sec){
         });
       }
       html+='</div><div class="v5grpadd" role="row"><span role="cell"><button type="button" class="v5catact" data-addpol>'+
-        '<img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Add Leave Policy</button></span></div></div>';
+        '<i class="ph ph-plus ic20" aria-hidden="true"></i>Add Leave Policy</button></span></div></div>';
     });
     if(!any) html+='<div class="v5polempty" role="row"><span role="cell">'+(t?'No states or policies match “'+esc(sQ.value.trim())+'”.':'No '+(showOn?'enabled':'disabled')+' categories.')+'</span></div>';
     sTbl.innerHTML=html;
@@ -16046,7 +16054,7 @@ window.__hasErr5=function(sec){
       return '<tr><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+initials(p[0])+'</span>'+
         '<span class="v5empid"><span class="v5empname">'+esc(p[0])+'</span><span class="v5empcode">E20'+(11+i)+'</span></span></span></td>'+
         '<td>'+p[1]+'</td><td>\u2014</td><td>Active</td>'+
-        '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button></td></tr>';
+        '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
     }).join('');
     document.getElementById('v5-vacAppEmptyTxt').textContent=v?'Add users to apply this payout to them.':'Users are assigned once the payout is created.';
     document.getElementById('v5-vacAppEmpty').hidden=!!list.length;
@@ -16955,8 +16963,8 @@ window.__hasErr5=function(sec){
       errEl=document.getElementById('v5-ruleErr'), matchBox=box.querySelector('.v5rulesel[data-k="match"]'),
       radios=[].slice.call(document.querySelectorAll('#v5-elig input[name="v5elig"]')),
       save=document.getElementById('v5-saveBtn'), footMsg=document.getElementById('v5-footMsg');
-  var CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" stroke="#667085"/></svg>',
-      X='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  var CHEV='<i class="ph ph-caret-down chev" aria-hidden="true"></i>',
+      X='<i class="ph ph-x ic20" aria-hidden="true"></i>',
       XS=X.replace(/width="20" height="20"/,'width="16" height="16"');
   function blank(){ return {mode:'all',match:'all',rules:[]}; }
   var st=blank(), open=null, tried=false;
