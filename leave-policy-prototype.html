@@ -2734,6 +2734,10 @@ body[data-v="5"] .v5tablebox .emptable th:not(:last-child){border-right:1px soli
 body[data-v="5"] .v5tablebox .emptable td,body[data-v="5"] .v5tablebox .emptable td.nm,body[data-v="5"] .v5tablebox .emptable td.num{color:#344054}
 body[data-v="5"] .v5tablebox .emptable tbody tr:hover td{background:#F9FAFB}
 body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .emptable td.act{width:52px;padding:0 8px;text-align:center}
+/* the columns are set by the header, not by what the rows hold, so an empty table (a new policy) has the widths the filled one does:
+   Name 40%, the actions 52px, the columns between them share the rest */
+body[data-v="5"] .v5tablebox .emptable{table-layout:fixed}
+body[data-v="5"] .v5tablebox .emptable th:first-child{width:40%}
 body[data-v="5"] .v5tablebox .emptable .empmore{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:8px}
 body[data-v="5"] .v5tablebox .emptable .empmore img{display:block}
 body[data-v="5"] .v5tablebox .emptable .empmore:hover,body[data-v="5"] .v5tablebox .emptable .empmore[aria-expanded="true"]{background:var(--sunken)}
