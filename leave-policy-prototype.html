@@ -2196,7 +2196,7 @@ body[data-v="5"] #v5-panels .prview{position:relative}
 body[data-v="5"] .prmodal{width:100%;padding:20px;border:1px solid #EAECF0;border-radius:8px;background:#fff}
 body[data-v="5"] .prmodal[hidden]{display:none}
 body[data-v="5"] .prmbody,body[data-v="5"] .prlive{display:flex;flex-direction:column;gap:20px}
-body[data-v="5"] .prdesc{margin:0;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.12px;color:#344054}
+body[data-v="5"] .prdesc{margin:0;font-size:14px;font-weight:400;line-height:20px;letter-spacing:0;color:#667085}
 body[data-v="5"] .prempty{margin:0;font-size:12px;font-weight:500;line-height:1.4;color:var(--muted)}
 /* the slider: a 24px track with a dot at each month's start, blue from the handle on, and a 32px ring handle over it */
 body[data-v="5"] .prchart{display:flex;flex-direction:column;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -2229,14 +2229,17 @@ body[data-v="5"] .prdate input.prpick{position:absolute;inset:0;width:100%;heigh
 /* what that hire receives: 24px, then the date and days left */
 body[data-v="5"] .prresult{display:flex;flex-direction:column;gap:2px}
 body[data-v="5"] .prresult b{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.48px;color:#101828}
-body[data-v="5"] .prresult p{margin:0;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.12px;color:#667085}
+body[data-v="5"] .prresult p{margin:0;font-size:14px;font-weight:400;line-height:20px;letter-spacing:0;color:#667085}
 body[data-v="5"] :is(#v5-panels,#v5-vacDrawer) .notebanner{display:inline-grid;width:fit-content;max-width:100%;
   grid-template-columns:auto minmax(0,1fr);gap:9px;
   align-items:start;background:var(--blue-soft);border:1px solid #D6E1FC;border-radius:8px;
-  padding:10px 12px;font-size:14px;font-weight:500;color:#667085;line-height:20px}
+  padding:10px 12px;font-size:14px;font-weight:500;color:#344054;line-height:20px}
 /* a 16px info icon in a note is the filled one */
 body[data-v="5"] :is(#v5-panels,#v5-vacDrawer) .notebanner :is(.ph,.ph-fill){color:var(--blue);font-size:16px;margin-top:2px}
-body[data-v="5"] #v5-panels .notebanner b{color:#101828;font-weight:650}
+/* a note reads at one weight and colour: its bold words are set like the rest */
+body[data-v="5"] :is(#v5-panels,#v5-vacDrawer) .notebanner b{color:inherit;font-weight:inherit}
+/* except the accrual amount notes: their hours stand out, semibold in primary */
+body[data-v="5"] #v5-panels .notebanner :is([data-sub="frequency"],[data-sub="rate"]) b{color:#101828;font-weight:600}
 /* the work-anniversary note: two lines of text, then its two choices */
 body[data-v="5"] #v5-panels .notebanner.annivnote{display:grid;width:100%;font-size:14px;line-height:20px}
 body[data-v="5"] #v5-panels .annivnote .annivbody{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -2247,7 +2250,7 @@ body[data-v="5"] #v5-panels .annivpart[hidden]{display:none}
 body[data-v="5"] #v5-panels .annivpart p{margin:0}
 body[data-v="5"] #v5-panels .annivnote .opts{display:grid;gap:12px;margin:0;padding:0}
 /* proration turned off: a dismissable note under the checkbox, its x at the right end */
-body[data-v="5"] #v5-panels .notebanner.prnote{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto}
+body[data-v="5"] #v5-panels .notebanner.prnote{display:inline-grid;width:fit-content;max-width:100%;grid-template-columns:auto minmax(0,1fr) auto}
 body[data-v="5"] #v5-panels .prnote .prnotex{display:flex;padding:0;border:0;background:none;cursor:pointer;border-radius:4px;opacity:.8}
 body[data-v="5"] #v5-panels .prnote .prnotex:hover{opacity:1}
 body[data-v="5"] #v5-panels .prnote .prnotex img{display:block}
@@ -2590,7 +2593,9 @@ body[data-v="5"] .v5tiertable :is(thead,tbody) th:first-child{position:sticky;le
 body[data-v="5"] .v5tiertable thead th:first-child{background:#F9FAFB}
 body[data-v="5"] .v5tiertable tbody th:first-child{background:#fff}
 /* pinned (the tiers overflow): a 1px stroke on its right edge, drawn as an inset shadow since a sticky cell's own border stays behind */
-body[data-v="5"] .v5tiertable.pinned :is(thead,tbody) th:first-child{box-shadow:inset -1px 0 0 #EAECF0}
+/* the settings column always ends in a 1px stroke, drawn as an inset shadow since a sticky cell's own border stays behind */
+body[data-v="5"] .v5tiertable :is(thead,tbody) th:first-child{box-shadow:inset -1px 0 0 #EAECF0}
+body[data-v="5"] .v5tiertable thead th:first-child{border-right:0}
 body[data-v="5"] .v5tiertable.pinned.scrolled :is(thead,tbody) th:first-child{box-shadow:inset -1px 0 0 #EAECF0,6px 0 8px -6px rgba(16,24,40,.18)}
 body[data-v="5"] .v5tiertable .v5tsub{display:block;font-size:12px;font-weight:500;line-height:18px;color:#667085}
 body[data-v="5"] .v5tiertable .v5tiernote{margin:0;padding:16px;font-size:14px;line-height:20px;color:#667085}
@@ -2617,9 +2622,8 @@ body[data-v="5"] .editor__main > .section{position:static;max-height:none;overfl
 body[data-v="5"] .editor__main > .section > .grouphead{margin:0;padding:0;border-top:0;border-bottom:0;
   font-size:20px;line-height:1.2;color:#101828}
 body[data-v="5"] #v5-panels .unlhide{display:none!important}
-body[data-v="5"] #v5-empTitle .dmcount{margin-left:4px;vertical-align:middle}
-/* a new policy has no one assigned, so the count would only ever read 0 */
-body[data-v="5"] #employees:has(#v5-empEmpty:not([hidden])) #v5-empTitle .dmcount{display:none}
+/* the heading carries no count badge; the script still keeps its number current */
+body[data-v="5"] #v5-empTitle .dmcount{display:none}
 @media (max-width:560px){body[data-v="5"] .editor__main > .section{padding:20px}}
 /* ---- White layout (toggled by #v5-look): no grey page, no cards; a 2px rule between each section ---- */
 body[data-v="5"].v5flat #v5-drawer.drawer,body[data-v="5"].v5flat #v5-drawer .editor__body{background:#fff}
@@ -2633,7 +2637,7 @@ body[data-v="5"].v5flat .editor__main,body[data-v="5"].v5flat #v5-panels > [role
 body[data-v="5"].v5flat .editor__main > .section,body[data-v="5"].v5flat #v5-panels .section{margin:0;padding:0;border:0;
   border-radius:0;background:none;box-shadow:none}
 /* the rule sits between sections, not under their headings */
-body[data-v="5"].v5flat :is(.editor__main > .section,#v5-panels .section):not(#policy-details){padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5flat :is(.editor__main > .section,#v5-panels .section):not(#policy-details){padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"].v5flat :is(.editor__main > .section,#v5-panels .section) > .grouphead{padding-bottom:0;border-bottom:0}
 /* Policy Details sits 8px further down than the other columns */
 /* White: the body is 24px from the header and 24px from its foot; Policy Details has no padding of its own */
@@ -2696,7 +2700,7 @@ body[data-v="5"] .v5emptools .empsearch input{font-size:16px;line-height:24px;co
 body[data-v="5"] .v5emptools .v5add{flex:none}
 body[data-v="5"] .v5assignlock{display:none;margin-left:6px;vertical-align:-2px}
 body[data-v="5"] #v5-drawer.v5creating .v5assignlock{display:inline-block}
-body[data-v="5"] #v5-drawer.v5creating .v5assigned .v5tablebox .dmempty{align-items:flex-start;padding:12px 16px;border:1px dashed #D0D5DD;border-radius:8px;background:#F9FAFB;text-align:left}
+
 @media (max-width:820px){
   body[data-v="5"] .v5elrule{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
   body[data-v="5"] .v5elrule > .v5rulesel[data-k="v"]{grid-column:1/3}
@@ -2760,12 +2764,12 @@ body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{b
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:hover,[aria-expanded="true"]){border-color:#D0D5DD;background-color:#F9FAFB;color:#101828}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:focus,:focus-visible){outline:none;border-color:#D0D5DD;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px rgba(152,162,179,.14)}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):focus:not(:focus-visible):not([aria-expanded="true"]){box-shadow:0 1px 2px rgba(16,24,40,.05)}
-body[data-v="5"] .v5tablebox .dmempty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:40px 24px;border-top:0;background:none;text-align:center}
+/* empty: under the table's headers, centred, 40px all round — what's missing, then what to do */
+body[data-v="5"] .v5tablebox .dmempty{display:flex;flex-direction:column;align-items:center;gap:2px;padding:40px;border-top:0;background:none;text-align:center}
 /* the empty state sits straight on the card, without the table's frame */
-body[data-v="5"] .v5tablebox:has(> .dmempty:not([hidden])){border:0;border-radius:0;background:none}
 body[data-v="5"] .v5tablebox .dmempty[hidden]{display:none}
-body[data-v="5"] .v5tablebox .dmempty h2{margin:0;font-size:14px;font-weight:600;line-height:1.4;color:#101828}
-body[data-v="5"] .v5tablebox .dmempty p{margin:0;font-size:12px;font-weight:500;line-height:1.4;color:#667085}
+body[data-v="5"] .v5tablebox .dmempty h2{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#344054}
+body[data-v="5"] .v5tablebox .dmempty p{margin:0;font-size:14px;font-weight:400;line-height:20px;color:#667085}
 body[data-v="5"] .v5add{gap:8px;padding:0 16px;border-color:#D0D5DD;border-radius:8px;font-size:16px;font-weight:600;color:#344054}
 body[data-v="5"] .v5add .ph{font-size:20px}
 
@@ -2995,7 +2999,7 @@ body[data-v="5"] .v5tenbr .v5inp{padding:0 10px;text-align:center;font-variant-n
 body[data-v="5"] .v5tenbr .v5inp[aria-invalid="true"],body[data-v="5"] .v5tenname .v5inp[aria-invalid="true"]{border-color:#D92D20}
 body[data-v="5"] .v5tenbr > span:not(.v5catlbl){font-size:14px;line-height:20px;color:#344054}
 body[data-v="5"] .v5tenrule{height:1px;margin:0;border:0;background:#EAECF0}
-body[data-v="5"] .v5tennote{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#101828}
+body[data-v="5"] .v5tennote{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#344054}
 body[data-v="5"] .v5tenlist{display:flex;flex-direction:column;gap:12px}
 body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section) .v5catdlgerr{margin:-8px 0 0}
 body[data-v="5"] #v5-tenDrawer .v5catact{align-self:flex-start;margin-left:-12px}
@@ -3043,7 +3047,7 @@ body[data-v="5"].v5vacpage #v5-vacDrawer .section{grid-column:2;padding:0;border
 /* as the White editor: 8px at the top of the page body, then the steps, first section and summary each 24px in;
    24px + 24px at the foot */
 body[data-v="5"].v5vacpage #v5-vacDrawer .section:first-of-type{padding-top:24px}
-body[data-v="5"].v5vacpage #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5vacpage #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"].v5vacpage #v5-vacDrawer .section > h2{padding-bottom:0;border-bottom:0;font-size:20px;line-height:1.2}
 @media (max-width:900px){
   body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:minmax(0,1fr);padding:0 16px 16px}
@@ -3057,7 +3061,7 @@ body[data-v="5"] #v5-vacDrawer .section{align-self:stretch;width:auto;box-sizing
 body[data-v="5"].v5flat :is(#v5-vacDrawer,#v5-tenDrawer),body[data-v="5"].v5flat :is(#v5-vacDrawer,#v5-tenDrawer) .dbody{background:#fff}
 body[data-v="5"].v5flat #v5-vacDrawer .dbody{gap:40px}
 body[data-v="5"].v5flat :is(#v5-vacDrawer .section,#v5-tenDrawer .v5tencard){padding:0;border:0;border-radius:0;background:none}
-body[data-v="5"].v5flat #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"].v5flat #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"].v5flat #v5-vacDrawer .section > h2{padding-bottom:0;border-bottom:0}
 body[data-v="5"] #v5-vacDrawer .section > h2{margin:0;padding-bottom:0;border-bottom:0;font-size:16px;font-weight:600;line-height:24px;color:#101828}
 body[data-v="5"] #v5-vacDrawer .v5catact{align-self:flex-start;margin-left:-12px}
@@ -3121,7 +3125,7 @@ body[data-v="5"] #v5-catScrim .v5catdlgft{padding:16px 24px;border-top:1px solid
 /* probation, read-only: its heading and why it can't be changed, then the settings in their usual colours, only the boxes disabled */
 /* drawer sections: a 16px semibold heading over its settings; a 2px rule between sections, none under a heading */
 body[data-v="5"] .v5catsechd{margin:0;font-size:16px;font-weight:600;line-height:24px;color:#101828}
-body[data-v="5"] #v5-catScrim .v5catdlgbd + .v5catdlgbd:not([hidden]){padding-top:40px;border-top:2px solid #EAECF0}
+body[data-v="5"] #v5-catScrim .v5catdlgbd + .v5catdlgbd:not([hidden]){padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"] #v5-catScrim .cbline .help{font-size:12px;font-weight:500;line-height:18px;color:#667085}
 body[data-v="5"] #v5-catScrim .v5catprob .cbline{cursor:not-allowed}
 body[data-v="5"] #v5-tenDrawer .v5tendel{width:44px;height:44px}
@@ -3478,7 +3482,7 @@ body[data-v="5"] .v5setsub p{margin-top:4px;font-size:16px;line-height:1.5;color
 }
 body[data-v="5"] #v5-app .v5set{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);column-gap:40px;align-items:start;padding-top:18px}
 /* the second section sits under a rule */
-body[data-v="5"] #v5-app .v5set + .v5set{margin-top:32px;padding-top:32px;border-top:1px solid #EAECF0}
+body[data-v="5"] #v5-app .v5set + .v5set{margin-top:32px;padding-top:32px;border-top:2px solid #F2F4F7}
 body[data-v="5"] .v5setintro h2{font-size:16px;font-weight:600;line-height:1.4;color:#344054}
 body[data-v="5"] .v5setintro p{margin-top:8px;font-size:14px;font-weight:400;line-height:20px;color:#667085}
 /* link button: icon + label, no box */
@@ -3520,7 +3524,8 @@ body[data-v="5"] .v5vacbal .opts{gap:12px}
 /* settings-page answers (Balance Overage Policy, Leave Approval): 14px medium label in primary ink, 14px regular description in tertiary */
 body[data-v="5"] :is(.v5vacbal,.v5appr) .opt .lbl{font-size:14px;font-weight:500;line-height:20px;color:#101828}
 body[data-v="5"] :is(.v5vacbal,.v5appr) .opt .help{font-size:14px;font-weight:400;line-height:20px;color:#667085}
-body[data-v="5"] .v5vacbal .v5vacnote{margin-top:16px;font-size:14px;color:#667085}
+/* notes read in secondary text */
+body[data-v="5"] .v5vacbal .v5vacnote{margin-top:16px;font-size:14px;color:#344054}
 @media (max-width:1100px){body[data-v="5"] #v5-app .v5set{grid-template-columns:minmax(0,1fr);row-gap:24px}}
 /* ---------- prototype scenarios: one button bottom-left opens a panel of versions and V2's layout ---------- */
 .scfab{position:fixed;left:18px;bottom:18px;z-index:41;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;
@@ -3639,6 +3644,21 @@ body[data-v="5"] #v5-drawer .v5rulechk input:checked{border-color:#2970FF;backgr
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .mscombo .menu-item:focus-visible .label{box-shadow:none}
 body[data-v="5"] #v5-drawer .mscombo .menu-item:focus-visible .label::before{outline:2px solid #2970FF;outline-offset:2px}
+/* search block above the list (reference/multi-select/MultiSelect.tsx): 8px 8px 4px around a 36px field */
+body[data-v="5"] #v5-drawer .mscombo .dropdown__search{flex:none;padding:8px 8px 4px}
+body[data-v="5"] #v5-drawer .mscombo .dropdown__searchbox{position:relative}
+body[data-v="5"] #v5-drawer .mscombo .dropdown__searchbox > svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#667085;pointer-events:none}
+body[data-v="5"] #v5-drawer .mscombo .mssearch{display:block;width:100%;height:36px;box-sizing:border-box;margin:0;padding:0 12px 0 34px;
+  border:1px solid #D0D5DD;border-radius:8px;outline:none;box-shadow:none;background:#fff;font:inherit;font-size:14px;font-weight:400;color:#101828;
+  -webkit-appearance:none;appearance:none}
+body[data-v="5"] #v5-drawer .mscombo .mssearch:not(:placeholder-shown){padding-right:38px}
+body[data-v="5"] #v5-drawer .mscombo .mssearch::placeholder{color:#98A2B3}
+body[data-v="5"] #v5-drawer .mscombo .mssearch:focus{border-color:#2970FF}
+body[data-v="5"] #v5-drawer .mscombo .mssearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+body[data-v="5"] #v5-drawer .mscombo .msclear{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;padding:0;border:0;border-radius:4px;background:none;color:#667085;cursor:pointer}
+body[data-v="5"] #v5-drawer .mscombo .msclear[hidden],
+body[data-v="5"] #v5-drawer .mscombo .menu-item[hidden]{display:none}
 body[data-v="5"] #v5-drawer .v5rulechk{display:flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border-radius:8px;cursor:pointer;
   font-size:14px;line-height:20px;font-weight:500;color:#101828;white-space:nowrap}
 body[data-v="5"] #v5-drawer .v5rulechk:hover{background:#F9FAFB}
@@ -3646,6 +3666,22 @@ body[data-v="5"] #v5-drawer .v5rulechk input{appearance:none;-webkit-appearance:
   border:1.5px solid #D0D5DD;border-radius:6px;background:#fff no-repeat center / 14px 14px;cursor:pointer;transition:background-color .12s,border-color .12s}
 body[data-v="5"] #v5-drawer .v5rulechk:hover input:not(:checked){border-color:#98A2B3}
 body[data-v="5"] #v5-drawer .v5rulechk input:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+/* every checkbox in the editor is the reference one (reference/checkbox/Checkbox.tsx):
+   md 20px in forms and settings, sm 16px in tables */
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]){appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:20px;height:20px;margin:0;
+  border:1.5px solid #D0D5DD;border-radius:6px;background:#fff no-repeat center / 14px 14px;cursor:pointer;
+  vertical-align:middle;transition:background-color .12s,border-color .12s}
+body[data-v="5"] #v5-drawer :is(.opt,.cbline) input[type=checkbox]{margin-top:0}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):hover:not(:disabled):not(:checked):not(:indeterminate),
+body[data-v="5"] #v5-drawer label:hover > input[type=checkbox]:not([role=switch]):not(:disabled):not(:checked):not(:indeterminate){border-color:#98A2B3}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):checked{border-color:#2970FF;background-color:#2970FF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):indeterminate{border-color:#2970FF;background-color:#2970FF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.9 7h8.2' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):is(:checked,:indeterminate):hover:not(:disabled),
+body[data-v="5"] #v5-drawer label:hover > input[type=checkbox]:not([role=switch]):is(:checked,:indeterminate):not(:disabled){border-color:#155EEF;background-color:#155EEF}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled{border-color:#D0D5DD;background-color:#F2F4F7;cursor:not-allowed}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23D0D5DD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] #v5-drawer .emptable input[type=checkbox]{width:16px;height:16px;border-width:1px;border-radius:4px;background-size:12px 12px}
 
 /* multi-select field: chips in pick order on one 46px line */
 body[data-v="5"] #v5-drawer .combo > .msbtn{height:46px;padding:6px 40px 6px 8px;gap:6px}
@@ -3736,6 +3772,8 @@ body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover > span{text-decoration:underline;text-underline-offset:2px}
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#475467}
+/* open (Hide Proration Forecasting): hovering keeps it gray, its text in secondary rather than turning blue */
+body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]:hover{color:#344054}
 /* a link starts at the content's edge; open, it keeps its blue */
 body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn{margin-left:0}
 body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]{color:#155EEF}
@@ -3819,6 +3857,9 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer
 /* White layout: every description in the editor — a question's, a section's, an answer's — is 14px regular in tertiary text */
 body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v5desc,#v5-panels .opt .help,#v5-panels .cbline .help,#v5-prob .cbline .help){
   font-size:14px;font-weight:400;line-height:20px;color:#667085}
+/* Additional Options' Remove: the trash icon in tertiary text; on hover, the red version on a light red fill, as Delete in the ⋯ menus */
+body[data-v="5"] #v5-drawer #v5-panels .rmbtn{color:#667085}
+body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#FEF3F2;color:#D92D20}
 </style>
 
 <!-- ===================== app page (stays mounted behind the drawer) ===================== -->
@@ -12107,13 +12148,21 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
           '<span class="mschips" data-phold="Select"></span>'+
           '<i class="ph ph-caret-down chev" aria-hidden="true"></i>'+
         '</button>'+
-        '<div class="menu msmenu" hidden><div class="menu-list" role="listbox" aria-multiselectable="true">'+
+        '<div class="menu msmenu" hidden>'+
+          /* search block, as in reference/multi-select/MultiSelect.tsx: it sits above the list and doesn't scroll */
+          '<div class="dropdown__search"><div class="dropdown__searchbox">'+
+            '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m17.5 17.5-3.6-3.6m2.1-5a7.1 7.1 0 1 1-14.2 0 7.1 7.1 0 0 1 14.2 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+            '<input type="search" class="mssearch" placeholder="Search" aria-label="Search" autocomplete="off">'+
+            '<button type="button" class="msclear" aria-label="Clear search" title="Clear" hidden>'+
+              '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15 5L10 10M10 10L5 15M10 10L5 5M10 10L15 15" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+            '</button></div></div>'+
+          '<div class="menu-list" role="listbox" aria-multiselectable="true">'+
           opts.map(function(o){
             return '<button type="button" class="menu-item" role="option" data-value="'+o[0]+'"'+
               ' aria-selected="'+(chosen.indexOf(o[0])>-1)+'"><span class="label"><b>'+o[1]+'</b>'+
               '<i class="ph ph-check tick" aria-hidden="true"></i></span></button>';
           }).join('')+
-        '</div></div></div>';
+          '</div><p class="menu-none" hidden>No matches</p></div></div>';
     }
     /* a radio that leads straight into its own field, on one line */
     function optField(f,val,lbl,field){
@@ -12326,13 +12375,13 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
         '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours (always included)</span></label>'+
         /* clock-in hours are the only ones tied to a job, so the limit hangs off them */
         '<div class="nestopt">'+
-          '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
-            '<span class="lbl">Limit to specific projects</span></label>'+
-          '<div data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
           /* regular hours always count; overtime and double overtime are the admin's call */
           '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
           '<label class="opt"><input type="checkbox" id="'+i('countOt')+'" data-f="countOt"'+ck(d.countOt)+'><span class="lbl">Overtime</span></label>'+
           '<label class="opt"><input type="checkbox" id="'+i('countDot')+'" data-f="countDot"'+ck(d.countDot)+'><span class="lbl">Double overtime</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
+            '<span class="lbl">Limit to specific projects</span></label>'+
+          '<div data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
         '</div>'+
         '<label class="opt"><input type="checkbox" id="'+i('countHoliday')+'" data-f="countHoliday"'+ck(d.countHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countPto')+'" data-f="countPto"'+ck(d.countPto)+'><span class="lbl">Paid time off</span></label>'+
@@ -12345,7 +12394,7 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
           '<span class="lbl">Prorate leave</span></label>'+
           /* turned off, a note says what that means; its x hides it until proration is turned back on */
           '<div class="notebanner prnote" data-when="noprorate" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
-            '<span><b>Proration is off.</b> New hires will get the full annual allocation no matter when they start, even a week before the leave year renews. Are you sure you don\u2019t want to prorate it?</span>'+
+            '<span>New hires will get the full annual allocation no matter when they start, even a week before the leave year renews.</span>'+
             '<button type="button" class="prnotex" aria-label="Dismiss note"><img src="assets/x-close.svg" width="20" height="20" alt=""></button></div>'+
         '<div class="indent" data-when="prorate">'+
           pick('prorateBasis',d.prorateBasis||'day',[
@@ -12446,12 +12495,11 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
           ['negative','Use accrual first, allow balance to go negative','Full draw subtracted from vacation pay balance. Payment is never blocked \u2014 balance may go negative.']])+
       '</div>',' data-when="limited"');
 
-    /* added on demand, as the caps below are; adding it turns the restriction on, removing it turns it off.
-       The box sits in a cbrow so the row's remove button lands beside it */
+    /* always asked (not one of Additional Options): a box, off unless ticked */
     H+=row('Restrict to shift hours','Users can request leave only within their scheduled shift hours.',
       '<div class="cbrow"><label class="cbline"><input type="checkbox" id="'+i('shiftOnly')+'" data-f="shiftOnly"'+ck(d.shiftOnly)+'>'+
         '<span class="lbl">Restrict</span></label></div>',
-      ' data-add="shiftOnly"'+(d.shiftOnly?' data-added="1"':' hidden'));
+      ' data-when="limited"');
 
     H+=row('Annual usage cap','Limit how much leave users can use in a leave year, regardless of their available balance.',
       addedAmount('usageOn','usage','0.25','#','per year','Annual usage limit'),
@@ -12484,7 +12532,6 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
           '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
         '<div class="addmenu" role="menu" hidden>'+
-          '<button type="button" role="menuitem" data-addopt="shiftOnly">Restrict to Shift Hours</button>'+
           '<button type="button" role="menuitem" data-addopt="usage">Annual Usage Cap</button>'+
           '<button type="button" role="menuitem" data-addopt="minReq">Minimum Request</button>'+
           '<button type="button" role="menuitem" data-addopt="reqStep">Request Increments</button>'+
@@ -12761,8 +12808,8 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
       else{
         /* "about" only where the split does not come out even */
         var exact=amt/c.n, each=Math.round(exact*100)/100;
-        fs.textContent='Added '+c.each+' \u2014 '+(each===exact?'':'about ')+
-          each+' '+words(unit)+' of the '+amt+' '+words(unit)+' each time.';
+        fs.innerHTML='Added '+c.each+' \u2014 '+(each===exact?'':'about ')+
+          '<b>'+each+' '+words(unit)+'</b> of the <b>'+amt+' '+words(unit)+'</b> each time.';
       }
       /* an empty banner is just a blue box, so it hides with its text, unless it is asking about the 29th–31st */
       if(!fs.textContent&&!banner.classList.contains('annivnote')) banner.hidden=true;
@@ -12774,7 +12821,7 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
       /* a biweekly pay period: 2,080 hours / 26 */
       /* with days, the same pay period is 10 days worked */
       var pp=unit==='days'?10:80;
-      rs2.textContent=(per&&ev)?('Someone working '+pp+' '+words(unit)+' in a pay period earns about '+(Math.round(per*pp/ev*10)/10)+' '+words(unit)+' of leave.'):'';
+      rs2.innerHTML=(per&&ev)?('Someone working <b>'+pp+' '+words(unit)+'</b> in a pay period earns about <b>'+(Math.round(per*pp/ev*10)/10)+' '+words(unit)+'</b> of leave.'):'';
       /* an empty banner is just a blue box, so it hides with its text */
       rs2.parentNode.hidden=!rs2.textContent;
     }
@@ -13605,15 +13652,45 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
     paint(c);
     el.dispatchEvent(new Event('change',{bubbles:true}));
   }
+  /* the search narrows the list as you type, case-insensitive; an empty one shows everything */
+  function filter(c,q){
+    var s=c.querySelector('.mssearch'); if(!s) return;
+    s.value=q; q=q.trim().toLowerCase();
+    var any=false;
+    c.querySelectorAll('.msmenu .menu-item').forEach(function(b){
+      var hit=!q||b.textContent.toLowerCase().indexOf(q)>-1;
+      b.hidden=!hit; if(hit) any=true;
+    });
+    c.querySelector('.msclear').hidden=!s.value;
+    c.querySelector('.msmenu .menu-none').hidden=any;
+  }
   function close(c){
     c.querySelector('.msmenu').hidden=true;
     c.querySelector('.msbtn').setAttribute('aria-expanded','false');
+    filter(c,'');
   }
   function closeAll(except){
     panels.querySelectorAll('.mscombo').forEach(function(c){ if(c!==except) close(c); });
   }
 
+  panels.addEventListener('input',function(e){
+    if(e.target.classList.contains('mssearch')){ e.stopPropagation(); filter(e.target.closest('.mscombo'),e.target.value); }
+  },true);
+  panels.addEventListener('keydown',function(e){
+    var s=e.target.closest('.mscombo .mssearch');
+    if(!s) return;
+    var c=s.closest('.mscombo');
+    /* Escape empties the search first, then closes */
+    if(e.key==='Escape'&&s.value){ e.preventDefault(); e.stopPropagation(); filter(c,''); }
+    else if(e.key==='ArrowDown'){
+      var first=c.querySelector('.msmenu .menu-item:not([hidden])');
+      if(first){ e.preventDefault(); first.focus(); }
+    }
+  });
+
   panels.addEventListener('click',function(e){
+    var clr=e.target.closest('.mscombo .msclear');
+    if(clr){ var cc=clr.closest('.mscombo'); filter(cc,''); cc.querySelector('.mssearch').focus(); return; }
     /* the chip's cross removes that one answer without opening the menu */
     var x=e.target.closest('.mscombo .mschip .x');
     if(x){
@@ -13631,8 +13708,10 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
     if(btn){
       var cb=btn.closest('.mscombo'), menu=cb.querySelector('.msmenu');
       closeAll(cb);
-      menu.hidden=!menu.hidden;
-      btn.setAttribute('aria-expanded',String(!menu.hidden));
+      if(menu.hidden){ menu.hidden=false; btn.setAttribute('aria-expanded','true');
+        /* opening puts you in the search */
+        var sq=menu.querySelector('.mssearch'); if(sq) sq.focus();
+      } else close(cb);
       return;
     }
   });
@@ -14000,7 +14079,8 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
     L.push('Belongs to the <b>'+cat+'</b> category.');
     if(!m.enabled) L.push('Its category is <b>disabled</b>, so the policy doesn’t apply.');
     L.push('Leave is tracked in <b>'+(u==='days'?'days':'hours')+'</b>.');
-    if(ten&&ten!=='None') L.push('Settings change by length of service, per <b>'+ten+'</b>.');
+    /* with the Tenure table, the summary's last line already names the tenure and what varies by tier */
+    if(ten&&ten!=='None'&&!document.body.classList.contains('v5tiertbl')) L.push('Settings change by length of service, per <b>'+ten+'</b>.');
     return L;
   }
   /* Probation Period: pausing accruals means nothing while leave is unlimited, so that option waits on a limit */
@@ -14300,7 +14380,8 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
           '<td>'+e.acc+'</td><td class="num">'+(Math.round(e.bal*100)/100)+'</td>'+
           '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><img src="assets/dots-vertical-20.svg" width="20" height="20" alt=""></button></td></tr>';
       }).join('');
-      rows.closest('table').hidden=!list.length;
+      /* no users: the table keeps its headers and says so under them; a search with no match hides it */
+      rows.closest('table').hidden=!list.length&&!!all.length;
       empty.hidden=!!all.length;
       noMatch.hidden=!!list.length||!all.length;
       count.textContent=all.length;
@@ -14609,7 +14690,8 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
       drawn=key;
       if(!c.length){ box.innerHTML='<p class="v5tiernote">Choose how leave is earned in Accruals to set what changes for each tier.</p>'; return; }
       /* a column per tier, a row per setting */
-      box.innerHTML='<table><thead><tr><th scope="col">Setting</th>'+list.map(function(t){ return '<th scope="col">'+t.label+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      /* the settings column's header is left blank (named for screen readers only) */
+      box.innerHTML='<table><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+list.map(function(t){ return '<th scope="col">'+t.label+'</th>'; }).join('')+'</tr></thead><tbody>'+
         c.map(function(x){
           return '<tr><th scope="row">'+x.h+(x.sub?'<span class="v5tsub">'+x.sub+'</span>':'')+'</th>'+list.map(function(t){
             function sel(f,opts,label){
@@ -14642,23 +14724,13 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
       a.hidden=(f.value==='once')!==(a.dataset.at==='once');
     });
   }
-  /* the summary's last lines: what each tier gets */
+  /* the summary's last line: how many tiers, and from which tenure config — not each tier's values */
   function tierLines(){
     if(!on()||!tiered()) return;
-    var c=cols(); if(!c.length) return;
-    var html='';
-    tiers().forEach(function(t){
-      var parts=c.map(function(x){
-        var v=val(P(t.id),x.f); if(v==='') return '';
-        if(x.f==='freq') return x.h.toLowerCase()+' <b>'+cycleText(P(t.id))+'</b>';
-        if(x.opts){ var o=x.opts.filter(function(y){ return y[0]===v; })[0]; return x.h.toLowerCase()+' <b>'+(o?o[1].toLowerCase():v)+'</b>'; }
-        if(x.f==='every') return 'accrual amount <b>'+x.one+' '+v+' '+x.post+'</b>';
-        if(x.f==='fixedAmount') return 'accrual amount <b>'+v+' '+x.post+' per year</b>';
-        return x.h.toLowerCase()+' <b>'+v+(x.post==='%'?'%':' '+x.post)+(x.sub?' '+x.sub.toLowerCase():'')+'</b>';
-      }).filter(Boolean);
-      if(parts.length) html+='<span class="sumline"><img class="sline-ic" src="assets/summary-check.svg" width="16" height="16" alt=""><span><b>'+t.label+'</b>: '+parts.join(', ')+'.</span></span>';
-    });
-    sumBody.insertAdjacentHTML('beforeend',html);
+    if(!cols().length) return;
+    var n=tiers().length;
+    sumBody.insertAdjacentHTML('beforeend','<span class="sumline"><img class="sline-ic" src="assets/summary-check.svg" width="16" height="16" alt=""><span>'+
+      'Uses <b>'+n+(n===1?' tier':' tiers')+'</b> from the tenure config <b>'+store.value+'</b>.</span></span>');
   }
 
   var render=window.__afterSync5;
