@@ -2186,7 +2186,8 @@ body[data-v="5"] #v5-drawer .opts > :is(.nestopt,.indent){margin-top:-8px;paddin
 body[data-v="5"] #v5-panels .prcard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;max-width:558px}
 body[data-v="5"] #v5-panels .prview{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;
   font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#2970FF}
-body[data-v="5"] #v5-panels .prview img{display:block;flex:none}
+body[data-v="5"] #v5-panels .prview :where(img,i.ph){display:block;flex:none}
+body[data-v="5"] #v5-panels .prview i.ph{font-size:20px;line-height:1}
 body[data-v="5"] #v5-panels .prview .hide,
 body[data-v="5"] #v5-panels .prview[aria-expanded="true"] .show{display:none}
 body[data-v="5"] #v5-panels .prview[aria-expanded="true"] .hide{display:block}
@@ -2471,7 +2472,8 @@ body[data-v="5"] #v5-panels .grouphead{font-size:20px;line-height:1.2;color:#101
 /* a divider above each section's Add Additional Settings button, 16px above it */
 body[data-v="5"] #v5-panels .section > .addwrap{padding-top:16px;border-top:1px solid #EAECF0}
 /* the last section sits at the foot of the page, so its Add Additional Settings menu opens upward */
-body[data-v="5"] #v5-panels .section[data-sec="requests"] > .addwrap .addmenu{top:auto;bottom:calc(100% + 2px)}
+/* the menu opens below its button, or above it when the viewport has no room below (set as it opens) */
+body[data-v="5"] #v5-panels .addwrap .addmenu.up{top:auto;bottom:calc(100% + 2px)}
 @media (max-width:560px){body[data-v="5"] #v5-panels .section{padding:20px}}
 /* tier tabs, when the policy has tenure: V1's chips, one per tier, under Policy Details */
 body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;background:none;overflow:visible}
@@ -2718,7 +2720,8 @@ body[data-v="5"] .v5tablebox .emptable tr:last-child td{border-bottom:0}
    its cells, 14px medium text, and a 52px action column for the 36px More Options */
 body[data-v="5"] .v5tablebox .emptable th,body[data-v="5"] .v5tablebox .emptable td{height:44px;padding:0 16px;box-sizing:border-box;
   font-size:14px;font-weight:500;line-height:normal;vertical-align:middle}
-body[data-v="5"] .v5tablebox .emptable th{background:#F9FAFB;color:#667085;border-bottom:1px solid #EAECF0;text-transform:none;letter-spacing:0}
+/* the box draws the top edge, so the header row has no top border of its own */
+body[data-v="5"] .v5tablebox .emptable th{background:#F9FAFB;color:#667085;border-top:0;border-bottom:1px solid #EAECF0;text-transform:none;letter-spacing:0}
 body[data-v="5"] .v5tablebox .emptable th:not(:last-child){border-right:1px solid #EAECF0}
 body[data-v="5"] .v5tablebox .emptable td,body[data-v="5"] .v5tablebox .emptable td.nm,body[data-v="5"] .v5tablebox .emptable td.num{color:#344054}
 body[data-v="5"] .v5tablebox .emptable tbody tr:hover td{background:#F9FAFB}
@@ -3437,6 +3440,14 @@ body[data-v="5"] .v5polmenu .del img.on{display:none}
 body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible){background:#FEF3F2;color:var(--danger)}
 body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible) img{display:none}
 body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible) img.on{display:block}
+/* Phosphor icons in place of the exported SVGs, sized by font-size; they take their button's colour
+   (icon buttons: #475467, darker on hover, #D0D5DD disabled; Delete in a row menu turns red with its label) */
+body[data-v="5"] i.ph:is(.ic16,.ic20,.ic24){display:block;flex:none;line-height:1}
+body[data-v="5"] i.ph.ic16{font-size:16px}
+body[data-v="5"] i.ph.ic20{font-size:20px}
+body[data-v="5"] i.ph.ic24{font-size:24px}
+body[data-v="5"] .empclear i.ph{color:#98A2B3}
+body[data-v="5"] i.ph.sline-ic{font-size:16px;line-height:16px;color:#079455}
 body[data-v="5"] .v5polempty{padding:12px 16px;border-top:1px solid #EAECF0;font-size:14px;color:#667085}
 /* top nav: the Lumber logomark and logotype, at their own sizes */
 body[data-v="5"] .nav .v5logo{gap:8px}
@@ -3771,20 +3782,22 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5cat
 /* link blue: no box (Watch tutorial, View Proration Forecasting, Additional Options) */
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn){height:auto;padding:0;border:0;border-radius:4px;background:none;
   font-size:14px;font-weight:600;line-height:20px;color:#2970FF;text-decoration:none;cursor:pointer}
-/* only the label underlines on hover, never the icon: the words are the button's span */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover{color:#155EEF;text-decoration:none}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover > span{text-decoration:underline;text-underline-offset:2px}
+/* only the label underlines on hover, never the icon: the words are the button's span. Disabled, it doesn't react;
+   open, it is tertiary text and turns secondary on hover (it still underlines, as it can still be clicked) */
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover:not(:disabled,[aria-disabled="true"],[aria-expanded="true"]){color:#155EEF;text-decoration:none}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover:not(:disabled,[aria-disabled="true"]) > span{text-decoration:underline;text-underline-offset:2px}
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
-body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#475467}
+body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#667085}
 /* open (Hide Proration Forecasting): hovering keeps it gray, its text in secondary rather than turning blue */
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]:hover{color:#344054}
 /* a link starts at the content's edge; open, it keeps its blue */
 body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn{margin-left:0}
-body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]{color:#155EEF}
+/* open, it turns gray, as View Proration Forecasting does */
+body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]{color:#667085}
+body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]:hover{color:#344054}
 /* no annual amount yet: greyed out, its tooltip says why */
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"],
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"]:hover{color:#98A2B3;text-decoration:none;cursor:not-allowed}
-body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"] img{filter:grayscale(1);opacity:.5}
 
 /* icon-only, tertiary: 44px next to a 44px field (remove a setting), 36px in rows, cards and dialogs */
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(
@@ -4784,7 +4797,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     <header class="dheader">
       <div class="dhead">
         <h1 id="v5-catDlgTitle">Add Category</h1>
-        <button type="button" class="v5catdlgx" id="v5-catX" aria-label="Close"><img src="assets/x-close-gray-24.svg" width="24" height="24" alt=""></button>
+        <button type="button" class="v5catdlgx" id="v5-catX" aria-label="Close"><i class="ph ph-x ic20" aria-hidden="true"></i></button>
       </div>
     </header>
     <div class="dbody">
@@ -4865,7 +4878,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   <header class="dheader">
     <div class="dhead">
       <h1 id="v5-tenTitle">Tenure</h1>
-      <button type="button" class="v5tenx" id="v5-tenX" aria-label="Close"><img src="assets/x-close-gray-24.svg" width="24" height="24" alt=""></button>
+      <button type="button" class="v5tenx" id="v5-tenX" aria-label="Close"><i class="ph ph-x ic24" aria-hidden="true"></i></button>
     </div>
   </header>
   <div class="dbody">
@@ -4894,7 +4907,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   <header class="dheader">
     <div class="dhead">
       <h1 id="v5-vacTitle">Vacation Payout Configuration</h1>
-      <button type="button" class="v5tenx" id="v5-vacX" aria-label="Close"><img src="assets/x-close-gray-24.svg" width="24" height="24" alt=""></button>
+      <button type="button" class="v5tenx" id="v5-vacX" aria-label="Close"><i class="ph ph-x ic24" aria-hidden="true"></i></button>
     </div>
   </header>
   <!-- Full page (Scenarios › Vacation Payout): the leave policy editor's sub header — Exit, the title, then Save -->
@@ -5110,7 +5123,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             <label class="empsearch">
               <img src="assets/search-md-20.svg" width="20" height="20" alt="">
               <input type="search" id="v5-empSearch" placeholder="Search" aria-label="Search assigned users by name or code" autocomplete="off">
-              <button type="button" class="empclear" id="v5-empClear" aria-label="Clear search" hidden><img src="assets/x-close.svg" width="20" height="20" alt=""></button>
+              <button type="button" class="empclear" id="v5-empClear" aria-label="Clear search" hidden><i class="ph ph-x ic20" aria-hidden="true"></i></button>
             </label>
             <button type="button" class="btn v5add" id="v5-empAdd"><i class="ph ph-plus" aria-hidden="true"></i>Add</button>
           </div>
@@ -5247,7 +5260,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     <header class="v5aihd">
       <img src="assets/stars-02-gradient-16.svg" width="20" height="20" alt="">
       <h2 id="v5-aiTitle"><span>Build with AI</span></h2>
-      <button type="button" class="v5aix" id="v5-aiX" aria-label="Close"><img src="assets/x-close-gray-24.svg" width="24" height="24" alt=""></button>
+      <button type="button" class="v5aix" id="v5-aiX" aria-label="Close"><i class="ph ph-x ic20" aria-hidden="true"></i></button>
     </header>
     <div class="v5aibody">
       <section class="v5aidocs" id="v5-aiDocs" aria-label="Upload a document">
@@ -5271,7 +5284,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-aiDocExt"></b></span>
         <div class="v5finfo"><b id="v5-aiDocName"></b><span class="st" id="v5-aiDocSt"></span><div class="v5bar2" id="v5-aiDocBar" hidden><i></i></div></div>
         <button type="button" class="v5upgo" id="v5-aiGo"><img src="assets/stars-02-gradient-16.svg" width="16" height="16" alt=""><span>Upload</span></button>
-        <button type="button" class="v5uptrash" id="v5-aiDocTrash" aria-label="Remove document"><img src="assets/trash-01-24.svg" width="24" height="24" alt=""></button>
+        <button type="button" class="v5uptrash" id="v5-aiDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
         <button type="button" class="v5fileremove" id="v5-aiDocRemove">Replace</button>
       </div>
       <section class="v5aifound" id="v5-aiFound" aria-labelledby="v5-aiFoundTitle" hidden>
@@ -5434,7 +5447,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-upDocExt"></b></span>
           <div class="v5finfo"><b id="v5-upDocName"></b><span class="st" id="v5-upDocSt"></span><div class="v5bar2" id="v5-upDocBar" hidden><i></i></div></div>
           <button type="button" class="v5upgo" id="v5-upGo"><img src="assets/stars-02-gradient-16.svg" width="16" height="16" alt=""><span>Upload</span></button>
-          <button type="button" class="v5uptrash" id="v5-upDocTrash" aria-label="Remove document"><img src="assets/trash-01-24.svg" width="24" height="24" alt=""></button>
+          <button type="button" class="v5uptrash" id="v5-upDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
           <button type="button" class="v5fileremove" id="v5-upDocRemove">Replace</button>
         </div>
         <!-- the New Leave Policy editor is moved in here while a policy is reviewed -->
@@ -12399,7 +12412,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           /* turned off, a note says what that means; its x hides it until proration is turned back on */
           '<div class="notebanner prnote" data-when="noprorate" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
             '<span>New hires will get the full annual allocation no matter when they start, even a week before the leave year renews.</span>'+
-            '<button type="button" class="prnotex" aria-label="Dismiss note"><img src="assets/x-close.svg" width="20" height="20" alt=""></button></div>'+
+            '<button type="button" class="prnotex" aria-label="Dismiss note"><i class="ph ph-x ic20" aria-hidden="true"></i></button></div>'+
         '<div class="indent" data-when="prorate">'+
           pick('prorateBasis',d.prorateBasis||'day',[
             ['day','By day','Counts each eligible day in the leave year.'],
@@ -12407,7 +12420,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           /* what a new employee receives in their first year, by hire date — the card's header expands it */
           '<div class="prcard">'+
             '<button type="button" class="prview" data-propen aria-expanded="false" aria-controls="v5-prModal">'+
-              '<img class="show" src="assets/eye-blue-20.svg" width="20" height="20" alt=""><img class="hide" src="assets/eye-off-gray-20.svg" width="20" height="20" alt="">'+
+              /* the icons take the button's colour, as its words do */
+              '<i class="ph ph-eye show" aria-hidden="true"></i><i class="ph ph-eye-slash hide" aria-hidden="true"></i>'+
               '<span class="show">View Proration Forecasting</span><span class="hide">Hide Proration Forecasting</span>'+
             '</button>'+
           '</div>'+
@@ -12642,24 +12656,31 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var evIn=panel.querySelector('[data-f="every"]'); if(evIn) evIn.setAttribute('aria-label',(unit==='days'?'Days':'Hours')+' worked');
 
     var fixed=limited&&earn==='fixed', worked=limited&&earn==='worked';
+    /* an earning method is only answered once its amount is in: hours worked per hour earned, or the amount per year */
+    var amtF=worked?'every':fixed?'fixedAmount':'', ready=!!amtF&&parseFloat(get(panel,amtF))>0;
+    /* once shown, the rest stays: clearing the amount afterwards doesn't take the settings away again */
+    if(ready) panel.dataset.amtSeen='1';
+    else ready=limited&&!!earn&&panel.dataset.amtSeen==='1';
     show(panel,'limited',limited);
     /* Accruals always holds the limit question; with no limit, that question is all it shows */
-    /* settings added to Accruals wait on a limit */
+    /* settings added to Accruals wait on the earning amount */
     panel.querySelectorAll('.section[data-sec="accruals"] > .setting[data-add], .section[data-sec="accruals"] > .addwrap').forEach(function(el){
-      el.classList.toggle('unlhide',!limited);
+      el.classList.toggle('unlhide',!ready);
     });
-    /* everything past the accrual itself waits on an earning method being chosen */
-    show(panel,'earning',limited&&!!earn);
-    /* the sections past Accruals stay off the page until a limit and an earning method are set */
-    panel.querySelectorAll('.section[data-lock="earning"]').forEach(function(c){ c.hidden=!(limited&&earn); });
+    /* everything past the accrual itself waits on an earning method and its amount */
+    show(panel,'earning',ready);
+    /* the sections past Accruals stay off the page until then */
+    panel.querySelectorAll('.section[data-lock="earning"]').forEach(function(c){ c.hidden=!ready; });
     show(panel,'fixed',fixed);
     /* a leave year that starts on each work anniversary makes every first year a full one, so there is nothing to prorate */
     var anniv=get(panel,'reset')==='anniversary';
     /* only new hires are prorated, and they start in the first tier, so later tiers do not ask */
     var firstTier=panel.dataset.tier==='t1';
-    panel.querySelectorAll('.setting[data-q="prorate"]').forEach(function(r){ r.hidden=!fixed||anniv||!firstTier; });
+    panel.querySelectorAll('.setting[data-q="prorate"]').forEach(function(r){ r.hidden=!ready||!fixed||anniv||!firstTier; });
     if(anniv&&prOpener&&panel.contains(prOpener)) closeForecast();
     show(panel,'worked',worked);
+    /* which hours count follows the amount, as the rest of Accruals does (the method's own fields stay with it) */
+    panel.querySelectorAll('.setting[data-q="countHours"]').forEach(function(r){ r.hidden=!(worked&&ready); });
     show(panel,'prorate',fixed&&isOn(panel,'prorate'));
     panel.querySelectorAll('[data-when="noprorate"]').forEach(function(n){
       if(isOn(panel,'prorate')) delete n.dataset.dismissed;
@@ -13126,6 +13147,13 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(addBtn){
       var menu=addBtn.parentElement.querySelector('.addmenu'), open=menu.hidden;
       menu.hidden=!open; addBtn.setAttribute('aria-expanded',open?'true':'false');
+      /* below the button when it fits in the viewport, else above it if there's more room there */
+      if(open){
+        menu.classList.remove('up');
+        var r=addBtn.getBoundingClientRect(), h=menu.offsetHeight+8,
+            below=window.innerHeight-r.bottom, above=r.top;
+        menu.classList.toggle('up',below<h&&above>below);
+      }
       return;
     }
     var rm=e.target.closest('[data-remove]');
@@ -13309,6 +13337,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       return {p:TIERS.map(function(t){ return snapPanel(panelOf(t.id)); }),e:JSON.parse(JSON.stringify(edited)),active:active};
     },
     load:function(st){
+      /* another policy (or a blank one): what was shown once an amount went in starts over with it */
+      TIERS.forEach(function(t){ delete panelOf(t.id).dataset.amtSeen; });
       TIERS.forEach(function(t,k){ restorePanel(panelOf(t.id),st.p[k]); });
       edited=JSON.parse(JSON.stringify(st.e));
       document.getElementById('v5-drawer').classList.remove('show-req');
@@ -13855,7 +13885,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 (function(){
   "use strict";
   var sumBody=document.getElementById('v5-sumBody');
-  var TICK='<img class="sline-ic" src="assets/summary-check.svg" width="16" height="16" alt="">';
+  var TICK='<i class="ph ph-check sline-ic" aria-hidden="true"></i>';
   /* the sections whose answers are listed, in card order */
   var SECTIONS=[
     {key:'accruals',       label:'Accruals'},
@@ -14105,6 +14135,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var req=tier.querySelector(':scope > .section[data-sec="requests"]');
     if(req){ if(req.previousElementSibling!==probCard) tier.insertBefore(probCard,req); }
     else if(probCard.parentNode!==tier) tier.appendChild(probCard);
+    /* with limited leave it waits, as the sections around it do, for an earning method and its amount */
+    var yr=tier.querySelector(':scope > .section[data-lock="earning"]'), unl=tier.querySelector('input[data-unlimited]:checked');
+    var wait=!unl&&!!yr&&yr.hidden;
+    if(probCard.hidden!==wait) probCard.hidden=wait;
   }
   new MutationObserver(placeProb).observe(tierBox,{subtree:true,attributes:true,attributeFilter:['hidden']});
   placeProb();
@@ -14382,7 +14416,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         return '<tr data-code="'+e.code+'"><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+esc(initials(e.name))+'</span>'+
           '<span class="v5empid"><span class="v5empname">'+esc(e.name)+'</span><span class="v5empcode">'+e.code+'</span></span></span></td>'+
           '<td>'+e.acc+'</td><td class="num">'+(Math.round(e.bal*100)/100)+'</td>'+
-          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><img src="assets/dots-vertical-20.svg" width="20" height="20" alt=""></button></td></tr>';
+          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button></td></tr>';
       }).join('');
       /* no users: the table keeps its headers and says so under them; a search with no match hides it */
       rows.closest('table').hidden=!list.length&&!!all.length;
@@ -14686,7 +14720,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var list=tiers(), c=cols();
     /* the Tenure section waits for an accrual amount: until then there is nothing to vary by tier */
     var t1=P('t1'), earn=val(t1,'earn'), amt=parseFloat(val(t1,earn==='worked'?'every':earn==='fixed'?'fixedAmount':''));
-    card.classList.toggle('v5wait',!(amt>0));
+    /* like the sections around it, once an amount has gone in it stays, even if the amount is cleared */
+    var seen=(earn==='worked'||earn==='fixed')&&t1.dataset.amtSeen==='1';
+    card.classList.toggle('v5wait',!(amt>0)&&!seen);
     box.hidden=!on()||!tiered();
     if(box.hidden){ drawn=''; return; }
     var key=list.map(function(t){ return t.id+t.label; }).join()+'|'+c.map(function(x){ return x.f+x.pre+x.post; }).join();
@@ -14733,7 +14769,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(!on()||!tiered()) return;
     if(!cols().length) return;
     var n=tiers().length;
-    sumBody.insertAdjacentHTML('beforeend','<span class="sumline"><img class="sline-ic" src="assets/summary-check.svg" width="16" height="16" alt=""><span>'+
+    sumBody.insertAdjacentHTML('beforeend','<span class="sumline"><i class="ph ph-check sline-ic" aria-hidden="true"></i><span>'+
       'Uses <b>'+n+(n===1?' tier':' tiers')+'</b> from the tenure config <b>'+store.value+'</b>.</span></span>');
   }
 
@@ -15458,12 +15494,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     });
     return g;
   }
-  var KEBAB='<img src="assets/dots-vertical-20.svg" width="20" height="20" alt="">';
+  var KEBAB='<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i>';
   function item(act,label,icon,cls,dis){
     return '<button type="button" role="menuitem" data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(dis?' disabled title="'+dis+'"':'')+'>'+icon+label+'</button>';
   }
   var I={add:'<img src="assets/plus-gray-20.svg" width="20" height="20" alt="">',edit:'<img src="assets/edit-01-20.svg" width="20" height="20" alt="">',
-    del:'<img src="assets/trash-01-menu-20.svg" width="20" height="20" alt=""><img class="on" src="assets/trash-01-menu-red-20.svg" width="20" height="20" alt="">',
+    del:'<i class="ph ph-trash ic20" aria-hidden="true"></i>',
     off:'<i class="ph ph-prohibit" aria-hidden="true"></i>',on:'<i class="ph ph-check-circle" aria-hidden="true"></i>'};
   function kebab(label,items){
     return '<span class="v5polkebab"><button type="button" data-tip="More Options" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(label)+'">'+KEBAB+'</button>'+
@@ -15617,9 +15653,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var name=row.firstElementChild.textContent, cell=row.lastElementChild;
     cell.classList.add('act');
     cell.innerHTML='<span class="v5polkebab"><button type="button" data-tip="More Options" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(name)+'">'+
-      '<img src="assets/dots-vertical-20.svg" width="20" height="20" alt=""></button>'+
+      '<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button>'+
       '<span class="v5polmenu" role="menu" hidden><button type="button" role="menuitem" data-act="edit"><img src="assets/edit-01-20.svg" width="20" height="20" alt="">Edit</button>'+
-      '<button type="button" role="menuitem" class="del" data-act="delete"><img src="assets/trash-01-menu-20.svg" width="20" height="20" alt=""><img class="on" src="assets/trash-01-menu-red-20.svg" width="20" height="20" alt="">Delete</button></span></span>';
+      '<button type="button" role="menuitem" class="del" data-act="delete"><i class="ph ph-trash ic20" aria-hidden="true"></i>Delete</button></span></span>';
     cell.addEventListener('click',function(e){
       var k=e.target.closest('.v5polkebab > button');
       if(k){
@@ -15687,9 +15723,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var el=document.createElement('div'); el.className='toast'; el.textContent=t;
     document.body.appendChild(el); setTimeout(function(){ el.remove(); },3000);
   }
-  var KEBAB='<img src="assets/dots-vertical-20.svg" width="20" height="20" alt="">';
+  var KEBAB='<i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i>';
   var I={edit:'<img src="assets/edit-01-20.svg" width="20" height="20" alt="">',
-    del:'<img src="assets/trash-01-menu-20.svg" width="20" height="20" alt=""><img class="on" src="assets/trash-01-menu-red-20.svg" width="20" height="20" alt="">'};
+    del:'<i class="ph ph-trash ic20" aria-hidden="true"></i>'};
   function item(act,label,icon,cls,dis){
     return '<button type="button" role="menuitem" data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(dis?' disabled title="'+dis+'"':'')+'>'+icon+label+'</button>';
   }
@@ -15898,7 +15934,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       '<span role="cell"><span class="v5vacamt"><input class="num" type="number" min="0" max="100" step="0.01" value="'+esc(o.pct)+'" aria-label="Override percent"><span class="unit">%</span></span></span>'+
       '<span role="cell"><select class="sel" aria-label="Override method"><option'+(o.method==='Accrue & hold'?' selected':'')+'>Accrue &amp; hold</option>'+
       '<option'+(o.method==='Pay as you go'?' selected':'')+'>Pay as you go</option></select></span>'+
-      '<span class="act" role="cell"><button type="button" class="v5tendel" data-tip="Remove" aria-label="Remove override"><img src="assets/trash-01-24.svg" width="20" height="20" alt=""></button></span></div>';
+      '<span class="act" role="cell"><button type="button" class="v5tendel" data-tip="Remove" aria-label="Remove override"><i class="ph ph-trash ic20" aria-hidden="true"></i></button></span></div>';
   }
   function ovrEmpty(){ if(!vOvr.querySelector('.v5polrow:not(.hd)')) vOvr.innerHTML=OVR_HD+'<div class="v5polempty" role="row"><span role="cell">No overrides added.</span></div>'; }
   function drawApplies(v){
@@ -16000,7 +16036,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var vacSaved=null; try{ vacSaved=localStorage.getItem('lp-v5vacview'); localStorage.removeItem('lp-v5vacmode'); }catch(e){}
   vacMode(vacSaved==='drawer'?'drawer':'page');
   /* Policy summary (full page): each answer given so far, said as a sentence; a blank one isn't listed */
-  var TICK='<img class="sline-ic" src="assets/summary-check.svg" width="16" height="16" alt="">';
+  var TICK='<i class="ph ph-check sline-ic" aria-hidden="true"></i>';
   function vSummary(){
     var out=[], name=vName.value.trim(), hold=vMethod.value==='Accrue & hold';
     function line(t){ out.push('<span class="sumline">'+TICK+'<span>'+t+'</span></span>'); }
@@ -16229,7 +16265,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var scrim=document.getElementById('v5-tenScrim'), drw=document.getElementById('v5-tenDrawer'),
       name=document.getElementById('v5-tenName'), list=document.getElementById('v5-tenList'),
       err=document.getElementById('v5-tenErr'), save=document.getElementById('v5-tenSave'), at=null;
-  var TRASH='<img src="assets/trash-01-24.svg" width="20" height="20" alt="">';
+  var TRASH='<i class="ph ph-trash ic20" aria-hidden="true"></i>';
   function rows(){ return [].slice.call(list.children); }
   function say(msg,bad){
     err.textContent=msg||''; err.hidden=!msg;
@@ -16932,6 +16968,14 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   var hard=false, d=null;
   try{ hard=ss.getItem(HARD)==='1'; ss.removeItem(HARD); d=JSON.parse(ss.getItem(KEY)||'null'); }catch(x){}
+  /* the browser puts the page back where it was scrolled, even on a hard reload: a reset starts at the top.
+     A plain reload still keeps its place */
+  if(hard){
+    var top=function(){ window.scrollTo(0,0); };
+    try{ history.scrollRestoration='manual'; }catch(x){}
+    top();
+    window.addEventListener('load',function(){ top(); setTimeout(function(){ top(); try{ history.scrollRestoration='auto'; }catch(x){} },0); });
+  }
   if(!d||document.body.dataset.v!=='5') return;
   if(!hard){
     /* the categories' settings first: the table is drawn from them */
