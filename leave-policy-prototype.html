@@ -2595,8 +2595,11 @@ body[data-v="5"] .v5tiertable .v5tcell:has(> .v5tat:not([hidden])){flex-wrap:wra
 body[data-v="5"] .v5tiertable .v5tat[hidden]{display:none}
 /* a cell with just one field fills the cell, inside its 4px sides */
 body[data-v="5"] .v5tiertable .v5tcell > :only-child{flex:1 1 auto;width:100%;min-width:0;max-width:none}
-/* the setting column hugs its name, as the leave policy's does; the tiers share the rest */
-body[data-v="5"] .v5vactbl :is(thead,tbody) th:first-child{width:1%}
+/* the setting column is 200px in every tier table (a longer name wraps inside it); the tiers share the rest */
+body[data-v="5"] .v5tiertable :is(thead,tbody) th:first-child{box-sizing:border-box;width:200px;min-width:200px;max-width:200px;white-space:normal}
+/* the table keeps its full width: the setting column stays 200px and the tiers share the rest equally, each at least 240px —
+   the table's min-width (200 + 240 a tier, set as it is drawn) makes more tiers than fit scroll sideways */
+body[data-v="5"] .v5tiertable table{table-layout:fixed}
 /* with more tiers than fit, the table scrolls sideways and the Setting column stays pinned on the left,
    with a soft shadow on its edge once the tiers have scrolled under it */
 body[data-v="5"] .v5tiertable :is(thead,tbody) th:first-child{position:sticky;left:0;z-index:1}
@@ -3401,9 +3404,10 @@ body[data-v="5"] .v5grp .gname{max-width:100%}
 body[data-v="5"] .v5grp .gsub{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;line-height:20px;color:#667085;white-space:nowrap}
 /* a group's row: chevron, "Name (N)", then More Options */
 body[data-v="5"] .v5grp{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px;box-sizing:border-box;border-top:1px solid #EAECF0;background:#fff;cursor:pointer}
-body[data-v="5"] .v5grp .cv{display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
-body[data-v="5"] .v5grp .cv :is(img,i.ph){display:block;transition:transform .15s ease}
-body[data-v="5"] .v5grp .cv[aria-expanded="true"] :is(img,i.ph){transform:rotate(90deg)}
+body[data-v="5"] .v5grp .v5grpcv{transition:transform .15s ease}
+body[data-v="5"] .v5grp[aria-expanded="true"] .v5grpcv{transform:rotate(90deg)}
+body[data-v="5"] .v5grp:focus{outline:none}
+body[data-v="5"] .v5grp:focus-visible{outline:2px solid #2970FF;outline-offset:-2px}
 body[data-v="5"] .v5grp .gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#101828}
 /* a disabled category says so beside its name */
@@ -3498,7 +3502,7 @@ body[data-v="5"] .v5polmenu .del:not(:disabled):is(:hover,:focus-visible) img.on
 /* icons that were exported in a colour of their own keep it; the rest take their button's or text's colour */
 body[data-v="5"] :is(.v5catsearch,.empsearch) > i.ph,
 body[data-v="5"] .v5setnavi > i.ph,
-body[data-v="5"] .v5grp .cv > i.ph,
+body[data-v="5"] .v5grp .v5grpcv,
 body[data-v="5"] .prcal > i.ph{color:#667085}
 body[data-v="5"] .v5dropic > i.ph{color:#475467}
 body[data-v="5"] .v5polmenu [role="menuitem"]:not(.del) > i.ph{color:#475467}
@@ -3510,6 +3514,8 @@ body[data-v="5"] :is(.v5assignlock,.v5steplock){font-size:16px}
 body[data-v="5"] .v5lockic{font-size:20px}
 /* the kebab (Figma 885:1472) */
 body[data-v="5"] svg.kebab{display:block;flex:none}
+/* Assign Users keeps its users-plus (Untitled UI), drawn in its button's colour */
+body[data-v="5"] svg.assignic{display:block;flex:none}
 body[data-v="5"] .empclear i.ph{color:#98A2B3}
 body[data-v="5"] i.ph.sline-ic{font-size:16px;line-height:16px;color:#079455}
 body[data-v="5"] .v5polempty{padding:12px 16px;border-top:1px solid #EAECF0;font-size:14px;color:#667085}
@@ -14833,7 +14839,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       if(!c.length){ box.innerHTML='<p class="v5tiernote">Choose how leave is earned in Accruals to set what changes for each tier.</p>'; return; }
       /* a column per tier, a row per setting */
       /* the settings column's header is left blank (named for screen readers only) */
-      box.innerHTML='<table><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+list.map(function(t){ return '<th scope="col">'+t.label+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      box.innerHTML='<table style="min-width:'+(200+240*list.length)+'px"><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+list.map(function(t){ return '<th scope="col">'+t.label+'</th>'; }).join('')+'</tr></thead><tbody>'+
         c.map(function(x){
           return '<tr><th scope="row">'+x.h+(x.sub?'<span class="v5tsub">'+x.sub+'</span>':'')+'</th>'+list.map(function(t){
             function sel(f,opts,label){
@@ -15632,7 +15638,7 @@ window.__hasErr5=function(sec){
     return '<div class="v5polrow" role="row" data-i="'+i+'"><span class="nm" role="cell" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+
       '<span role="cell">'+fx+'</span><span class="n" role="cell">'+p.emp+'</span>'+
       '<span class="act" role="cell"><button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(p.name)+'">'+
-      '<i class="ph ph-user-plus ic20" aria-hidden="true"></i></button>'+
+      '<svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 17.5V12.5M13.3333 15H18.3333M10 12.5H6.66667C5.11353 12.5 4.33696 12.5 3.72439 12.7537C2.90763 13.092 2.25871 13.741 1.9204 14.5577C1.66667 15.1703 1.66667 15.9469 1.66667 17.5M12.9167 2.7423C14.1383 3.23679 15 4.43443 15 5.83333C15 7.23224 14.1383 8.42988 12.9167 8.92437M11.25 5.83333C11.25 7.67428 9.75762 9.16667 7.91667 9.16667C6.07572 9.16667 4.58333 7.67428 4.58333 5.83333C4.58333 3.99238 6.07572 2.5 7.91667 2.5C9.75762 2.5 11.25 3.99238 11.25 5.83333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
       /* a policy assigned to users can't be deleted until they're moved off it */
       kebab(p.name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',p.emp?'Assigned to users, so it can\u2019t be deleted. Move them off it first.':''))+'</span></div>';
   }
@@ -15660,9 +15666,9 @@ window.__hasErr5=function(sec){
       any=true;
       /* groups start closed; a search that finds a group only through its policies opens it */
       var open=t&&!byName?true:!!opened[g.key];
-      html+='<div class="v5grp" role="row" data-g="'+esc(g.key)+'">'+
-        '<button type="button" class="cv" aria-expanded="'+open+'" aria-label="'+(open?'Hide ':'Show ')+esc(g.key)+' policies">'+
-        '<i class="ph ph-caret-right ic20" aria-hidden="true"></i></button>'+
+      /* the row itself opens and closes the category (click, Enter or Space); the chevron is just its sign */
+      html+='<div class="v5grp" role="row" data-g="'+esc(g.key)+'" tabindex="0" aria-expanded="'+open+'">'+
+        '<i class="ph ph-caret-right ic16 v5grpcv" aria-hidden="true"></i>'+
         '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.key)+'</span>'+gsub(g)+'</span>'+kebab(g.key,groupMenu(g))+'</div>';
       if(!open) return;
       html+='<div class="v5grpbody" role="rowgroup"><div class="v5grpinner" role="presentation">';
@@ -15685,6 +15691,10 @@ window.__hasErr5=function(sec){
   }
   /* after a redraw, focus goes back to the same control by what it is, not the node it was */
   function refocus(sel){ var el=tbl.querySelector(sel); if(el) el.focus(); }
+  /* a category row takes focus in place of the chevron button it had: Enter or Space opens or closes it */
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('v5grp')&&document.body.dataset.v==='5'){ e.preventDefault(); e.target.click(); }
+  });
 
   tbl.addEventListener('click',function(e){
     var t=e.target, k=t.closest('.v5polkebab > button');
@@ -15699,7 +15709,7 @@ window.__hasErr5=function(sec){
       var key=grp.dataset.g, a=t.closest('[data-act]');
       if(!a){
         if(t.closest('.v5polkebab')) return;
-        opened[key]=!opened[key]; draw(); refocus('.v5grp[data-g="'+key+'"] .cv'); return;
+        opened[key]=!opened[key]; draw(); refocus('.v5grp[data-g="'+key+'"]'); return;
       }
       if(a.disabled) return;
       closeMenu(false);
@@ -15846,7 +15856,7 @@ window.__hasErr5=function(sec){
       '<span class="v5polmenu" role="menu" hidden>'+items+'</span></span>';
   }
   function assign(name){
-    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><i class="ph ph-user-plus ic20" aria-hidden="true"></i></button>';
+    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 17.5V12.5M13.3333 15H18.3333M10 12.5H6.66667C5.11353 12.5 4.33696 12.5 3.72439 12.7537C2.90763 13.092 2.25871 13.741 1.9204 14.5577C1.66667 15.1703 1.66667 15.9469 1.66667 17.5M12.9167 2.7423C14.1383 3.23679 15 4.43443 15 5.83333C15 7.23224 14.1383 8.42988 12.9167 8.92437M11.25 5.83333C11.25 7.67428 9.75762 9.16667 7.91667 9.16667C6.07572 9.16667 4.58333 7.67428 4.58333 5.83333C4.58333 3.99238 6.07572 2.5 7.91667 2.5C9.75762 2.5 11.25 3.99238 11.25 5.83333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   }
   function editDel(name,lock){ return kebab(name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',lock)); }
 
@@ -15877,9 +15887,8 @@ window.__hasErr5=function(sec){
       if(!byName&&!list.length) return;
       any=true;
       var open=t&&!byName?true:!!sOpen[g.cat], n=g.pols.length, u=users(g);
-      html+='<div class="v5grp" role="row" data-g="'+gi+'">'+
-        '<button type="button" class="cv" aria-expanded="'+open+'" aria-label="'+(open?'Hide ':'Show ')+esc(g.cat)+' policies">'+
-        '<i class="ph ph-caret-right ic20" aria-hidden="true"></i></button>'+
+      html+='<div class="v5grp" role="row" data-g="'+gi+'" tabindex="0" aria-expanded="'+open+'">'+
+        '<i class="ph ph-caret-right ic16 v5grpcv" aria-hidden="true"></i>'+
         '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.cat)+'</span>'+
         '<span class="gsub"><span class="v5grpbadge'+(g.meta.paid!=='unpaid'?' paid">Paid':'">Unpaid')+'</span>'+
         '<span aria-hidden="true">•</span>'+n+(n===1?' policy':' policies')+'<span aria-hidden="true">•</span>'+u+(u===1?' user':' users')+'</span></span>'+
@@ -15909,7 +15918,7 @@ window.__hasErr5=function(sec){
     if(grp&&!a){
       if(t.closest('.v5polkebab')) return;
       var g0=SICK[+grp.dataset.g]; sOpen[g0.cat]=!sOpen[g0.cat]; sDraw();
-      var cv=sTbl.querySelector('.v5grp[data-g="'+grp.dataset.g+'"] .cv'); if(cv) cv.focus(); return;
+      var gr=sTbl.querySelector('.v5grp[data-g="'+grp.dataset.g+'"]'); if(gr) gr.focus(); return;
     }
     /* a state's policies are set up in the same leave policy editor as Custom Leaves' */
     var addp=t.closest('[data-addpol]');
@@ -16028,7 +16037,7 @@ window.__hasErr5=function(sec){
     }
     /* a tenure: the leave policy editor's tier table — a column per tier, the setting named in the first column */
     var t=TIERS[vTen.value], spans=t.map(function(r){ return r[1]===null?r[0]+'+ years':r[0]+'\u2013'+r[1]+' years'; });
-    var h='<table><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+
+    var h='<table style="min-width:'+(200+240*t.length)+'px"><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+
       spans.map(function(sp){ return '<th scope="col">'+sp+'</th>'; }).join('')+'</tr></thead><tbody>'+
       '<tr><th scope="row">Amount % of eligible earnings</th>'+
       t.map(function(r,i){
