@@ -2391,6 +2391,10 @@ body[data-v="5"] .v5rule{flex:none;width:1px;height:28px;background:#EAECF0}
 body[data-v="5"] .editor__header h1{font-size:20px;font-weight:600;line-height:1.2;color:#101828;white-space:nowrap}
 body[data-v="5"] .editor__header .msg{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--muted)}
 body[data-v="5"] .editor__header .msg.bad{color:var(--danger)}
+/* an error leads with a filled alert-circle (16px, so filled rather than outlined), 8px before the words, in the message's colour */
+body[data-v="5"] .editor__header .msg.bad{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+body[data-v="5"] .editor__header .msg.bad::before{content:"";flex:none;width:16px;height:16px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath fill='black' fill-rule='evenodd' d='M10 1.667a8.333 8.333 0 1 0 0 16.666A8.333 8.333 0 0 0 10 1.667ZM9.167 6.667a.833.833 0 0 1 1.666 0V10a.833.833 0 0 1-1.666 0V6.667ZM10 12.433a.9.9 0 1 1 0 1.8a.9.9 0 0 1 0-1.8Z'/%3E%3C/svg%3E") no-repeat center / contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath fill='black' fill-rule='evenodd' d='M10 1.667a8.333 8.333 0 1 0 0 16.666A8.333 8.333 0 0 0 10 1.667ZM9.167 6.667a.833.833 0 0 1 1.666 0V10a.833.833 0 0 1-1.666 0V6.667ZM10 12.433a.9.9 0 1 1 0 1.8a.9.9 0 0 1 0-1.8Z'/%3E%3C/svg%3E") no-repeat center / contain}
 body[data-v="5"] .editor__header .msg.good{color:var(--green)}
 body[data-v="5"] .editor__header .btn{height:43px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600}
 body[data-v="5"] .editor__header .btn:not(.primary){border-color:#D0D5DD;color:#344054}
@@ -2448,6 +2452,8 @@ body[data-v="5"] #v5-panels .grouphead[data-lock]{position:relative;padding-righ
 body[data-v="5"] #v5-panels .v5lockic{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px}
 body[data-v="5"] #v5-panels .section.v5locked .v5lockic{display:block}
 body[data-v="5"] .v5steplock{margin-left:auto;width:16px;height:16px;flex:none}
+/* a section with a field still to fix: a 6px dot at the step's end, so it can be found without scrolling */
+body[data-v="5"] .v5step.v5err::after{content:"";flex:none;width:6px;height:6px;margin-left:auto;border-radius:50%;background:#D92D20}
 /* a picker set in the first tier reads as fixed in the others */
 body[data-v="5"] #v5-panels .combo .combo-btn:disabled,
 body[data-v="5"] #v5-panels .combo .combo-btn:disabled:hover{background-color:#F9FAFB;border-color:#D0D5DD;color:var(--muted);cursor:not-allowed}
@@ -2589,6 +2595,8 @@ body[data-v="5"] .v5tiertable .v5tcell:has(> .v5tat:not([hidden])){flex-wrap:wra
 body[data-v="5"] .v5tiertable .v5tat[hidden]{display:none}
 /* a cell with just one field fills the cell, inside its 4px sides */
 body[data-v="5"] .v5tiertable .v5tcell > :only-child{flex:1 1 auto;width:100%;min-width:0;max-width:none}
+/* the setting column hugs its name, as the leave policy's does; the tiers share the rest */
+body[data-v="5"] .v5vactbl :is(thead,tbody) th:first-child{width:1%}
 /* with more tiers than fit, the table scrolls sideways and the Setting column stays pinned on the left,
    with a soft shadow on its edge once the tiers have scrolled under it */
 body[data-v="5"] .v5tiertable :is(thead,tbody) th:first-child{position:sticky;left:0;z-index:1}
@@ -2665,7 +2673,7 @@ body[data-v="5"] .v5switch input:focus-visible + .v5track{box-shadow:0 0 0 4px r
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .v5fieldopt > .setting-label{padding-top:0}
 body[data-v="5"] #v5-prob .cbline .help{margin-top:2px;font-size:12px;font-weight:500;line-height:1.4;color:#667085}
 body[data-v="5"] #v5-prob .cbline[hidden]{display:none}
-/* Probation Period sits among the open tier's cards (after Leave Year); it keeps the 32px under its heading */
+/* Probation Period sits among the open tier's cards (after End of accrual year); it keeps the 32px under its heading */
 body[data-v="5"] #v5-panels #probation-period{display:flex;flex-direction:column;gap:32px}
 /* ---- Users › Who is eligible?: rules on crew, department, branch and employment type ---- */
 body[data-v="5"] #v5-elig .v5rules[hidden],body[data-v="5"] #v5-elig .v5rulecount:empty{display:none}
@@ -2701,7 +2709,7 @@ body[data-v="5"] .v5emptools .empsearch{width:320px;max-width:100%;box-sizing:bo
 body[data-v="5"] .v5emptools .empsearch input{font-size:16px;line-height:24px;color:#101828}
 body[data-v="5"] .v5emptools .v5add{flex:none}
 body[data-v="5"] .v5assignlock{display:none;margin-left:6px;vertical-align:-2px}
-body[data-v="5"] #v5-drawer.v5creating .v5assignlock{display:inline-block}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer).v5creating .v5assignlock{display:inline-block}
 
 @media (max-width:820px){
   body[data-v="5"] .v5elrule{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
@@ -2786,6 +2794,7 @@ body[data-v="5"] .v5add .ph{font-size:20px}
   body[data-v="5"] .editor__nav{display:none}
   body[data-v="5"] .editor__header{flex-wrap:wrap;gap:12px;padding:12px 16px}
   body[data-v="5"] .editor__header .msg{order:9;flex-basis:100%;text-align:left}
+  body[data-v="5"] .editor__header .msg.bad{justify-content:flex-start}
   body[data-v="5"] .editor__header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 body.no-tiers4 #v4-drawer .tabs{display:none}
@@ -2965,7 +2974,7 @@ body[data-v="5"] .v5catdlghd p{margin:0;font-size:14px;line-height:1.5;letter-sp
 body[data-v="5"] .v5catdlgbd{padding:0 24px}
 body[data-v="5"] .v5catdlgbd .v5inp[aria-invalid="true"]{border-color:#D92D20}
 body[data-v="5"] .v5catdlgbd .v5inp[aria-invalid="true"]:focus{box-shadow:0 0 0 4px rgba(217,45,32,.12)}
-body[data-v="5"] .v5catdlgerr{margin:6px 0 0;font-size:14px;line-height:1.5;color:#D92D20}
+body[data-v="5"] .v5catdlgerr{margin:8px 0 0;font-size:14px;line-height:1.5;color:#D92D20}
 /* the category's settings, under its name */
 body[data-v="5"] .v5catdlgbd{display:flex;flex-direction:column;gap:20px}
 body[data-v="5"] .v5catfld{display:flex;flex-direction:column;gap:8px}
@@ -3005,6 +3014,9 @@ body[data-v="5"] .v5tenrule{height:1px;margin:0;border:0;background:#EAECF0}
 body[data-v="5"] .v5tennote{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#344054}
 body[data-v="5"] .v5tenlist{display:flex;flex-direction:column;gap:12px}
 body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section) .v5catdlgerr{margin:-8px 0 0}
+/* the name's error sits under its field: the field's column when the label is beside it, 6px below it */
+body[data-v="5"] #v5-nameErr{grid-column:2;margin:8px 0 0}
+@media (max-width:1279px){ body[data-v="5"] #v5-nameErr{grid-column:1;margin:0} }
 body[data-v="5"] #v5-tenDrawer .v5catact{align-self:flex-start;margin-left:-12px}
 /* Vacation Payout Configuration: the Add Tenure drawer's frame, 720px; a white card per part, its title over a rule */
 body[data-v="5"] #v5-vacScrim{z-index:40}
@@ -3084,8 +3096,6 @@ body[data-v="5"] .v5vacctl{display:flex;flex-direction:column;gap:16px;min-width
 /* a table and its add button: the button 8px under the table */
 body[data-v="5"] .v5vacctl.v5vaclist{gap:8px}
 body[data-v="5"] #v5-vacDrawer .v5catact:disabled{color:#D0D5DD;cursor:not-allowed;background:none}
-body[data-v="5"] .v5vactbl tbody th{width:40%}
-body[data-v="5"] .v5vacinfo[hidden]{display:none}
 body[data-v="5"] .v5vactiers > .setting-title{font-weight:500;color:#344054}
 body[data-v="5"] .v5vactiers > .dash{text-align:center;color:#667085}
 body[data-v="5"] .v5vactiers .v5inp[readonly]{background:#F9FAFB;color:#667085}
@@ -3102,9 +3112,6 @@ body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) > *{display:flex;align-items:cent
 body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd){height:auto;padding:6px 0}
 body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) .v5inp,body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) select.sel{height:36px;font-size:14px}
 body[data-v="5"] #v5-vacOvr .v5polrow.hd > :nth-child(3){text-align:left}
-body[data-v="5"] #v5-vacApplies .v5polrow{grid-template-columns:minmax(0,1fr) 120px 120px 96px}
-body[data-v="5"] #v5-vacApplies .v5polrow.hd > :nth-child(3){text-align:left}
-body[data-v="5"] #v5-vacApplies .v5polrow > .n{text-align:left}
 /* Add Category: the Add Tenure drawer's frame; inside its cards, each setting's label left and its answer right */
 body:not([data-v="5"]) #v5-catScrim{display:none!important}
 body[data-v="5"] #v5-catScrim .scrim{z-index:40}
@@ -3254,12 +3261,45 @@ body[data-v="5"] #v5-upload #v5-drawer .editor__body{grid-template-columns:minma
 body[data-v="5"] #v5-upload #v5-drawer .editor__body > .editor__aside{grid-column:2;max-height:calc(100vh - 160px)}
 /* a setting the document left unsaid: an error under its answers, as the editor's own errors read, until it is answered */
 body[data-v="5"] #v5-panels .v5missnote{margin-top:8px;font-size:13px;font-weight:500;color:var(--danger)}
+/* error and helper messages under a field: 14px medium, 8px under what they belong to and no more —
+   where the container already spaces its children, the margin takes that gap back */
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-tenDrawer,#v5-upload) :is(.err,.v5catdlgerr,.v5missnote,.fieldnote){
+  font-size:14px;font-weight:500;line-height:20px}
+body[data-v="5"] #v5-drawer #v5-panels :is(.indent,.opts) > .err{margin:-4px 0 0}
+body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{margin:8px 0 0}
+@media (max-width:1279px){ body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{margin:0} }
 body[data-v="5"] .v5inp.bad{border-color:var(--danger)}
 body[data-v="5"] .v5danger{background:#D92D20;border-color:#D92D20}
 body[data-v="5"] .v5danger:hover{background:#B42318;border-color:#B42318}
 body[data-v="5"] .v5upleave{width:min(480px,100%)}
 /* a policy's summary, opened from its row: read first, Edit from the footer */
 body[data-v="5"] .v5view{width:min(560px,100%)}
+/* the success dialog after Create Policy (Figma LMS 1:20615): 450px, rings fading out behind its icon */
+body[data-v="5"] #v5-doneScrim{z-index:60}
+body[data-v="5"] .v5done{position:relative;display:flex;flex-direction:column;width:min(450px,100%);overflow:hidden;background:#fff;border-radius:12px;
+  box-shadow:0 20px 24px -4px rgba(16,24,40,.08),0 8px 8px -4px rgba(16,24,40,.03);text-align:left}
+body[data-v="5"] .v5done-bg{position:absolute;left:-120px;top:-120px;pointer-events:none;
+  -webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+body[data-v="5"] .v5done-hd{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px 24px 16px}
+body[data-v="5"] .v5done-ic{display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;border:8px solid #ECFDF3;border-radius:28px;background:#DCFAE6;color:#079455}
+body[data-v="5"] .v5done-ic svg{display:block;flex:none}
+body[data-v="5"] .v5done-txt{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+body[data-v="5"] .v5done-txt h2{margin:0;font-size:18px;line-height:28px;font-weight:600;color:#101828}
+body[data-v="5"] .v5done-txt p{margin:0;font-size:14px;line-height:20px;font-weight:400;color:#475467}
+body[data-v="5"] .v5done-txt p b{font-weight:600}
+body[data-v="5"] .v5done-x{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;padding:10px;box-sizing:border-box;
+  border:0;border-radius:8px;background:none;color:#667085;cursor:pointer}
+body[data-v="5"] .v5done-x .ph{font-size:24px}
+body[data-v="5"] .v5done-x:hover{background:#F9FAFB;color:#344054}
+body[data-v="5"] .v5done-x:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] .v5done-ft{position:relative;display:flex;gap:12px;padding:16px 24px 24px}
+body[data-v="5"] .v5done-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;
+  border:1px solid #D0D5DD;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);
+  font:inherit;font-size:16px;line-height:24px;font-weight:600;color:#344054;white-space:nowrap;cursor:pointer}
+body[data-v="5"] .v5done-btn:hover{background:#F9FAFB;color:#1D2939}
+body[data-v="5"] .v5done-btn.pri{border-color:#2970FF;background:#2970FF;color:#fff}
+body[data-v="5"] .v5done-btn.pri:hover{border-color:#155EEF;background:#155EEF;color:#fff}
+body[data-v="5"] .v5done-btn:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] .v5view .emhd{align-items:flex-start;gap:16px}
 body[data-v="5"] .v5view .emhd h2{overflow-wrap:anywhere}
 body[data-v="5"] .v5view .emhd p{margin-top:4px;font-size:14px;color:#667085}
@@ -4924,7 +4964,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <button type="button" class="v5step on" data-goto="v5-vacDetHd"><span class="v5lab">Configuration Details</span></button>
       <button type="button" class="v5step" data-goto="v5-vacTenHd"><span class="v5lab">Tenure</span></button>
       <button type="button" class="v5step" data-goto="v5-vacOvrHd"><span class="v5lab">Overrides</span></button>
-      <button type="button" class="v5step" data-goto="v5-vacAppHd"><span class="v5lab">Applies</span></button>
+      <button type="button" class="v5step" data-goto="v5-vacAppHd"><span class="v5lab">Assignment</span></button>
     </nav>
     <section class="section" id="payout-details" aria-labelledby="v5-vacDetHd">
       <h2 id="v5-vacDetHd">Configuration Details</h2>
@@ -4932,7 +4972,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <div class="v5pair">
           <div class="setting">
             <div class="setting-label"><label class="setting-title" for="v5-vacName">Payout Name <span class="req" aria-hidden="true">*</span></label></div>
-            <input class="v5inp" type="text" id="v5-vacName" placeholder="Enter name" autocomplete="off" maxlength="60" aria-describedby="v5-vacErr">
+            <input class="v5inp" type="text" id="v5-vacName" placeholder="Enter payout name" autocomplete="off" maxlength="60" aria-describedby="v5-vacErr">
             <p class="v5catdlgerr" id="v5-vacErr" hidden></p>
           </div>
           <div class="setting">
@@ -4951,14 +4991,13 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <h2 id="v5-vacTenHd">Tenure</h2>
       <div class="setting">
         <div class="setting-label"><label class="setting-title" for="v5-vacTenure">Tenure <span class="req" aria-hidden="true">*</span></label>
-          <span class="v5desc" id="v5-vacTenureDesc">The tiers come from the tenure configuration; set the vacation pay rate for each.</span></div>
-        <!-- the dropdown, then (with a tenure) its tiers as a table and the note, in the field's own column -->
+          <span class="v5desc" id="v5-vacTenureDesc">Set a different vacation pay rate for each tier based on length of service.</span></div>
         <div class="v5vacctl">
           <select class="sel" id="v5-vacTenure" aria-describedby="v5-vacTenureDesc"><option>None</option><option>TC 01</option><option>TC 02</option><option>TC 03</option><option>TC 04</option></select>
-          <div class="v5tiertable v5vactbl" id="v5-vacTierTbl" hidden></div>
-          <div class="notebanner v5vacinfo" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i><span>Tenure tiers sync for all assigned workers on save.</span></div>
         </div>
       </div>
+      <!-- with a tenure, as in the leave policy editor: the tier table across the section's full width, a column per tier -->
+      <div class="v5tiertable v5vactbl" id="v5-vacTierTbl" hidden></div>
       <!-- no tenure: the single amount, a row of its own -->
       <div class="v5vactiers" id="v5-vacTiers" role="group" aria-label="Vacation pay rate"></div>
     </section>
@@ -4974,13 +5013,29 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       </div>
     </section>
     <section class="section" id="payout-applies" aria-labelledby="v5-vacAppHd">
-      <h2 id="v5-vacAppHd">Applies</h2>
+      <h2 id="v5-vacAppHd">Assignment</h2>
+      <!-- as the leave policy's Assignment: locked while the payout is new (no search or Add, an empty state saying why);
+           once it exists, search on the left, Add on the right, and the users it applies to -->
       <div class="setting">
-        <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Employees</label>
-          <span class="v5desc" id="v5-vacAppDesc">Who this configuration applies to, and from when.</span></div>
-        <div class="v5vacctl v5vaclist">
-          <div class="v5poltbl" id="v5-vacApplies" role="table" aria-labelledby="v5-vacAppLbl" aria-describedby="v5-vacAppDesc"></div>
-          <button type="button" class="v5catact" id="v5-vacApply"><img src="assets/plus-blue-20.svg" width="20" height="20" alt="">Apply</button>
+        <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Assigned users<img class="v5assignlock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked"></label>
+          <span class="v5desc" id="v5-vacAppDesc">Users who have this payout today.</span></div>
+        <div class="v5assignedctl">
+          <div class="v5emptools" id="v5-vacAppTools" hidden>
+            <label class="empsearch">
+              <img src="assets/search-md-20.svg" width="20" height="20" alt="">
+              <input type="search" id="v5-vacAppSearch" placeholder="Search" aria-label="Search assigned users by name or code" autocomplete="off">
+              <button type="button" class="empclear" id="v5-vacAppClear" aria-label="Clear search" hidden><i class="ph ph-x ic20" aria-hidden="true"></i></button>
+            </label>
+            <button type="button" class="btn v5add" id="v5-vacApply"><i class="ph ph-plus" aria-hidden="true"></i>Add</button>
+          </div>
+          <div class="v5tablebox">
+            <table class="emptable" aria-labelledby="v5-vacAppLbl" aria-describedby="v5-vacAppDesc">
+              <thead><tr><th scope="col">Name</th><th scope="col">Start Date</th><th scope="col">End Date</th><th scope="col">Status</th><th scope="col" class="act"><span class="sr">More options</span></th></tr></thead>
+              <tbody id="v5-vacApplies"></tbody>
+            </table>
+            <div class="dmempty" id="v5-vacAppEmpty" hidden><h2>No users assigned yet</h2><p id="v5-vacAppEmptyTxt"></p></div>
+            <p class="empnomatch" id="v5-vacAppNoMatch" hidden>No assigned users match your search.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -5028,7 +5083,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <div class="v5fields" id="v5-details">
           <div class="setting">
             <div class="setting-label"><label class="setting-title" for="v5-policyName">Policy Name <span class="req" aria-hidden="true">*</span></label></div>
-            <input class="v5inp" type="text" id="v5-policyName" value="" placeholder="Enter policy name" required>
+            <input class="v5inp" type="text" id="v5-policyName" value="" placeholder="Enter policy name" required aria-describedby="v5-nameErr">
+            <p class="v5catdlgerr" id="v5-nameErr" hidden>Enter a policy name</p>
           </div>
           <div class="v5pair">
             <div class="setting">
@@ -5224,7 +5280,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     </div>
   </div>
   <!-- proration forecasting: the body of whichever tier's Proration forecasting card is expanded -->
-  <!-- Figma 776:34139: the description, the hire date to the leave year's end, a month slider, then what that hire receives -->
+  <!-- Figma 776:34139: the description, the hire date to the accrual year's end, a month slider, then what that hire receives -->
   <div class="prmodal" id="v5-prModal" role="region" aria-label="Proration forecasting" hidden>
       <div class="prmbody">
         <p class="prdesc">See how an employee’s leave allocation changes based on their start date. Move the slider to explore different start dates.</p>
@@ -5233,10 +5289,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <div class="prdates">
             <div class="prdate"><input type="text" id="v5-prFrom" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" aria-label="Hire date (MM/DD/YYYY)"><input type="date" class="prpick" tabindex="-1" aria-hidden="true"><button type="button" class="prcal" aria-label="Choose hire date"><img src="assets/calendar.svg" width="20" height="20" alt=""></button></div>
             <span class="dash" aria-hidden="true">&ndash;</span>
-            <!-- the leave year's last day: shown for context, not editable -->
-            <div class="prdate"><input type="text" id="v5-prTo" aria-label="End of leave year" readonly tabindex="-1"><span class="prcal" aria-hidden="true"><img src="assets/calendar.svg" width="20" height="20" alt=""></span></div>
+            <!-- the accrual year's last day: shown for context, not editable -->
+            <div class="prdate"><input type="text" id="v5-prTo" aria-label="End of accrual year" readonly tabindex="-1"><span class="prcal" aria-hidden="true"><img src="assets/calendar.svg" width="20" height="20" alt=""></span></div>
           </div>
-          <!-- a dot at each month's first day; blue from the hire date to the leave year's end -->
+          <!-- a dot at each month's first day; blue from the hire date to the accrual year's end -->
           <div class="prchart">
             <div class="prplot" data-prplot>
               <span class="prtrack" aria-hidden="true"></span>
@@ -5266,7 +5322,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       <section class="v5aidocs" id="v5-aiDocs" aria-label="Upload a document">
         <div class="v5upintro">
           <p class="v5upintrot">Upload your leave policy document and we’ll pre-fill this policy for you to review</p>
-          <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Leave year renewal</span><span class="v5upbadge">Carryover</span></div>
+          <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Accrual year renewal</span><span class="v5upbadge">Carryover</span></div>
         </div>
         <label class="v5drop" id="v5-aiDrop">
           <input type="file" class="sr" id="v5-aiFile" accept=".pdf,.doc,.docx,.txt">
@@ -5427,7 +5483,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <section class="v5updocs" id="v5-upDocs" aria-label="Upload a document">
           <div class="v5upintro">
             <p class="v5upintrot">You can upload any document you already have – just make sure these details are in it</p>
-            <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Leave year renewal</span><span class="v5upbadge">Carryover</span></div>
+            <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Accrual year renewal</span><span class="v5upbadge">Carryover</span></div>
           </div>
           <label class="v5drop" id="v5-drop">
             <input type="file" class="sr" id="v5-upFile" accept=".pdf,.doc,.docx,.txt">
@@ -5467,6 +5523,27 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   </div>
 </div>
 <!-- a leave policy's summary: opened from its row in Settings; Assign as the row's Assign Employees does, Edit opens the policy editor -->
+<!-- V1: a leave policy has just been created (Figma LMS 1:20615, Success Modal Dialog): Assign Users, or Done back to Settings -->
+<div class="empmodal-scrim" id="v5-doneScrim" hidden>
+  <div class="v5done" role="dialog" aria-modal="true" aria-labelledby="v5-doneTitle" aria-describedby="v5-doneText">
+    <svg class="v5done-bg" width="336" height="336" viewBox="0 0 336 336" fill="none" aria-hidden="true">
+      <g stroke="#EAECF0"><circle cx="168" cy="168" r="47.5"/><circle cx="168" cy="168" r="71.5"/><circle cx="168" cy="168" r="95.5"/>
+      <circle cx="168" cy="168" r="119.5"/><circle cx="168" cy="168" r="143.5"/><circle cx="168" cy="168" r="167.5"/></g>
+    </svg>
+    <div class="v5done-hd">
+      <span class="v5done-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="v5done-txt">
+        <h2 id="v5-doneTitle">Leave policy created</h2>
+        <p id="v5-doneText"><b id="v5-doneName"></b> has been created successfully. Feel free to assign users to it.</p>
+      </div>
+    </div>
+    <button type="button" class="v5done-x" id="v5-doneX" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+    <div class="v5done-ft">
+      <button type="button" class="v5done-btn" id="v5-doneAssign">Assign Users</button>
+      <button type="button" class="v5done-btn pri" id="v5-doneOk">Done</button>
+    </div>
+  </div>
+</div>
 <div class="empmodal-scrim" id="v5-viewScrim" hidden>
   <div class="empmodal v5view" role="dialog" aria-modal="true" aria-labelledby="v5-viewTitle" aria-describedby="v5-viewSub">
     <div class="emhd">
@@ -12316,32 +12393,33 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             '<input class="num" type="number" min="0" step="0.25" id="'+i('fixedAmount')+'" data-f="fixedAmount" data-req value="'+d.fixedAmount+'" aria-label="Annual leave amount">'+
             /* "hours accrued every" is one label, at the option's own color */
             '<span class="unit"><span data-unitword="fixedAmount"></span> added</span>'+
-            /* how often, as one answer; all at once (mode) and the interval (timing) are kept from it, out of view */
+            /* how often, as one answer; all at once (mode) and the interval (timing) are kept from it, out of view.
+               Its options, as all the dropdowns in this sentence, are lower case: they are read as part of it */
             pick('freq',freq,[
-              ['once','Once a year'],
-              ['payperiod','Every pay period'],
-              ['monthly','Every month'],
-              ['quarterly','Every 3 months'],
-              ['semiannual','Every 6 months']])+
+              ['once','once a year'],
+              ['payperiod','every pay period'],
+              ['monthly','every month'],
+              ['quarterly','every 3 months'],
+              ['semiannual','every 6 months']])+
             '<input type="hidden" id="'+i('mode')+'" data-f="mode" value="'+(freq==='once'?'once':'spread')+'">'+
             '<input type="hidden" id="'+i('timing')+'" data-f="timing" value="'+(freq==='once'?'payperiod':freq)+'">'+
-            /* once a year: added when the leave year starts, or when it ends — on the same line, wrapping only when it must */
+            /* once a year: added when the accrual year starts, or when it ends — on the same line, wrapping only when it must */
             '<span class="onceat" data-when="onceAt"><span class="unit">at the</span>'+
               pick('onceAt',d.onceAt||'start',[
-                ['start','start of the leave year'],
-                ['end','end of the leave year']])+'</span>'+
+                ['start','start of the accrual year'],
+                ['end','end of the accrual year']])+'</span>'+
             /* added through the year: on the first or last day of each period, or on the user's work anniversary */
             '<span class="accstart" data-when="spreadAt"><span class="unit">at</span>'+
               pick('addAt',d.addAt||'start',[
-                ['start','First day'],
-                ['end','Last day'],
-                ['anniversary','Anniversary date']])+'</span>'+
+                ['start','first day'],
+                ['end','last day'],
+                ['anniversary','anniversary date']])+'</span>'+
           '</div>'+
           /* a month or more apart, the leave is added on each user's start date, or on a date the admin sets */
           '<div class="cbrow" data-when="dated">'+
             pick('freqOn',d.freqOn||'start',[
-              ['start','On start date'],
-              ['custom','On a specific date']])+
+              ['start','on start date'],
+              ['custom','on a specific date']])+
             '<span class="atwhen" data-when="freqCustom">'+
               monthDay('freqMonth','freqDay','First date it is added')+
             '</span>'+
@@ -12364,8 +12442,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
     /* holding accruals until probation ends is the category's setting (Add Category › Probation Period), not the policy's */
 
-    /* when the leave year renews follows how leave is earned, once there is a limit and a method; Leave Year then says what happens to unused leave */
-    H+=row('Leave year renews on<span class="req" aria-hidden="true">*</span>','',
+    /* when the accrual year renews follows how leave is earned, once there is a limit and a method; Accrual Year then says what happens to unused leave */
+    H+=row('Accrual year renews on<span class="req" aria-hidden="true">*</span>','',
       '<div class="opts">'+
         '<div class="cbrow">'+
           pick('reset',d.reset||'custom',[
@@ -12411,11 +12489,11 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           '<span class="lbl">Prorate leave</span></label>'+
           /* turned off, a note says what that means; its x hides it until proration is turned back on */
           '<div class="notebanner prnote" data-when="noprorate" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
-            '<span>New hires will get the full annual allocation no matter when they start, even a week before the leave year renews.</span>'+
+            '<span>New hires will get the full annual allocation no matter when they start, even a week before the accrual year renews.</span>'+
             '<button type="button" class="prnotex" aria-label="Dismiss note"><i class="ph ph-x ic20" aria-hidden="true"></i></button></div>'+
         '<div class="indent" data-when="prorate">'+
           pick('prorateBasis',d.prorateBasis||'day',[
-            ['day','By day','Counts each eligible day in the leave year.'],
+            ['day','By day','Counts each eligible day in the accrual year.'],
             ['month','By month','A partial month counts as a full month.']])+
           /* what a new employee receives in their first year, by hire date — the card's header expands it */
           '<div class="prcard">'+
@@ -12456,8 +12534,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           '<button type="button" role="menuitem" data-addopt="maxBal">Maximum Accrual</button>'+
         '</div></div>';
 
-    /* ---------- the leave year: when it renews, and what happens to unused leave at its end ---------- */
-    H+='<div class="grouphead" data-lock="earning">Leave Year</div>';
+    /* ---------- the accrual year: when it renews, and what happens to unused leave at its end ---------- */
+    H+='<div class="grouphead" data-lock="earning">End of accrual year</div>';
 
 
     /* carrying over and paying out are alternatives, so they are one question, not two */
@@ -12483,7 +12561,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         '<div class="cbrow">'+
           pick('eolExp',d.eolExp||'never',[
             ['never','Never expires','Carried-over leave stays available until it is used.'],
-            ['months','Expires in','Carried-over leave is removed a set number of months into the new leave year.'],
+            ['months','Expires in','Carried-over leave is removed a set number of months into the new accrual year.'],
             ['date','A specific date','Carried-over leave is removed on the same date every year.']])+
           '<span class="atwhen" data-when="eolExpMonths">'+
             num('eolExpMonths','1',1)+'<span class="unit">Months</span>'+
@@ -12494,11 +12572,11 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         '</div>'+
       '</div>',' data-when="eolCarryCfg"');
 
-    H+=row('Negative balance<span class="req" aria-hidden="true">*</span>','What happens to a negative leave balance when the leave year ends?',
+    H+=row('Negative balance<span class="req" aria-hidden="true">*</span>','What happens to a negative leave balance when the accrual year ends?',
       '<div class="opts">'+
         pick('eolNeg',d.eolNeg||'reset',[
-          ['reset','Reset to zero','The balance owed is forgiven and the new leave year starts at zero.'],
-          ['carry','Carry over negative balance','The balance owed moves into the new leave year and is earned back.']])+
+          ['reset','Reset to zero','The balance owed is forgiven and the new accrual year starts at zero.'],
+          ['carry','Carry over negative balance','The balance owed moves into the new accrual year and is earned back.']])+
       '</div>',' data-when="eolCarryCfg"');
 
     /* ---------- what employees can ask for: leave and payouts, the caps on each added on demand ---------- */
@@ -12519,7 +12597,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         '<span class="lbl">Restrict leave requests to shift hours</span></label></div>',
       ' data-when="limited"');
 
-    H+=row('Annual usage cap','Limit how much leave users can use in a leave year, regardless of their available balance.',
+    H+=row('Annual usage cap','Limit how much leave users can use in a accrual year, regardless of their available balance.',
       addedAmount('usageOn','usage','0.25','#','per year','Annual usage limit'),
       ' data-add="usage" hidden');
 
@@ -12532,7 +12610,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       ' data-add="reqStep" hidden');
 
     /* a payout the employee asks for happens during the year */
-    H+=row('Payout requests','Users can ask for a cash payout during the leave year.',
+    H+=row('Payout requests','Users can ask for a cash payout during the accrual year.',
       '<div class="opts">'+
         '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
           '<span class="lbl">Allow upon user\u2019s request</span></label>'+
@@ -12672,7 +12750,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     /* the sections past Accruals stay off the page until then */
     panel.querySelectorAll('.section[data-lock="earning"]').forEach(function(c){ c.hidden=!ready; });
     show(panel,'fixed',fixed);
-    /* a leave year that starts on each work anniversary makes every first year a full one, so there is nothing to prorate */
+    /* a accrual year that starts on each work anniversary makes every first year a full one, so there is nothing to prorate */
     var anniv=get(panel,'reset')==='anniversary';
     /* only new hires are prorated, and they start in the first tier, so later tiers do not ask */
     var firstTier=panel.dataset.tier==='t1';
@@ -12751,7 +12829,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var payout=limited&&get(panel,'payout')!=='none';
     show(panel,'payout',payout);
 
-    /* the End of Leave Year section, on its own fields */
+    /* the End of Accrual Year section, on its own fields */
     show(panel,'eolResetCustom',limited&&get(panel,'eolReset')==='custom');
     var eolCarry=limited&&get(panel,'eolOutcome')==='carry';
     show(panel,'eolCarryCfg',eolCarry);
@@ -12865,7 +12943,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   }
   function fmt(dt){ return MON[dt.getUTCMonth()]+' '+dt.getUTCDate()+', '+dt.getUTCFullYear(); }
   function r2(n){ return Math.round(n*100)/100; }
-  /* the current leave year: it begins the day after the reset date and runs a full year */
+  /* the current accrual year: it begins the day after the reset date and runs a full year */
   function leaveYear(panel){
     var m=parseInt(get(panel,'resetMonth'),10), d=parseInt(get(panel,'resetDay'),10);
     if(!m||!d) return null;
@@ -12918,7 +12996,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   function amountOn(dt){ var p=prorate(pr.ly,pr.fa,dt); return pr.basis==='month'?p.month:p.day; }
   function paintForecast(){
     var ly=pr.ly, from=pr.from, u=words(pr.unit);
-    /* the blue runs from the hire date to the end of the leave year */
+    /* the blue runs from the hire date to the end of the accrual year */
     /* the 32px handle's centre travels 16px in from either end; the blue starts 4px inside it */
     var at='calc('+posOf(from)+' * (100% - 32px))';
     hFrom.style.left=at; prModal.querySelector('[data-prfill]').style.left='calc('+at+' + 4px)';
@@ -12943,9 +13021,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var empty=prModal.querySelector('[data-prempty]'), live=prModal.querySelector('[data-prlive]');
     pr=(fa&&ly)?{fa:fa,unit:unit,basis:basis,ly:ly,from:ly.start}:null;
     live.hidden=!pr; empty.hidden=!!pr;
-    /* on a work-anniversary leave year, everyone's first year is a whole year */
-    if(get(panel,'reset')==='anniversary') empty.textContent='The leave year starts on each employee’s work anniversary, so every first year is a full year and nothing is prorated.';
-    else if(!ly) empty.textContent='Choose when the leave year resets to see what new employees receive.';
+    /* on a work-anniversary accrual year, everyone's first year is a whole year */
+    if(get(panel,'reset')==='anniversary') empty.textContent='The accrual year starts on each employee’s work anniversary, so every first year is a full year and nothing is prorated.';
+    else if(!ly) empty.textContent='Choose when the accrual year resets to see what new employees receive.';
     else if(!fa) empty.textContent='Enter the annual amount above to see what new employees receive.';
     if(pr){
       prModal.querySelector('[data-prmonths]').innerHTML=Array.apply(null,Array(12)).map(function(_,m){
@@ -12974,7 +13052,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(!prModal||prModal.hidden||!panel.contains(prModal)) return;
     if(forecastKey(panel)!==prKey) fillForecast(panel);
   }
-  /* the hire date stays inside the leave year */
+  /* the hire date stays inside the accrual year */
   function setHire(dt){
     if(dt<pr.ly.start) dt=pr.ly.start;
     if(dt>pr.ly.end) dt=pr.ly.end;
@@ -12997,7 +13075,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(dragging) setHire(dateAtPos(posFromEvent(e)));
   });
   ['pointerup','pointercancel'].forEach(function(t){ prPlot.addEventListener(t,function(){ dragging=false; }); });
-  /* arrows step a day, Page keys a month, Home / End jump to the ends of the leave year;
+  /* arrows step a day, Page keys a month, Home / End jump to the ends of the accrual year;
      by month every key moves between months' first days */
   hFrom.addEventListener('keydown',function(e){
     var cur=pr.from, dt=null;
@@ -13081,7 +13159,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   /* a tier nobody has touched yet starts from the first tier's answers, not a blank slate */
   var edited={t1:true};
-  /* how leave is tracked, how it is earned and when the leave year renews are set once, in the
+  /* how leave is tracked, how it is earned and when the accrual year renews are set once, in the
      first tier: every other tier follows them and cannot change them */
   var SHARED=['unit','earn','reset','resetMonth','resetDay'];
   /* only: copy just these answers, and leave the rest of the tier as it is */
@@ -13229,24 +13307,33 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     clearTimeout(tt); tt=setTimeout(function(){if(toastEl){toastEl.remove();toastEl=null;}},3000);
   }
 
+  /* the policy name is required: flagged, with its message, until something is typed */
+  function nameCheck(){
+    var n=document.getElementById('v5-policyName'), blank=!n.value.trim();
+    n.classList.toggle('bad',blank); document.getElementById('v5-nameErr').hidden=!blank;
+    return blank?n:null;
+  }
+  document.getElementById('v5-policyName').addEventListener('input',function(){ if(this.value.trim()) nameCheck(); });
+  window.__nameCheck5=nameCheck;
   document.getElementById('v5-saveBtn').addEventListener('click',function(){
     var bad=null,badTier=null;
     TIERS.forEach(function(t){var f=validate(panelOf(t.id)); if(f&&!bad){bad=f;badTier=t;}});
+    /* the name is at the top of the page, so it is the one focused */
+    var nameBad=nameCheck(); if(nameBad){ bad=nameBad; badTier=null; }
     /* the summary flags blank required answers only once a save has been refused */
     document.getElementById('v5-drawer').classList.toggle('show-req',!!bad);
     if(bad){
-      if(badTier.id!==active) select(badTier.id);
+      if(badTier&&badTier.id!==active) select(badTier.id);
       footMsg.className='msg bad';
       footMsg.textContent='Fill all required fields.';
       setTimeout(function(){bad.focus();bad.scrollIntoView({block:'center',behavior:'smooth'});},60);
       return;
     }
-    footMsg.className='msg good';
-    footMsg.textContent='Saved. Future accruals will use these rules.';
-    toast('Leave policy created');
+    footMsg.className='msg'; footMsg.textContent='';
     /* the policy now exists, so its category can no longer change */
     document.getElementById('v5-drawer').dispatchEvent(new CustomEvent('policycreated'));
-    setTimeout(function(){footMsg.className='msg';footMsg.textContent='';if(window.__drawer5)window.__drawer5.close();},900);
+    /* the success dialog takes it from here: Done goes back to Settings, Assign Users to the policy's users */
+    if(window.__created5) window.__created5();
   });
   document.getElementById('v5-cancelBtn').addEventListener('click',function(){
     footMsg.className='msg'; footMsg.textContent='Changes discarded — nothing was saved.';
@@ -13889,7 +13976,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* the sections whose answers are listed, in card order */
   var SECTIONS=[
     {key:'accruals',       label:'Accruals'},
-    {key:'leave-year',     label:'Leave Year'},
+    {key:'end-of-accrual-year', label:'End of accrual year'},
     {key:'requests',       label:'Requests'}
   ];
 
@@ -13948,7 +14035,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       /* the earning method shows as soon as it is chosen; the amount joins it once entered */
       add('accruals','Employees get '+(set(panel,'fixedAmount')?'<b>'+qty(get(panel,'fixedAmount'),u)+'</b> a year':'a <b>fixed amount</b> each year')+', added '+
         (get(panel,'mode')==='once'
-          ? '<b>once a year</b>, at the <b>'+(get(panel,'onceAt')==='end'?'end':'start')+' of the leave year</b>'
+          ? '<b>once a year</b>, at the <b>'+(get(panel,'onceAt')==='end'?'end':'start')+' of the accrual year</b>'
           : '<b>every '+(EVERY[get(panel,'timing')]||'pay period')+'</b>'+
             /* where in each period */
             (get(panel,'addAt')==='anniversary'?' on each employee\u2019s <b>work anniversary date</b>':', on the <b>'+(get(panel,'addAt')==='end'?'last':'first')+' day of the period</b>'))+'.');
@@ -13991,10 +14078,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     });
 
     if(get(panel,'reset')==='anniversary')
-      add('leave-year','The leave year resets on <b>each employee’s work anniversary</b>.');
+      add('end-of-accrual-year','The accrual year resets on <b>each employee’s work anniversary</b>.');
     else if(md('resetMonth','resetDay'))
-      add('leave-year','The leave year resets on <b>'+md('resetMonth','resetDay')+'</b>.');
-    else todo('leave-year','Pick the date the leave year resets.');
+      add('end-of-accrual-year','The accrual year resets on <b>'+md('resetMonth','resetDay')+'</b>.');
+    else todo('end-of-accrual-year','Pick the date the accrual year resets.');
     /* the termination period: how the last pay period accrues */
     var term=get(panel,'termAccrual')||'prorated';
     if(earn==='fixed'&&get(panel,'mode')==='spread') add('accruals',term==='none'
@@ -14014,7 +14101,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       'Enter the maximum accrual.');
 
     /* ---- requests ---- */
-    amt('requests','usageOn','usage',function(v){return 'Employees can use up to <b>'+qty(v,u)+'</b> per leave year.';},
+    amt('requests','usageOn','usage',function(v){return 'Employees can use up to <b>'+qty(v,u)+'</b> per accrual year.';},
       'Enter the annual usage cap.');
     amt('requests','minReqOn','minReq',function(v){return 'Each request must be at least <b>'+qty(v,u)+'</b>.';},
       'Enter the minimum request.');
@@ -14025,10 +14112,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(on(panel,'shiftOnly'))
       add('requests','Leave can be requested only <b>within shift hours</b>.');
 
-    /* ---- leave year ---- */
+    /* ---- accrual year ---- */
     var eolOut=get(panel,'eolOutcome');
-    if(!eolOut) todo('leave-year','Choose what happens to unused leave at year end.');
-    else if(eolOut==='payout') add('leave-year','Unused leave is <b>paid out</b> when the leave year ends.');
+    if(!eolOut) todo('end-of-accrual-year','Choose what happens to unused leave at year end.');
+    else if(eolOut==='payout') add('end-of-accrual-year','Unused leave is <b>paid out</b> when the accrual year ends.');
     else{
       /* when carried-over leave expires is folded into the carry-over sentence */
       var exp=get(panel,'eolExp'),expTail=' and <b>never expires</b>.',expTodo='';
@@ -14044,23 +14131,23 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       if(get(panel,'eolCarry')==='max'){
         var mu=get(panel,'eolCarryMaxUnit')||u;
         if(set(panel,'eolCarryMax'))
-          add('leave-year','Up to <b>'+(mu==='pct'?get(panel,'eolCarryMax')+'%':qty(get(panel,'eolCarryMax'),mu))+
+          add('end-of-accrual-year','Up to <b>'+(mu==='pct'?get(panel,'eolCarryMax')+'%':qty(get(panel,'eolCarryMax'),mu))+
             '</b> of unused leave carries over'+expTail);
-        else todo('leave-year','Enter the maximum amount that carries over.');
-        add('leave-year',get(panel,'eolPayRest')
+        else todo('end-of-accrual-year','Enter the maximum amount that carries over.');
+        add('end-of-accrual-year',get(panel,'eolPayRest')
           ? 'Anything above that is <b>paid out</b>.'
           : 'Anything above that is <b>forfeited</b>.');
-      }else add('leave-year','<b>All unused leave</b> carries over to the next leave year'+expTail);
-      if(expTodo) todo('leave-year',expTodo);
+      }else add('end-of-accrual-year','<b>All unused leave</b> carries over to the next accrual year'+expTail);
+      if(expTodo) todo('end-of-accrual-year',expTodo);
 
-      add('leave-year',get(panel,'eolNeg')==='carry'
-        ? 'Negative balances <b>carry over</b> into the new leave year.'
+      add('end-of-accrual-year',get(panel,'eolNeg')==='carry'
+        ? 'Negative balances <b>carry over</b> into the new accrual year.'
         : 'Negative balances are <b>reset to zero</b>.');
     }
 
     /* asking for a payout is opt-in: its limits are only described once it is allowed */
     if(on(panel,'eolReq')){
-      add('requests','Employees can <b>request a payout</b> during the leave year.');
+      add('requests','Employees can <b>request a payout</b> during the accrual year.');
       amt('requests','eolMinPayOn','eolMinPay',function(v){return 'Each payout request must be at least <b>'+qty(v,u)+'</b>.';},
         'Enter the minimum payout.');
       amt('requests','eolMaxPayOn','eolMaxPay',function(v){return 'Each payout request can be at most <b>'+qty(v,u)+'</b>.';},
@@ -14069,7 +14156,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     return g;
   }
 
-  var LATER={'leave-year':1,'requests':1};
+  var LATER={'end-of-accrual-year':1,'requests':1};
 
   function render(panel){
     if(!panel) return;
@@ -14128,7 +14215,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     return L;
   }
   document.getElementById('v5-prob').addEventListener('change',function(){ rerender(); });
-  /* the card is one for the whole policy, shown after the open tier's Leave Year card (before Requests): it moves with the tier tabs */
+  /* the card is one for the whole policy, shown after the open tier's Accrual Year card (before Requests): it moves with the tier tabs */
   var probCard=document.getElementById('probation-period'), tierBox=document.getElementById('v5-panels');
   function placeProb(){
     var tier=tierBox.querySelector(':scope > [role="tabpanel"]:not([hidden])'); if(!tier) return;
@@ -14357,7 +14444,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       ['E1020','Emily Clark','Safety','Salaried','Crew B',36]
     ].map(function(r,i){ return {code:r[0],name:r[1],dept:r[2],cls:r[3],crew:r[4],bal:r[5],branch:['Austin','Dallas','Houston'][i%3]}; });
     var byCode={}; EMPLOYEES.forEach(function(e){ byCode[e.code]=e; });
-    /* the date each user last accrued: a sample spread over the leave year */
+    /* the date each user last accrued: a sample spread over the accrual year */
     EMPLOYEES.forEach(function(e,i){
       e.acc=new Date(2026,i%12,[1,15][i%2]).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});   /* MM/DD/YYYY */
     });
@@ -14641,17 +14728,17 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* the answers each tier keeps for itself; everything else follows the first tier
      (mode and timing are worked out from the accrual cycle, freq, so they go with it) */
   var OWN=['every','fixedAmount','freq','mode','timing','onceAt','addAt','minWorked','minBal','maxBal','eolCarryMax','usage','minReq','reqStep','eolMinPay','eolMaxPay'];
-  /* the form's own answers: how often (freq) and, once a year, when in the leave year (onceAt) */
-  var FREQ=[['once','Once a year'],['payperiod','Every pay period'],['monthly','Every month'],['quarterly','Every 3 months'],['semiannual','Every 6 months']];
-  var ONCE=[['start','start of the leave year'],['end','end of the leave year']];
+  /* the form's own answers: how often (freq) and, once a year, when in the accrual year (onceAt) */
+  var FREQ=[['once','once a year'],['payperiod','every pay period'],['monthly','every month'],['quarterly','every 3 months'],['semiannual','every 6 months']];
+  var ONCE=[['start','start of the accrual year'],['end','end of the accrual year']];
   /* through the year: where in each period (the form's addAt) */
-  var ADDAT=[['start','First day'],['end','Last day'],['anniversary','Anniversary date']];
-  /* the table's accrual cycle is how often and when: once a year "at the" start or end of the leave year,
+  var ADDAT=[['start','first day'],['end','last day'],['anniversary','anniversary date']];
+  /* the table's accrual cycle is how often and when: once a year "at the" start or end of the accrual year,
      any other cycle "at" the first or last day of each period or the work anniversary — each a field of its own */
   var CYCLE=FREQ;
   function cycleText(panel){
     var f=val(panel,'freq'), o=FREQ.filter(function(y){ return y[0]===f; })[0]; if(!o) return f;
-    if(f==='once') return o[1].toLowerCase()+', at the '+(val(panel,'onceAt')==='end'?'end':'start')+' of the leave year';
+    if(f==='once') return o[1].toLowerCase()+', at the '+(val(panel,'onceAt')==='end'?'end':'start')+' of the accrual year';
     var a=val(panel,'addAt');
     return o[1].toLowerCase()+(a==='anniversary'?', on the work anniversary date':', on the '+(a==='end'?'last':'first')+' day of the period');
   }
@@ -14822,6 +14909,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 </script>
 <script>
 /* V5 (data-v="5") — full-page layout: section steps, page title, description count */
+/* a section shows an error when it holds a field or answer flagged for fixing that is on screen */
+window.__hasErr5=function(sec){
+  return [].some.call(sec.querySelectorAll('.bad,[aria-invalid="true"],.err:not([hidden]),.v5missnote'),function(e){
+    return e.getClientRects().length>0;
+  });
+};
 (function(){
   "use strict";
   var drawer=document.getElementById('v5-drawer'), panels=document.getElementById('v5-panels');
@@ -14854,6 +14947,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         (c.classList.contains('v5locked')?'<img class="v5steplock" src="assets/lock-03-20.svg" width="16" height="16" alt="Locked">':'')+'</button>';
     });
     if(nav.innerHTML!==html) nav.innerHTML=html;
+    list.forEach(function(c){
+      var b=nav.querySelector('.v5step[data-goto="'+c.dataset.sec+'"]'); if(b) b.classList.toggle('v5err',window.__hasErr5(c));
+    });
     var keys=list.map(function(c){ return c.dataset.sec; });
     mark(keys.indexOf(current)>-1?current:keys[0]);
     /* steps whose cards were not on show last time have just been added by an answer —
@@ -14886,7 +14982,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   new MutationObserver(function(){
     if(queued) return; queued=true;
     requestAnimationFrame(function(){ queued=false; paint(); });
-  }).observe(panels,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
+  }).observe(drawer.querySelector('.editor__main'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-invalid']});
 
   nav.addEventListener('click',function(e){
     var b=e.target.closest('.v5step'); if(!b) return;
@@ -15098,7 +15194,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     /* tenure first: it shapes the tiers, and the answers are restored field by field into that shape */
     setTenure(st.tenure);
     window.__editor5.load(st.panels);
-    nameIn.value=st.name; nameIn.classList.remove('bad');
+    nameIn.value=st.name; nameIn.classList.remove('bad'); document.getElementById('v5-nameErr').hidden=true;
     catTxt.textContent=st.cat;
     window.__pay5.set(st.pay||window.__pay5.forCat(st.cat));
     if(window.__elig5) window.__elig5.set(st.elig);
@@ -15161,7 +15257,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   });
   /* the settings the document left unsaid carry an error under their answers until the admin answers them */
   /* only required questions can be missing; Additional Settings left out of the document are simply not added */
-  var MISSING={carry:{label:'Carryover',f:'eolOutcome'},reset:{label:'Leave year renewal',f:'reset'}};
+  var MISSING={carry:{label:'Carryover',f:'eolOutcome'},reset:{label:'Accrual year renewal',f:'reset'}};
   function missingRow(key){
     var t1=document.getElementById('v5-panel-t1'), m=MISSING[key]; if(!m) return null;
     var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.setting');
@@ -15229,7 +15325,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* once Create has been tried, the policy on screen shows its problems as the editor's own errors */
   function flagErrors(p){
     var noName=!nameIn.value.trim();
-    nameIn.classList.toggle('bad',noName);
+    nameIn.classList.toggle('bad',noName); document.getElementById('v5-nameErr').hidden=!noName;
     window.__editor5.validate(true);
     p.errs=(noName?1:0)+badCount();
   }
@@ -15462,7 +15558,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var app=document.getElementById('v5-app'), tbl=document.getElementById('v5-polTbl'), q=document.getElementById('v5-catSearch');
   var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement'];
   /* every policy belongs to a category */
-  /* f: what the table shows of each — limited, how it's earned, its unit, and when the leave year renews */
+  /* f: what the table shows of each — limited, how it's earned, its unit, and when the accrual year renews */
   var JAN1={reset:'custom',resetMonth:'1',resetDay:'1'}, ANNIV={reset:'anniversary'};
   function F(limited,earn,unit,renew){ var o={limited:limited,earn:earn,unit:unit}; Object.keys(renew||{}).forEach(function(k){ o[k]=renew[k]; }); return o; }
   var POLS=[
@@ -15697,6 +15793,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(cat&&CATS.indexOf(cat)<0) CATS.push(cat);
     POLS.push({name:name,emp:0,cat:cat,state:state,f:f});
     draw();
+    return POLS.length-1;
   },
     /* a page reload keeps the table as it was left (see "V5 — reload" at the end of the page) */
     save:function(){ return {cats:CATS,pols:POLS,opened:opened,q:q.value}; },
@@ -15888,7 +15985,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* earning types an override can apply to, each with where it applies (the option's second line) */
   var EARN=[['Regular pay','All provinces'],['Overtime','All provinces'],['Salary','All provinces'],
     ['Statutory holiday pay','All provinces'],['Discretionary bonuses','All provinces']];
-  var PEOPLE=[['Avery Chen','Jan 6, 2025'],['Jordan Patel','Mar 3, 2025'],['Sam Rivera','Jun 16, 2025']];
+  var PEOPLE=[['Avery Chen','01/06/2025'],['Jordan Patel','03/03/2025'],['Sam Rivera','06/16/2025']];
   var vDrw=document.getElementById('v5-vacDrawer'), vScrim=document.getElementById('v5-vacScrim'),
       vName=document.getElementById('v5-vacName'), vErr=document.getElementById('v5-vacErr'), vMethod=document.getElementById('v5-vacMethod'),
       vNotes=document.getElementById('v5-vacNotes'), vTen=document.getElementById('v5-vacTenure'), vTiers=document.getElementById('v5-vacTiers'),
@@ -15905,7 +16002,6 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     /* no tenure: one rate for everyone, as a single field, and no tiers to sync */
     var none=!TIERS[vTen.value]||vTen.value==='None', tbl=document.getElementById('v5-vacTierTbl');
     vTiers.classList.toggle('single',none);
-    vDrw.querySelector('.v5vacinfo').hidden=none;
     vTiers.hidden=!none; tbl.hidden=none;
     vTiers.innerHTML=''; tbl.innerHTML='';
     if(none){
@@ -15915,14 +16011,14 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       nums(vTiers);
       return;
     }
-    /* a tenure: the leave policy editor's tier table, a row per tier and its amount */
-    var t=TIERS[vTen.value];
-    var h='<table><thead><tr><th scope="col">Tier</th><th scope="col">Amount % of eligible earnings</th></tr></thead><tbody>';
-    t.forEach(function(r,i){
-      var span=r[1]===null?r[0]+'+ years':r[0]+'\u2013'+r[1]+' years';
-      h+='<tr><th scope="row">'+span+'</th><td><div class="v5tcell">'+
-        pct(rates&&rates[i]!=null?rates[i]:DEF_RATES[Math.min(i,DEF_RATES.length-1)],span+', amount percent')+'</div></td></tr>';
-    });
+    /* a tenure: the leave policy editor's tier table — a column per tier, the setting named in the first column */
+    var t=TIERS[vTen.value], spans=t.map(function(r){ return r[1]===null?r[0]+'+ years':r[0]+'\u2013'+r[1]+' years'; });
+    var h='<table><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+
+      spans.map(function(sp){ return '<th scope="col">'+sp+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      '<tr><th scope="row">Amount % of eligible earnings</th>'+
+      t.map(function(r,i){
+        return '<td><div class="v5tcell">'+pct(rates&&rates[i]!=null?rates[i]:DEF_RATES[Math.min(i,DEF_RATES.length-1)],spans[i]+', amount percent')+'</div></td>';
+      }).join('')+'</tr>';
     tbl.innerHTML=h+'</tbody></table>'; nums(tbl);
   }
   var OVR_HD='<div class="v5polrow hd" role="row"><span role="columnheader">Earning Type</span><span role="columnheader">Override %</span>'+
@@ -15937,18 +16033,24 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       '<span class="act" role="cell"><button type="button" class="v5tendel" data-tip="Remove" aria-label="Remove override"><i class="ph ph-trash ic20" aria-hidden="true"></i></button></span></div>';
   }
   function ovrEmpty(){ if(!vOvr.querySelector('.v5polrow:not(.hd)')) vOvr.innerHTML=OVR_HD+'<div class="v5polempty" role="row"><span role="cell">No overrides added.</span></div>'; }
+  /* Assignment, as in the leave policy: a new payout is locked (no tools, an empty state saying why);
+     a saved one lists its users, with a search and Add above them */
+  var appSearch=document.getElementById('v5-vacAppSearch'), appClear=document.getElementById('v5-vacAppClear');
+  function initials(n){ return n.split(/\s+/).map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase(); }
   function drawApplies(v){
-    var h='<div class="v5polrow hd" role="row"><span role="columnheader">Employee Name</span><span role="columnheader">Start Date</span>'+
-      '<span role="columnheader">End Date</span><span role="columnheader">Status</span></div>';
     var list=v&&v.used?PEOPLE.slice(0,v.ovr?3:2):[];
-    if(!list.length) h+='<div class="v5polempty" role="row"><span role="cell">Not Assigned Yet</span></div>';
-    list.forEach(function(p){
-      h+='<div class="v5polrow" role="row"><span role="cell">'+esc(p[0])+'</span><span role="cell">'+p[1]+'</span>'+
-        '<span role="cell"><span class="v5polna">—</span></span><span role="cell">Active</span></div>';
-    });
-    vApp.innerHTML=h;
-    /* a new configuration is applied once it's saved */
-    var ap=document.getElementById('v5-vacApply'); ap.disabled=!v; ap.title=v?'':'Save the configuration before applying it';
+    vDrw.classList.toggle('v5creating',!v);
+    document.getElementById('v5-vacAppTools').hidden=!v;
+    appSearch.value=''; appClear.hidden=true;
+    vApp.innerHTML=list.map(function(p,i){
+      return '<tr><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+initials(p[0])+'</span>'+
+        '<span class="v5empid"><span class="v5empname">'+esc(p[0])+'</span><span class="v5empcode">E20'+(11+i)+'</span></span></span></td>'+
+        '<td>'+p[1]+'</td><td>\u2014</td><td>Active</td>'+
+        '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><i class="ph ph-dots-three-vertical ic20" aria-hidden="true"></i></button></td></tr>';
+    }).join('');
+    document.getElementById('v5-vacAppEmptyTxt').textContent=v?'Add users to apply this payout to them.':'Users are assigned once the payout is created.';
+    document.getElementById('v5-vacAppEmpty').hidden=!!list.length;
+    document.getElementById('v5-vacAppNoMatch').hidden=true;
   }
   function vSay(msg){ vErr.textContent=msg||''; vErr.hidden=!msg; if(msg) vName.setAttribute('aria-invalid','true'); else vName.removeAttribute('aria-invalid'); }
   function vOpen(v,trigger){
@@ -16001,9 +16103,22 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     d.closest('.v5polrow').remove(); ovrEmpty(); document.getElementById('v5-vacAddOvr').focus();
   });
   document.getElementById('v5-vacApply').addEventListener('click',function(){ toast('Apply “'+vName.value.trim()+'” to users'); });
+  /* the search narrows the users by name or code; the x (or Escape) clears it */
+  function appFilter(){
+    var q=appSearch.value.trim().toLowerCase(), rows=vApp.querySelectorAll('tr'), shown=0;
+    [].forEach.call(rows,function(r){ var hit=!q||r.textContent.toLowerCase().indexOf(q)>-1; r.hidden=!hit; if(hit) shown++; });
+    appClear.hidden=!appSearch.value;
+    document.getElementById('v5-vacAppNoMatch').hidden=!(rows.length&&!shown);
+  }
+  appSearch.addEventListener('input',appFilter);
+  appSearch.addEventListener('keydown',function(e){ if(e.key==='Escape'&&appSearch.value){ e.preventDefault(); e.stopPropagation(); appSearch.value=''; appFilter(); } });
+  appClear.addEventListener('click',function(){ appSearch.value=''; appFilter(); appSearch.focus(); });
+  vApp.addEventListener('click',function(e){
+    var m=e.target.closest('.empmore'); if(m) toast(m.getAttribute('aria-label'));
+  });
   document.getElementById('v5-vacSave').addEventListener('click',function(){
     var name=vName.value.trim().replace(/\s+/g,' ');
-    if(!name){ vSay('Enter a name'); vName.focus(); return; }
+    if(!name){ vSay('Enter a payout name'); vName.focus(); return; }
     if(VAC.some(function(x){ return x!==vAt.v&&x.name.toLowerCase()===name.toLowerCase(); })){ vSay('“'+name+'” already exists'); vName.focus(); return; }
     var ovrs=[].map.call(vOvr.querySelectorAll('.v5polrow:not(.hd)'),function(r){
       var sl=r.querySelectorAll('select'); return {type:sl[0].value,pct:r.querySelector('input.num').value.trim(),method:sl[1].value};
@@ -16013,7 +16128,19 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var v=vAt.v;
     if(v) Object.keys(d).forEach(function(k){ v[k]=d[k]; });
     else{ d.on=true; d.used=false; VAC.push(d); }
-    vClose(); vDraw(); toast('“'+name+'” '+(v?'saved':'added'));
+    if(v){ vClose(); vDraw(); toast('“'+name+'” saved'); return; }
+    /* a new payout: the same success dialog as a new leave policy, over its page.
+       Done goes back to Settings; Assign Users opens it again, saved, at Applies, and applies it */
+    vDraw();
+    window.__doneDlg5({title:'Vacation payout created',name:name,
+      onDone:vClose,
+      onAssign:function(){
+        vOpen(d,null);
+        setTimeout(function(){
+          document.getElementById('v5-vacAppHd').closest('section').scrollIntoView({block:'start'});
+          document.getElementById('v5-vacApply').click();
+        },60);
+      }});
   });
   document.getElementById('v5-vacCancel').addEventListener('click',vClose);
   /* Full page: Exit and Save in its sub header do what Cancel and Save do */
@@ -16061,12 +16188,21 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           how=sl[1].value==='Accrue & hold'?'accrued and held':'paid as you go';
       line('<b>'+esc(sl[0].value)+'</b> earns '+(p?'<b>'+esc(p)+'%</b>':'its own rate')+', <b>'+how+'</b>.');
     });
-    var n=vApp.querySelectorAll('.v5polrow:not(.hd)').length;
+    var n=vApp.querySelectorAll('tr').length;
     line(n?'Applied to <b>'+n+(n===1?' employee':' employees')+'</b>.':'Not applied to anyone yet.');
     document.getElementById('v5-vacSumBody').innerHTML=out.join('');
   }
   ['input','change','click'].forEach(function(t){ vDrw.addEventListener(t,function(){ if(!vDrw.hidden) setTimeout(vSummary,0); }); });
   window.__vacSummary5=vSummary;
+  /* its steps take the error dot too, from the section each one leads to */
+  function vErrDots(){
+    vDrw.querySelectorAll('.v5vacsteps .v5step').forEach(function(b){
+      var h=document.getElementById(b.dataset.goto), sec=h&&h.closest('section');
+      b.classList.toggle('v5err',!!sec&&window.__hasErr5(sec));
+    });
+  }
+  new MutationObserver(function(){ requestAnimationFrame(vErrDots); })
+    .observe(vDrw,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-invalid']});
   /* for reload: which configuration's page is open (null for a new one), and opening it again by name */
   window.__vac5={isOpen:function(){ return !vDrw.hidden; },name:function(){ return vAt&&vAt.v?vAt.v.name:null; },
     open:function(name){ vOpen(VAC.filter(function(v){ return v.name===name; })[0]||null,null); }};
@@ -16461,7 +16597,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     e.stopPropagation();
     if(save.disabled) return;
     var name=document.getElementById('v5-policyName');
-    if(!name.value.trim()){ name.classList.add('bad'); name.focus(); footMsg.className='msg bad'; footMsg.textContent='Enter a policy name before saving.'; return; }
+    if(!name.value.trim()){ window.__nameCheck5(); name.focus(); footMsg.className='msg bad'; footMsg.textContent='Fill all required fields.'; return; }
     var bad=window.__editor5.validate();
     if(bad){ footMsg.className='msg bad'; footMsg.textContent='Fill all required fields.'; return; }
     editing.state=window.__state5.save();
@@ -16518,6 +16654,46 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
     else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
     else if(!vBox.contains(document.activeElement)){ e.preventDefault(); a.focus(); }
+  },true);
+  /* the success dialog, for whatever was just created (a leave policy, a vacation payout):
+     Done, the x, Escape or a click outside run onDone (back to Settings); Assign Users runs onAssign */
+  var dScrim=document.getElementById('v5-doneScrim'), dBox=dScrim.querySelector('.v5done'), dAt=null;
+  window.__doneDlg5=function(o){
+    dAt=o;
+    document.getElementById('v5-doneTitle').textContent=o.title;
+    document.getElementById('v5-doneName').textContent=o.name;
+    dScrim.hidden=false;
+    document.getElementById('v5-doneOk').focus();
+  };
+  function undone(){ dScrim.hidden=true; }
+  function done(){ undone(); if(dAt&&dAt.onDone) dAt.onDone(); }
+  document.getElementById('v5-doneOk').addEventListener('click',done);
+  document.getElementById('v5-doneX').addEventListener('click',done);
+  dScrim.addEventListener('click',function(e){ if(e.target===dScrim) done(); });
+  document.getElementById('v5-doneAssign').addEventListener('click',function(){ undone(); if(dAt&&dAt.onAssign) dAt.onAssign(); });
+  /* Create Policy has passed its checks: the policy joins its category's table, and the dialog opens over the page.
+     Assign Users opens the policy, now saved, in Edit at its users, with the Add User picker open */
+  window.__created5=function(){
+    var st=window.__state5.save(), name=document.getElementById('v5-policyName').value.trim();
+    var i=window.__pols5.add(st.cat,name,st,window.__editor5.facts());
+    window.__doneDlg5({title:'Leave policy created',name:name,
+      onDone:function(){ window.__drawer5.close(); },
+      onAssign:function(){
+        window.__pols5.edit(i);
+        setTimeout(function(){
+          var emp=document.getElementById('employees'); if(emp) emp.scrollIntoView({block:'start'});
+          document.getElementById('v5-empAdd').click();
+        },60);
+      }});
+  };
+  document.addEventListener('keydown',function(e){
+    if(dScrim.hidden) return;
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); done(); return; }
+    if(e.key!=='Tab') return;
+    var f=[].slice.call(dBox.querySelectorAll('button')), a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
+    else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
+    else if(!dBox.contains(document.activeElement)){ e.preventDefault(); a.focus(); }
   },true);
   window.__edit5={openNew:openNew,openEdit:openEdit,view:view,mode:function(){ return mode; },editing:function(){ return editing; }};
   /* Policy Details › Track leave in answers every tier's unit; whenever the tiers are filled in, it reads the first tier's back */
