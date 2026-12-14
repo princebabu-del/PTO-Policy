@@ -398,14 +398,14 @@ body[data-v="1"] #panels .sentence,body[data-v="1"] #panels .sentence .unit{colo
 .addbtn .ph{font-size:16px}
 .menu-search .ph{font-size:20px;color:#7D89B0;flex:none}
 
-/* ---------- field spec: 44px tall, 16px regular value, 14px semibold label, 20px icons ---------- */
+/* ---------- field spec: 40px tall, 14px regular value, 14px semibold label, 20px icons ---------- */
 body[data-v="1"] input.text,
 body[data-v="1"] input.num,
 body[data-v="1"] select.sel,
 body[data-v="1"] .pickfield,
 body[data-v="1"] .readonly{
-  height:44px;
-  font-size:16px;
+  height:40px;
+  font-size:14px;
   font-weight:400;
   line-height:normal;
 }
@@ -424,9 +424,9 @@ body[data-v="1"] input.num[type=number]::-webkit-outer-spin-button,
 body[data-v="1"] input.num[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 body[data-v="1"] .numwrap{position:relative;display:inline-block;width:80px}
 /* Figma LMS 701:11910 — stepper field */
-body[data-v="1"] .numwrap input.num{display:block;width:100%;padding:0 14px;
+body[data-v="1"] .numwrap input.num{display:block;width:100%;padding:0 12px;
   border:1px solid #D0D5DD;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,.05);
-  font-size:16px;font-weight:500;color:#101828}
+  font-size:14px;font-weight:400;color:#101828}
 body[data-v="1"] .numwrap input.num:focus{border-color:#2970FF;outline:none}
 /* ---------- a field that is focused, or whose menu is open, wears a light blue ring ---------- */
 body[data-v="1"] input.text:focus,
@@ -456,8 +456,8 @@ body[data-v="1"] .numspin svg{display:block}
 body[data-v="1"] .numwrap input.num:disabled{background:#F2F4F7;color:#667085;
   border-color:#D0D5DD;box-shadow:none;cursor:not-allowed}
 body[data-v="1"] .numwrap input.num:disabled ~ .numspin{display:none}
-body[data-v="1"] .menu-search{height:44px;padding:0 14px}
-body[data-v="1"] .menu-search input{font-size:16px;font-weight:400}
+body[data-v="1"] .menu-search{height:40px;padding:0 12px}
+body[data-v="1"] .menu-search input{font-size:14px;font-weight:400}
 /* icons that sit inside a field */
 body[data-v="1"] .pickfield .chev,
 body[data-v="1"] .menu-search svg{width:20px;height:20px;flex:none}
@@ -636,17 +636,17 @@ body[data-v="2"] .dbody > .empcard{grid-column:1/-1;margin-top:24px;background:v
 body[data-v="2"] .emphd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
 body[data-v="2"] .emphd h2{font-size:16px;font-weight:600;color:#101828}
 /* every V2 button is 44px tall */
-body[data-v="2"] .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;white-space:nowrap}
-body[data-v="2"] .empadd{gap:6px;padding:0 14px}
+body[data-v="2"] .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap}
+body[data-v="2"] .empadd{gap:6px;padding:0 16px}
 body[data-v="2"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
-body[data-v="2"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:44px;padding:0 12px;background:#fff;
+body[data-v="2"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
 body[data-v="2"] .empsearch:hover{border-color:#344054}
 body[data-v="2"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="2"] .empsearch > img{flex:none;display:block}
 body[data-v="2"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
-  font-size:16px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
+  font-size:14px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
 body[data-v="2"] .empsearch input::placeholder{color:#98A2B3}
 body[data-v="2"] .empsearch input::-webkit-search-cancel-button{display:none}
 body[data-v="2"] .empclear{flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
@@ -760,7 +760,7 @@ body[data-v="2"] #v2-panels .fieldnote,body[data-v="2"] #v2-panels .err{font-siz
 body[data-v="2"] #v2-panels .subq{font-size:14px;font-weight:500;color:var(--ink-2)}
 body[data-v="2"] #v2-panels .row[data-add]{position:relative;padding-right:60px}
 /* Figma 688:18854 — a 44px icon button, level with the row's 44px field; its name is a hover tooltip */
-body[data-v="2"] #v2-panels .rmbtn{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;
+body[data-v="2"] #v2-panels .rmbtn{position:absolute;top:0;right:0;display:grid;place-items:center;width:40px;height:40px;
   border:0;background:none;padding:0;border-radius:8px;cursor:pointer;color:#667085}
 body[data-v="2"] #v2-panels .rmbtn:hover{background:var(--danger-bg);color:var(--danger)}
 body[data-v="2"] #v2-panels .rmbtn svg{display:block}
@@ -843,7 +843,7 @@ body[data-v="2"] #v2-panels .nestopt{margin-left:8px;padding-left:17px;display:g
   border-left:2px solid var(--line)}
 /* Figma 689:18881 — one 44px line of grey chips; the ones that do not fit are counted in a "+N" chip */
 body[data-v="2"] #v2-panels .mscombo{display:block;width:100%}
-body[data-v="2"] #v2-panels .msbtn{height:44px;gap:12px;padding:0 12px}
+body[data-v="2"] #v2-panels .msbtn{height:40px;gap:12px;padding:0 12px}
 /* contain:inline-size keeps the unwrapped chips from widening the field (and its grid columns):
    the field's width is set by the layout, and the chips are fitted inside it */
 body[data-v="2"] #v2-panels .mschips{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;
@@ -900,9 +900,9 @@ body[data-v="2"] .prhandle:focus-visible{outline:2px solid var(--blue);outline-o
 body[data-v="2"] .prdates{display:flex;align-items:center;gap:12px}
 body[data-v="2"] .prdates .dash{font-size:16px;color:#667085}
 body[data-v="2"] .prdate{position:relative;flex:1;min-width:0}
-body[data-v="2"] .prdate input{width:100%;height:44px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:16px;line-height:1.25;color:#344054}
+body[data-v="2"] .prdate input{width:100%;height:40px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:14px;line-height:1.25;color:#344054}
 body[data-v="2"] .prdate input:focus{outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
-body[data-v="2"] .prdate .prcal{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
+body[data-v="2"] .prdate .prcal{position:absolute;right:6px;top:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
 body[data-v="2"] .prdate .prcal:hover{background:#F2F4F7}
 /* the browser's own date picker, never seen: the calendar button opens it under the field */
 body[data-v="2"] .prdate input.prpick{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;pointer-events:none}
@@ -928,8 +928,8 @@ body[data-v="2"] input.num,
 body[data-v="2"] select.sel,
 body[data-v="2"] .pickfield,
 body[data-v="2"] .readonly{
-  height:44px;
-  font-size:16px;
+  height:40px;
+  font-size:14px;
   font-weight:400;
   color:#101828;
   line-height:normal;
@@ -952,9 +952,9 @@ body[data-v="2"] input.num[type=number]{appearance:textfield;-moz-appearance:tex
 body[data-v="2"] input.num[type=number]::-webkit-outer-spin-button,
 body[data-v="2"] input.num[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 body[data-v="2"] .numwrap{position:relative;display:inline-block;width:80px}
-body[data-v="2"] .numwrap input.num{display:block;width:100%;padding:0 14px;
+body[data-v="2"] .numwrap input.num{display:block;width:100%;padding:0 12px;
   border:1px solid #D0D5DD;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,.05);
-  font-size:16px;font-weight:400;color:#101828}
+  font-size:14px;font-weight:400;color:#101828}
 body[data-v="2"] .numwrap input.num:focus{border-color:#2970FF;outline:none}
 body[data-v="2"] input.text:focus,
 body[data-v="2"] input.num:focus,
@@ -980,8 +980,8 @@ body[data-v="2"] .numspin svg{display:block}
 body[data-v="2"] .numwrap input.num:disabled{background:#F2F4F7;color:#667085;
   border-color:#D0D5DD;box-shadow:none;cursor:not-allowed}
 body[data-v="2"] .numwrap input.num:disabled ~ .numspin{display:none}
-body[data-v="2"] .menu-search{height:44px;padding:0 14px}
-body[data-v="2"] .menu-search input{font-size:16px;font-weight:400}
+body[data-v="2"] .menu-search{height:40px;padding:0 12px}
+body[data-v="2"] .menu-search input{font-size:14px;font-weight:400}
 body[data-v="2"] .pickfield .chev,
 body[data-v="2"] .menu-search svg{width:20px;height:20px;flex:none}
 body[data-v="2"] .pickfield .chev.ph,
@@ -1131,17 +1131,17 @@ body[data-v="4"] .dbody > .empcard{grid-column:1/-1;margin-top:24px;background:v
 body[data-v="4"] .emphd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
 body[data-v="4"] .emphd h2{font-size:16px;font-weight:600;color:#101828}
 /* every V2 button is 44px tall */
-body[data-v="4"] .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;white-space:nowrap}
-body[data-v="4"] .empadd{gap:6px;padding:0 14px}
+body[data-v="4"] .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap}
+body[data-v="4"] .empadd{gap:6px;padding:0 16px}
 body[data-v="4"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
-body[data-v="4"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:44px;padding:0 12px;background:#fff;
+body[data-v="4"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
 body[data-v="4"] .empsearch:hover{border-color:#344054}
 body[data-v="4"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="4"] .empsearch > img{flex:none;display:block}
 body[data-v="4"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
-  font-size:16px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
+  font-size:14px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
 body[data-v="4"] .empsearch input::placeholder{color:#98A2B3}
 body[data-v="4"] .empsearch input::-webkit-search-cancel-button{display:none}
 body[data-v="4"] .empclear{flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
@@ -1244,7 +1244,7 @@ body[data-v="4"] .dbody > .details{background:var(--card);margin:0 -24px;padding
 /* tenure tiers: one chip each under Policy Details; the chosen chip's settings follow it */
 body[data-v="4"] #v4-panels > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;overflow:visible}
 body[data-v="4"] #v4-panels > .tabs .tierslabel{font-size:14px;font-weight:600;color:#344054;white-space:nowrap;margin-right:4px}
-body[data-v="4"] #v4-panels > .tabs .tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
+body[data-v="4"] #v4-panels > .tabs .tab{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
   background:#fff;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#344054}
 body[data-v="4"] #v4-panels > .tabs .tab:hover{background:#F9FAFB;color:#101828}
 body[data-v="4"] #v4-panels > .tabs .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#2970FF;color:#2970FF}
@@ -1280,7 +1280,7 @@ body[data-v="4"] #v4-panels .row[data-add] .ctl > .notebanner{width:auto;max-wid
 body[data-v="4"] #v4-panels .indent > .notebanner{margin-top:2px}
 body[data-v="4"] #v4-panels .ctl > .notebanner{margin-top:3px}
 /* Figma 688:18854 — a 44px icon button, level with the row's 44px field; its name is a hover tooltip */
-body[data-v="4"] #v4-panels .rmbtn{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;
+body[data-v="4"] #v4-panels .rmbtn{position:absolute;top:0;right:0;display:grid;place-items:center;width:40px;height:40px;
   border:0;background:none;padding:0;border-radius:8px;cursor:pointer;color:#667085}
 body[data-v="4"] #v4-panels .rmbtn:hover{background:var(--danger-bg);color:var(--danger)}
 body[data-v="4"] #v4-panels .rmbtn svg{display:block}
@@ -1357,7 +1357,7 @@ body[data-v="4"] #v4-panels .nestopt{margin-left:8px;padding-left:17px;display:g
   border-left:2px solid var(--line)}
 /* Figma 689:18881 — one 44px line of grey chips; the ones that do not fit are counted in a "+N" chip */
 body[data-v="4"] #v4-panels .mscombo{display:block;width:100%}
-body[data-v="4"] #v4-panels .msbtn{height:44px;gap:12px;padding:0 12px}
+body[data-v="4"] #v4-panels .msbtn{height:40px;gap:12px;padding:0 12px}
 /* contain:inline-size keeps the unwrapped chips from widening the field (and its grid columns):
    the field's width is set by the layout, and the chips are fitted inside it */
 body[data-v="4"] #v4-panels .mschips{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;
@@ -1423,9 +1423,9 @@ body[data-v="4"] .prdates .dash{font-size:16px;color:#667085}
 body[data-v="4"] .prdate input[readonly]{background:#F2F4F7;color:#667085;cursor:not-allowed}
 body[data-v="4"] .prdate span.prcal{pointer-events:none}
 body[data-v="4"] .prdate{position:relative;flex:1;min-width:0}
-body[data-v="4"] .prdate input{width:100%;height:44px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:16px;line-height:1.25;color:#344054}
+body[data-v="4"] .prdate input{width:100%;height:40px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:14px;line-height:1.25;color:#344054}
 body[data-v="4"] .prdate input:focus{outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
-body[data-v="4"] .prdate .prcal{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
+body[data-v="4"] .prdate .prcal{position:absolute;right:6px;top:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
 body[data-v="4"] .prdate .prcal:hover{background:#F2F4F7}
 /* the browser's own date picker, never seen: the calendar button opens it under the field */
 body[data-v="4"] .prdate input.prpick{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;pointer-events:none}
@@ -1455,8 +1455,8 @@ body[data-v="4"] input.num,
 body[data-v="4"] select.sel,
 body[data-v="4"] .pickfield,
 body[data-v="4"] .readonly{
-  height:44px;
-  font-size:16px;
+  height:40px;
+  font-size:14px;
   font-weight:400;
   color:#101828;
   line-height:normal;
@@ -1479,9 +1479,9 @@ body[data-v="4"] input.num[type=number]{appearance:textfield;-moz-appearance:tex
 body[data-v="4"] input.num[type=number]::-webkit-outer-spin-button,
 body[data-v="4"] input.num[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 body[data-v="4"] .numwrap{position:relative;display:inline-block;width:80px}
-body[data-v="4"] .numwrap input.num{display:block;width:100%;padding:0 14px;
+body[data-v="4"] .numwrap input.num{display:block;width:100%;padding:0 12px;
   border:1px solid #D0D5DD;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,.05);
-  font-size:16px;font-weight:400;color:#101828}
+  font-size:14px;font-weight:400;color:#101828}
 body[data-v="4"] .numwrap input.num:focus{border-color:#2970FF;outline:none}
 body[data-v="4"] input.text:focus,
 body[data-v="4"] input.num:focus,
@@ -1509,8 +1509,8 @@ body[data-v="4"] .numspin svg{display:block}
 body[data-v="4"] .numwrap input.num:disabled{background:#F2F4F7;color:#667085;
   border-color:#D0D5DD;box-shadow:none;cursor:not-allowed}
 body[data-v="4"] .numwrap input.num:disabled ~ .numspin{display:none}
-body[data-v="4"] .menu-search{height:44px;padding:0 14px}
-body[data-v="4"] .menu-search input{font-size:16px;font-weight:400}
+body[data-v="4"] .menu-search{height:40px;padding:0 12px}
+body[data-v="4"] .menu-search input{font-size:14px;font-weight:400}
 body[data-v="4"] .pickfield .chev,
 body[data-v="4"] .menu-search svg{width:20px;height:20px;flex:none}
 body[data-v="4"] .pickfield .chev.ph,
@@ -1652,19 +1652,19 @@ body[data-v="4"] .v4catact[hidden]{display:none}
 body[data-v="4"] .v4aibtn span{background:linear-gradient(90deg,#2970FF,#EE46BC);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* ---- V4 settings page (as V1): Leave Policies (Figma 757:32731) — search, then one table grouped by category ---- */
 /* search: a 320px field, 20px icon then 16px text */
-body[data-v="4"] .v4catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:44px;padding:12px;box-sizing:border-box;
+body[data-v="4"] .v4catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:12px;box-sizing:border-box;
   border:1px solid #D0D5DD;border-radius:8px;background:#fff}
 body[data-v="4"] .v4catsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="4"] .v4catsearch img{display:block;flex:none}
-body[data-v="4"] .v4catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:16px;line-height:1.4;letter-spacing:-.32px;color:#101828}
+body[data-v="4"] .v4catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14px;line-height:1.4;letter-spacing:-.32px;color:#101828}
 body[data-v="4"] .v4catsearch input::placeholder{color:#98A2B3}
 body[data-v="4"] .v4polrow[hidden]{display:none}
 /* Figma 758:33294 — All Policies (200px) and Search (320px) side by side, 12px apart, 16px above the table */
 body[data-v="4"] .v4poltools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-bottom:16px}
 body[data-v="4"] .v4polfilter{position:relative}
-body[data-v="4"] .v4polfbtn{display:flex;align-items:center;gap:8px;width:200px;max-width:100%;height:44px;padding:12px 16px;box-sizing:border-box;
+body[data-v="4"] .v4polfbtn{display:flex;align-items:center;gap:8px;width:200px;max-width:100%;height:40px;padding:12px 16px;box-sizing:border-box;
   border:1px solid #D0D5DD;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:pointer;
-  font:inherit;font-size:16px;font-weight:600;line-height:normal;color:#344054;text-align:left}
+  font:inherit;font-size:14px;font-weight:600;line-height:normal;color:#344054;text-align:left}
 body[data-v="4"] .v4polfbtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="4"] .v4polfbtn img{display:block;flex:none;transition:transform .15s ease}
 body[data-v="4"] .v4polfbtn[aria-expanded="true"] img{transform:rotate(180deg)}
@@ -1686,7 +1686,7 @@ body[data-v="4"] .v4polfadd img{display:block;flex:none}
 /* the flat table: Leave Policy, then 160px Group, 120px Type and Employees, and the 96px actions */
 body[data-v="4"] #v4-polTbl > .v4polrow{grid-template-columns:minmax(0,1fr) 160px 120px 120px 96px}
 /* a disabled policy cannot be assigned: its More Options keeps its place, with an empty slot where Assign would be */
-body[data-v="4"] #v4-polTbl .act .noassign{flex:none;width:36px}
+body[data-v="4"] #v4-polTbl .act .noassign{flex:none;width:32px}
 body[data-v="4"] #v4-polTbl > .v4polrow[data-i]{background:#fff}
 body[data-v="4"] #v4-polTbl > .v4polrow[data-i]:hover{background:#F9FAFB}
 body[data-v="4"] #v4-polTbl > .v4polempty:last-child{border-radius:0 0 11px 11px}
@@ -1707,7 +1707,7 @@ body[data-v="4"] .v4grp .cv img{display:block;transition:transform .15s ease}
 body[data-v="4"] .v4grp .cv[aria-expanded="true"] img{transform:rotate(90deg)}
 body[data-v="4"] .v4grp .gname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#30374F}
-body[data-v="4"] .v4grp .v4polkebab > button{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:8px}
+body[data-v="4"] .v4grp .v4polkebab > button{display:grid;place-items:center;width:32px;height:32px;padding:8px;border-radius:8px}
 body[data-v="4"] .v4grp .v4polkebab > button img{display:block}
 body[data-v="4"] .v4grp [data-tip]{position:relative}
 body[data-v="4"] .v4grp [data-tip][aria-expanded="true"]::before,
@@ -1736,7 +1736,7 @@ body[data-v="4"] .v4polrow,body[data-v="4"] .v4tenrow{display:grid;align-items:s
 body[data-v="4"] .v4polrow > *,body[data-v="4"] .v4tenrow > *{display:block;min-width:0;padding:0 16px;line-height:43px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="4"] .v4polrow.hd > *,body[data-v="4"] .v4tenrow.hd > *{line-height:44px}
-/* the action column fits its 36px buttons with 8px either side — 52px for one, 96px for two —
+/* the action column fits its 32px buttons with 8px either side — 52px for one, 96px for two —
    set per table, as every row is its own grid, so the header cell matches the cells below */
 body[data-v="4"] .v4polrow.hd > :last-child,body[data-v="4"] .v4tenrow.hd > :last-child{padding:0 8px}
 body[data-v="4"] .v4polrow.hd,body[data-v="4"] .v4tenrow.hd{border-top:0;border-radius:11px 11px 0 0;background:#F9FAFB;font-size:14px;font-weight:500;color:#667085}
@@ -1749,10 +1749,10 @@ body[data-v="4"] .v4sort[data-k="emp"]{justify-content:flex-end}
 body[data-v="4"] .v4polrow[data-i]{cursor:pointer}
 body[data-v="4"] .v4polrow[data-i]:hover{background:#F9FAFB}
 body[data-v="4"] .v4poltbl > .v4polrow:last-child{border-radius:0 0 11px 11px}
-/* Figma 744:28172 — 36px icon buttons (Assign Employees, More Options), centred in the action column */
+/* Figma 744:28172 — 32px icon buttons (Assign Employees, More Options), centred in the action column */
 body[data-v="4"] .v4polrow .act,body[data-v="4"] .v4tenrow .act{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;overflow:visible}
 body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polassign,
-body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polkebab > button{display:grid;place-items:center;width:36px;height:36px;padding:8px;border:0;border-radius:8px;background:none;cursor:pointer}
+body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polkebab > button{display:grid;place-items:center;width:32px;height:32px;padding:8px;border:0;border-radius:8px;background:none;cursor:pointer}
 body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polassign:hover,
 body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polkebab > button:hover,
 body[data-v="4"] :is(.v4polrow,.v4tenrow) .act .v4polkebab > button[aria-expanded="true"]{background:var(--sunken)}
@@ -1902,17 +1902,17 @@ body[data-v="5"] .dbody > .empcard{grid-column:1/-1;margin-top:24px;background:v
 body[data-v="5"] .emphd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
 body[data-v="5"] .emphd h2{font-size:16px;font-weight:600;color:#101828}
 /* every V2 button is 44px tall */
-body[data-v="5"] .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;white-space:nowrap}
-body[data-v="5"] .empadd{gap:6px;padding:0 14px}
+body[data-v="5"] .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap}
+body[data-v="5"] .empadd{gap:6px;padding:0 16px}
 body[data-v="5"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
-body[data-v="5"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:44px;padding:0 12px;background:#fff;
+body[data-v="5"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
 body[data-v="5"] .empsearch:hover{border-color:#344054}
 body[data-v="5"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="5"] .empsearch > img{flex:none;display:block}
 body[data-v="5"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
-  font-size:16px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
+  font-size:14px;font-weight:400;line-height:1.25;color:#101828;-webkit-appearance:none;appearance:none}
 body[data-v="5"] .empsearch input::placeholder{color:#98A2B3}
 body[data-v="5"] .empsearch input::-webkit-search-cancel-button{display:none}
 body[data-v="5"] .empclear{flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
@@ -2056,7 +2056,7 @@ body[data-v="5"] #v5-panels .fieldnote,body[data-v="5"] #v5-panels .err{font-siz
 body[data-v="5"] #v5-panels .setting[data-q="eolOutcome"] .opts > .err{margin:0;font-size:14px;font-weight:500;line-height:20px}
 body[data-v="5"] #v5-panels .subq{font-size:14px;font-weight:500;color:#344054}
 /* Figma 688:18854 — a 44px icon button, sitting right after the row's 44px field; its name is a hover tooltip */
-body[data-v="5"] #v5-panels .rmbtn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;
+body[data-v="5"] #v5-panels .rmbtn{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;
   border:0;background:none;padding:0;border-radius:8px;cursor:pointer;color:#344054}
 body[data-v="5"] #v5-panels .rmbtn:hover{background:var(--danger-bg);color:var(--danger)}
 body[data-v="5"] #v5-panels .rmbtn svg{display:block}
@@ -2149,7 +2149,7 @@ body[data-v="5"] #v5-panels .nestopt,body[data-v="5"] :is(#v5-details,#v5-prob,#
   border-left:2px solid #EAECF0}
 /* Figma 689:18881 — one 44px line of grey chips; the ones that do not fit are counted in a "+N" chip */
 body[data-v="5"] #v5-panels .mscombo{display:block;width:100%}
-body[data-v="5"] #v5-panels .msbtn{height:44px;gap:12px;padding:0 12px}
+body[data-v="5"] #v5-panels .msbtn{height:40px;gap:12px;padding:0 12px}
 /* contain:inline-size keeps the unwrapped chips from widening the field (and its grid columns):
    the field's width is set by the layout, and the chips are fitted inside it */
 body[data-v="5"] #v5-panels .mschips{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;
@@ -2221,9 +2221,9 @@ body[data-v="5"] .prdates .dash{font-size:16px;color:#667085}
 body[data-v="5"] .prdate input[readonly]{background:#F2F4F7;color:#667085;cursor:not-allowed}
 body[data-v="5"] .prdate span.prcal{pointer-events:none}
 body[data-v="5"] .prdate{position:relative;flex:1;min-width:0}
-body[data-v="5"] .prdate input{width:100%;height:44px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:16px;line-height:1.25;color:#344054}
+body[data-v="5"] .prdate input{width:100%;height:40px;padding:10px 44px 10px 12px;border:1px solid #D5DBE2;border-radius:8px;background:#fff;font-size:14px;line-height:1.25;color:#344054}
 body[data-v="5"] .prdate input:focus{outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
-body[data-v="5"] .prdate .prcal{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
+body[data-v="5"] .prdate .prcal{position:absolute;right:6px;top:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
 body[data-v="5"] .prdate .prcal:hover{background:#F2F4F7}
 /* the browser's own date picker, never seen: the calendar button opens it under the field */
 body[data-v="5"] .prdate input.prpick{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;pointer-events:none}
@@ -2278,8 +2278,8 @@ body[data-v="5"] input.num,
 body[data-v="5"] select.sel,
 body[data-v="5"] .pickfield,
 body[data-v="5"] .readonly{
-  height:44px;
-  font-size:16px;
+  height:40px;
+  font-size:14px;
   font-weight:400;
   color:#101828;
   line-height:normal;
@@ -2302,9 +2302,9 @@ body[data-v="5"] input.num[type=number]{appearance:textfield;-moz-appearance:tex
 body[data-v="5"] input.num[type=number]::-webkit-outer-spin-button,
 body[data-v="5"] input.num[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 body[data-v="5"] .numwrap{position:relative;display:inline-block;width:80px}
-body[data-v="5"] .numwrap input.num{display:block;width:100%;padding:0 14px;
+body[data-v="5"] .numwrap input.num{display:block;width:100%;padding:0 12px;
   border:1px solid #D0D5DD;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,.05);
-  font-size:16px;font-weight:400;color:#101828}
+  font-size:14px;font-weight:400;color:#101828}
 body[data-v="5"] .numwrap input.num:focus{border-color:#2970FF;outline:none}
 body[data-v="5"] input.text:focus,
 body[data-v="5"] input.num:focus,
@@ -2330,8 +2330,8 @@ body[data-v="5"] .numspin svg{display:block}
 body[data-v="5"] .numwrap input.num:disabled{background:#F2F4F7;color:#667085;
   border-color:#D0D5DD;box-shadow:none;cursor:not-allowed}
 body[data-v="5"] .numwrap input.num:disabled ~ .numspin{display:none}
-body[data-v="5"] .menu-search{height:44px;padding:0 14px}
-body[data-v="5"] .menu-search input{font-size:16px;font-weight:400}
+body[data-v="5"] .menu-search{height:40px;padding:0 12px}
+body[data-v="5"] .menu-search input{font-size:14px;font-weight:400}
 body[data-v="5"] .pickfield .chev,
 body[data-v="5"] .menu-search svg{width:20px;height:20px;flex:none}
 body[data-v="5"] .pickfield .chev.ph,
@@ -2396,7 +2396,7 @@ body[data-v="5"] .editor__header .msg.bad{display:flex;align-items:center;justif
 body[data-v="5"] .editor__header .msg.bad::before{content:"";flex:none;width:16px;height:16px;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath fill='black' fill-rule='evenodd' d='M10 1.667a8.333 8.333 0 1 0 0 16.666A8.333 8.333 0 0 0 10 1.667ZM9.167 6.667a.833.833 0 0 1 1.666 0V10a.833.833 0 0 1-1.666 0V6.667ZM10 12.433a.9.9 0 1 1 0 1.8a.9.9 0 0 1 0-1.8Z'/%3E%3C/svg%3E") no-repeat center / contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath fill='black' fill-rule='evenodd' d='M10 1.667a8.333 8.333 0 1 0 0 16.666A8.333 8.333 0 0 0 10 1.667ZM9.167 6.667a.833.833 0 0 1 1.666 0V10a.833.833 0 0 1-1.666 0V6.667ZM10 12.433a.9.9 0 1 1 0 1.8a.9.9 0 0 1 0-1.8Z'/%3E%3C/svg%3E") no-repeat center / contain}
 body[data-v="5"] .editor__header .msg.good{color:var(--green)}
-body[data-v="5"] .editor__header .btn{height:43px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600}
+body[data-v="5"] .editor__header .btn{height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:600}
 body[data-v="5"] .editor__header .btn:not(.primary){border-color:#D0D5DD;color:#344054}
 body[data-v="5"] .v5create{background:#2970FF;border-color:#2970FF}
 body[data-v="5"] .v5create:hover{background:#155EEF;border-color:#155EEF}
@@ -2484,7 +2484,7 @@ body[data-v="5"] #v5-panels .addwrap .addmenu.up{top:auto;bottom:calc(100% + 2px
 /* tier tabs, when the policy has tenure: V1's chips, one per tier, under Policy Details */
 body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;background:none;overflow:visible}
 body[data-v="5"] .editor__main > .tabs .tierslabel{font-size:14px;font-weight:600;color:#344054;white-space:nowrap;margin-right:4px}
-body[data-v="5"] .editor__main > .tabs .tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
+body[data-v="5"] .editor__main > .tabs .tab{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
   background:#fff;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#344054}
 body[data-v="5"] .editor__main > .tabs .tab:hover{background:#F9FAFB;color:#101828}
 body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#2970FF;color:#2970FF}
@@ -2498,16 +2498,16 @@ body[data-v="5"] .v5fields{display:flex;flex-direction:column;gap:20px}
 body[data-v="5"] :is(.v5fields,#v5-vacDrawer) .setting{display:flex;flex-direction:column;gap:8px}
 body[data-v="5"] .setting-title{font-size:14px;font-weight:600;line-height:1.4;color:#344054}
 body[data-v="5"] .setting-title .req{color:inherit}
-body[data-v="5"] .v5inp{display:block;width:100%;height:44px;margin:0;padding:0 14px;border:1px solid #D0D5DD;border-radius:8px;
-  background:var(--field);font:inherit;font-size:16px;color:#101828}
+body[data-v="5"] .v5inp{display:block;width:100%;height:40px;margin:0;padding:0 12px;border:1px solid #D0D5DD;border-radius:8px;
+  background:var(--field);font:inherit;font-size:14px;color:#101828}
 body[data-v="5"] .v5inp::placeholder{color:#98A2B3}
 /* every field's placeholder, in the panels, menus and modals too */
 body[data-v="5"] input::placeholder,body[data-v="5"] textarea::placeholder{color:#98A2B3}
 body[data-v="5"] .v5inp:focus{outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 /* leave category: the shared picker, drawn as a full-width select */
 body[data-v="5"] .v5fields .dccat{display:block;width:320px;max-width:100%}
-body[data-v="5"] .v5fields .dmpick{display:flex;justify-content:space-between;gap:8px;width:100%;max-width:none;height:44px;padding:0 14px;
-  border:1px solid #D0D5DD;border-radius:8px;background:var(--field);font-size:16px;font-weight:400;color:#101828}
+body[data-v="5"] .v5fields .dmpick{display:flex;justify-content:space-between;gap:8px;width:100%;max-width:none;height:40px;padding:0 12px;
+  border:1px solid #D0D5DD;border-radius:8px;background:var(--field);font-size:14px;font-weight:400;color:#101828}
 body[data-v="5"] .v5fields .dmpick:hover{background:var(--field)}
 body[data-v="5"] .v5fields .dmpick[aria-expanded="true"]{background:var(--field);border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"] .v5fields .dmpick:disabled{background:#F9FAFB;color:#667085}
@@ -2621,7 +2621,7 @@ body[data-v="5"] .menu-item[aria-selected="true"] .label{background:#F2F4F7;colo
 /* a dropdown's own action (Add Category, Add Tenure): 4px in, as the options are; a tertiary gray sm button,
    its icon and label lined up with the options' text */
 body[data-v="5"] .v5menufoot{padding:4px;border-top:1px solid #EAECF0}
-body[data-v="5"] .v5menufoot button{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:36px;padding:0 12px;
+body[data-v="5"] .v5menufoot button{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:32px;padding:0 12px;
   border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;line-height:normal;
   color:#475467;text-align:left;white-space:nowrap;transition:background-color .12s,color .12s}
 body[data-v="5"] .v5menufoot button:hover{background:#F2F4F7;color:#344054}
@@ -2663,8 +2663,6 @@ body[data-v="5"].v5flat #v5-drawer .editor__body{padding-top:24px;padding-bottom
 body[data-v="5"].v5flat #v5-drawer .editor__main{padding-top:8px;padding-bottom:24px}
 /* Additional Options follows the settings without a rule of its own */
 body[data-v="5"].v5flat #v5-panels .section > .addwrap{padding-top:0;border-top:0}
-/* with no card padding to reach into, the button starts at the column's edge rather than 12px outside it */
-body[data-v="5"].v5flat #v5-drawer #v5-panels .section > .addwrap .addbtn{margin-left:0}
 /* Policy Details' heading carries "Enable" and its 36×20 switch at its right end */
 body[data-v="5"] .editor__main > .section > .v5headrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
 body[data-v="5"] .v5switch{display:inline-flex;align-self:start;align-items:center;gap:8px;font-size:14px;font-weight:500;line-height:20px;color:#344054;cursor:pointer}
@@ -2686,10 +2684,10 @@ body[data-v="5"] #v5-elig .v5rules[hidden],body[data-v="5"] #v5-elig .v5rulecoun
 body[data-v="5"] #v5-elig .v5rules{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 body[data-v="5"] .v5rulematch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#344054}
 body[data-v="5"] .v5rulelist{display:flex;flex-direction:column;gap:8px;width:100%}
-body[data-v="5"] .v5elrule{display:grid;grid-template-columns:180px 112px minmax(0,1fr) 44px;gap:8px;align-items:start;width:100%}
+body[data-v="5"] .v5elrule{display:grid;grid-template-columns:180px 112px minmax(0,1fr) 40px;gap:8px;align-items:start;width:100%}
 body[data-v="5"] .v5rulesel{position:relative;min-width:0}
 body[data-v="5"] .v5rulesel--sm{width:96px}
-body[data-v="5"] .v5rulesel .dmpick{height:44px}
+body[data-v="5"] .v5rulesel .dmpick{height:40px}
 body[data-v="5"] .v5rulesel .dmpick .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 body[data-v="5"] .v5rulesel .dmpick .txt.phold{color:#667085}
 body[data-v="5"] .v5rulesel .dmpick.bad{border-color:#FDA29B}
@@ -2698,7 +2696,7 @@ body[data-v="5"] .v5rulesel .menu-list{max-height:260px;overflow-y:auto}
 body[data-v="5"] .v5rulechk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;color:#101828}
 body[data-v="5"] .v5rulechk:hover{background:#F9FAFB}
 body[data-v="5"] .v5rulechk input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
-body[data-v="5"] .v5ruledel{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;color:#667085}
+body[data-v="5"] .v5ruledel{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;color:#667085}
 body[data-v="5"] .v5ruledel:hover{background:#FEF3F2;color:#D92D20}
 body[data-v="5"] .v5ruleadd{display:inline-flex;align-items:center;gap:8px;padding:8px 0;border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--blue)}
 body[data-v="5"] .v5ruleadd img{display:block}
@@ -2712,13 +2710,13 @@ body[data-v="5"] .v5assignedctl{min-width:0}
 body[data-v="5"] .v5emptools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 body[data-v="5"] .v5emptools[hidden]{display:none}
 body[data-v="5"] .v5emptools .empsearch{width:320px;max-width:100%;box-sizing:border-box}
-body[data-v="5"] .v5emptools .empsearch input{font-size:16px;line-height:24px;color:#101828}
+body[data-v="5"] .v5emptools .empsearch input{font-size:14px;line-height:20px;color:#101828}
 body[data-v="5"] .v5emptools .v5add{flex:none}
 body[data-v="5"] .v5assignlock{display:none;margin-left:6px;vertical-align:-2px}
 body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer).v5creating .v5assignlock{display:inline-block}
 
 @media (max-width:820px){
-  body[data-v="5"] .v5elrule{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  body[data-v="5"] .v5elrule{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}
   body[data-v="5"] .v5elrule > .v5rulesel[data-k="v"]{grid-column:1/3}
 }
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .opt .lbl,body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .cbline .lbl{font-size:14px;font-weight:500}
@@ -2744,7 +2742,7 @@ body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .empt
    Name 40%, the actions 52px, the columns between them share the rest */
 body[data-v="5"] .v5tablebox .emptable{table-layout:fixed}
 body[data-v="5"] .v5tablebox .emptable th:first-child{width:40%}
-body[data-v="5"] .v5tablebox .emptable .empmore{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:8px}
+body[data-v="5"] .v5tablebox .emptable .empmore{display:grid;place-items:center;width:32px;height:32px;padding:8px;border-radius:8px}
 body[data-v="5"] .v5tablebox .emptable .empmore img{display:block}
 body[data-v="5"] .v5tablebox .emptable .empmore:hover,body[data-v="5"] .v5tablebox .emptable .empmore[aria-expanded="true"]{background:var(--sunken)}
 /* the user: name over code, beside the avatar */
@@ -2754,7 +2752,7 @@ body[data-v="5"] .v5tablebox .emptable td.nm .v5empav{flex:none}
 body[data-v="5"] .v5empid{display:flex;flex-direction:column;min-width:0}
 body[data-v="5"] .v5empname{font-size:14px;font-weight:500;line-height:20px;color:#101828}
 body[data-v="5"] .v5empcode{font-size:12px;font-weight:400;line-height:18px;color:#667085}
-/* More Options as the policies table's: a borderless 36px icon button, #F2F4F7 on hover and while open */
+/* More Options as the policies table's: a borderless 32px icon button, #F2F4F7 on hover and while open */
 body[data-v="5"] .v5tablebox .emptable .empmore{margin:0 auto;border:0;background:none;cursor:pointer}
 body[data-v="5"] .v5tablebox .emptable .empmore:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 /* a grey 32px avatar with the user's initials, before their name */
@@ -2764,21 +2762,21 @@ body[data-v="5"] .v5tablebox .emptable td.nm .v5empav{display:inline-grid;place-
 body[data-v="5"] .v5emppg{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #EAECF0}
 body[data-v="5"] .v5emppg[hidden]{display:none}
 body[data-v="5"] .v5emppg .pgper{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:#344054}
-body[data-v="5"] #v5-drawer .v5emppg select.sel{width:auto;height:36px;padding:0 36px 0 12px;font-size:14px;background-position:right 10px center}
+body[data-v="5"] #v5-drawer .v5emppg select.sel{width:auto;height:32px;padding:0 36px 0 12px;font-size:14px;background-position:right 10px center}
 body[data-v="5"] .v5emppg .pgright{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 body[data-v="5"] .v5emppg .pginfo{font-size:14px;font-weight:500;color:#667085}
 body[data-v="5"] .v5emppg .pgbtns{display:flex;align-items:center;gap:4px}
-body[data-v="5"] .v5emppg button{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border:0;border-radius:8px;background:none;cursor:pointer;
+body[data-v="5"] .v5emppg button{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border:0;border-radius:8px;background:none;cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:500;color:#344054}
 body[data-v="5"] .v5emppg button:hover:not(:disabled){background:#F9FAFB;color:#101828}
 body[data-v="5"] .v5emppg button:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] .v5emppg .pgstep{padding:0;color:#667085}
 body[data-v="5"] .v5emppg .pgstep:disabled{color:#D0D5DD;cursor:not-allowed}
 body[data-v="5"] .v5emppg .pgnum[aria-current="page"]{background:#F2F4F7;color:#101828}
-body[data-v="5"] .v5emppg .pgdots{display:grid;place-items:center;min-width:36px;height:36px;font-size:14px;color:#667085}
-/* rows per page: a secondary gray sm button (reference/button) — white, #D0D5DD border, 36px, 14px semibold #344054, its chevron in the label's colour */
+body[data-v="5"] .v5emppg .pgdots{display:grid;place-items:center;min-width:32px;height:32px;font-size:14px;color:#667085}
+/* rows per page: a secondary gray sm button (reference/button) — white, #D0D5DD border, 32px, 14px semibold #344054, its chevron in the label's colour */
 body[data-v="5"] .v5emppg .selcombo{min-width:0;width:auto}
-body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield{width:auto;height:36px;padding:0 38px 0 14px;border-color:#D0D5DD;background-color:#fff;
+body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield{width:auto;height:32px;padding:0 38px 0 14px;border-color:#D0D5DD;background-color:#fff;
   box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:600;line-height:20px;color:#344054;
   background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23344054' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23101828' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
@@ -2821,7 +2819,7 @@ body[data-v="4"] .v4main{flex:1;min-height:0;display:flex}
 body[data-v="4"] .v4bar .msg{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--muted)}
 body[data-v="4"] .v4bar .msg.bad{color:var(--danger)}
 body[data-v="4"] .v4bar .msg.good{color:var(--green)}
-body[data-v="4"] .v4bar .btn{height:43px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600}
+body[data-v="4"] .v4bar .btn{height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:600}
 body[data-v="4"] .v4bar .btn:not(.primary){border-color:#D0D5DD;color:#344054}
 body[data-v="4"] .v4create{background:#2970FF;border-color:#2970FF}
 body[data-v="4"] .v4create:hover{background:#155EEF;border-color:#155EEF}
@@ -3015,7 +3013,7 @@ body[data-v="5"] #v5-tenDrawer .dbody{display:block;max-width:none;margin:0;padd
 body[data-v="5"] #v5-tenDrawer .v5catdlgft{padding:16px 24px;border-top:1px solid #EAECF0;background:#fff}
 body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section){display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #EAECF0;border-radius:12px;background:#fff}
 body[data-v="5"] .v5tenname,body[data-v="5"] .v5tenbr{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px}
-body[data-v="5"] .v5tenbr{grid-template-columns:120px 80px auto 80px minmax(0,1fr) 44px}
+body[data-v="5"] .v5tenbr{grid-template-columns:120px 80px auto 80px minmax(0,1fr) 40px}
 body[data-v="5"] .v5tenname .v5catlbl,body[data-v="5"] .v5tenbr .v5catlbl{font-weight:500}
 body[data-v="5"] .v5tenbr .v5inp{padding:0 10px;text-align:center;font-variant-numeric:tabular-nums}
 body[data-v="5"] .v5tenbr .v5inp[aria-invalid="true"],body[data-v="5"] .v5tenname .v5inp[aria-invalid="true"]{border-color:#D92D20}
@@ -3111,7 +3109,7 @@ body[data-v="5"] .v5vactiers > .dash{text-align:center;color:#667085}
 body[data-v="5"] .v5vactiers .v5inp[readonly]{background:#F9FAFB;color:#667085}
 body[data-v="5"] .v5vacamt{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#344054}
 body[data-v="5"] #v5-vacDrawer .v5vacamt .numwrap{width:96px}
-body[data-v="5"] #v5-vacDrawer .v5vacamt input.num{height:44px}
+body[data-v="5"] #v5-vacDrawer .v5vacamt input.num{height:40px}
 body[data-v="5"] #v5-vacOvr .v5vacamt input.num{height:36px}
 /* the tiers' note: the editor's blue note, the drawer's full width */
 body[data-v="5"] #v5-vacDrawer .notebanner{display:grid;width:auto}
@@ -3148,7 +3146,7 @@ body[data-v="5"] .v5catsechd{margin:0;font-size:16px;font-weight:600;line-height
 body[data-v="5"] #v5-catScrim .v5catdlgbd + .v5catdlgbd:not([hidden]){padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"] #v5-catScrim .cbline .help{font-size:12px;font-weight:500;line-height:18px;color:#667085}
 body[data-v="5"] #v5-catScrim .v5catprob .cbline{cursor:not-allowed}
-body[data-v="5"] #v5-tenDrawer .v5tendel{width:44px;height:44px}
+body[data-v="5"] #v5-tenDrawer .v5tendel{width:40px;height:40px}
 body[data-v="5"] #v5-tenDrawer :is(.v5tenx,.v5tendel) img{display:block}
 /* Build with AI: the Upload page's sparkle icon and blue-to-pink gradient label */
 body[data-v="5"] .v5aibtn span{background:linear-gradient(90deg,#2970FF,#EE46BC);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -3378,11 +3376,11 @@ body[data-v="5"] .v5aifound .v5upitem[aria-current="true"] .v5aiuse{border-color
 
 /* ---- V5 settings page: Leave Policies (Figma 757:32731) — search, then one table grouped by category ---- */
 /* search: a 320px field, 20px icon then 16px text */
-body[data-v="5"] .v5catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:44px;padding:12px;box-sizing:border-box;
+body[data-v="5"] .v5catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:12px;box-sizing:border-box;
   border:1px solid #D0D5DD;border-radius:8px;background:#fff}
 body[data-v="5"] .v5catsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"] .v5catsearch img{display:block;flex:none}
-body[data-v="5"] .v5catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:16px;line-height:1.4;letter-spacing:-.32px;color:#101828}
+body[data-v="5"] .v5catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14px;line-height:1.4;letter-spacing:-.32px;color:#101828}
 body[data-v="5"] .v5catsearch input::placeholder{color:#98A2B3}
 body[data-v="5"] .v5polrow[hidden]{display:none}
 body[data-v="5"] .v5polsearch{margin-bottom:16px}
@@ -3413,7 +3411,7 @@ body[data-v="5"] .v5grp .gname{min-width:0;overflow:hidden;text-overflow:ellipsi
 /* a disabled category says so beside its name */
 body[data-v="5"] .v5grp .v5grpoff{display:inline-flex;align-items:center;height:22px;margin-left:8px;padding:0 8px;border-radius:999px;background:#F2F4F7;
   font-size:12px;font-weight:500;letter-spacing:0;color:#667085;vertical-align:1px}
-body[data-v="5"] .v5grp .v5polkebab > button{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:8px}
+body[data-v="5"] .v5grp .v5polkebab > button{display:grid;place-items:center;width:32px;height:32px;padding:8px;border-radius:8px}
 body[data-v="5"] .v5grp .v5polkebab > button img{display:block}
 body[data-v="5"] .v5grp [data-tip]{position:relative}
 body[data-v="5"] .v5grp [data-tip][aria-expanded="true"]::before,
@@ -3448,7 +3446,7 @@ body[data-v="5"] .v5polrow,body[data-v="5"] .v5tenrow{display:grid;align-items:s
 body[data-v="5"] .v5polrow > *,body[data-v="5"] .v5tenrow > *{display:block;min-width:0;padding:0 16px;line-height:43px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] .v5polrow.hd > *,body[data-v="5"] .v5tenrow.hd > *{line-height:44px}
-/* the action column fits its 36px buttons with 8px either side — 52px for one, 96px for two —
+/* the action column fits its 32px buttons with 8px either side — 52px for one, 96px for two —
    set per table, as every row is its own grid, so the header cell matches the cells below */
 body[data-v="5"] .v5polrow.hd > :last-child,body[data-v="5"] .v5tenrow.hd > :last-child{padding:0 8px}
 body[data-v="5"] .v5polrow.hd,body[data-v="5"] .v5tenrow.hd{border-top:0;border-radius:11px 11px 0 0;background:#F9FAFB;font-size:14px;font-weight:500;color:#667085}
@@ -3460,10 +3458,10 @@ body[data-v="5"] .v5polrow > .n,body[data-v="5"] .v5polrow.hd > :nth-child(3){te
 body[data-v="5"] .v5polrow[data-i]{cursor:pointer}
 body[data-v="5"] .v5polrow[data-i]:hover{background:#F9FAFB}
 body[data-v="5"] .v5poltbl > .v5polrow:last-child{border-radius:0 0 11px 11px}
-/* Figma 744:28172 — 36px icon buttons (Assign Employees, More Options), centred in the action column */
+/* Figma 744:28172 — 32px icon buttons (Assign Employees, More Options), centred in the action column */
 body[data-v="5"] .v5polrow .act,body[data-v="5"] .v5tenrow .act{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;overflow:visible}
 body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polassign,
-body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polkebab > button{display:grid;place-items:center;width:36px;height:36px;padding:8px;border:0;border-radius:8px;background:none;cursor:pointer}
+body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polkebab > button{display:grid;place-items:center;width:32px;height:32px;padding:8px;border:0;border-radius:8px;background:none;cursor:pointer}
 body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polassign:hover,
 body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polkebab > button:hover,
 body[data-v="5"] :is(.v5polrow,.v5tenrow) .act .v5polkebab > button[aria-expanded="true"]{background:var(--sunken)}
@@ -3524,7 +3522,7 @@ body[data-v="5"] .nav .v5logo{gap:8px}
 /* the settings page's top nav: 64px tall, 16px medium labels, 20px icons, and 36px icon buttons at the right */
 body[data-v="5"] #v5-app .nav{height:64px;font-size:16px;font-weight:500}
 body[data-v="5"] #v5-app .nav .mi .ph{font-size:20px;width:20px;height:20px}
-body[data-v="5"] #v5-app .nav .v5navbtn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;
+body[data-v="5"] #v5-app .nav .v5navbtn{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;
   color:inherit;cursor:pointer}
 body[data-v="5"] #v5-app .nav .v5navbtn:hover{background:rgba(255,255,255,.12)}
 body[data-v="5"] #v5-app .nav .v5navbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -3609,7 +3607,7 @@ body[data-v="5"] :is(.v5vacbal,.v5appr) .opt .help{font-size:14px;font-weight:40
 body[data-v="5"] .v5vacbal .v5vacnote{margin-top:16px;font-size:14px;color:#344054}
 @media (max-width:1100px){body[data-v="5"] #v5-app .v5set{grid-template-columns:minmax(0,1fr);row-gap:24px}}
 /* ---------- prototype scenarios: one button bottom-left opens a panel of versions and V2's layout ---------- */
-.scfab{position:fixed;left:18px;bottom:18px;z-index:41;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;
+.scfab{position:fixed;left:18px;bottom:18px;z-index:41;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;
   border:0;border-radius:22px;background:#101828;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
   box-shadow:0 8px 24px -10px rgba(16,24,40,.6)}
 .scfab:hover{background:#344054}
@@ -3651,13 +3649,13 @@ body:not([data-v="5"]) .scsec[data-for="5"]{display:none}
 .screset:hover{background:var(--sunken)}
 @media (max-width:560px){.scfab{left:10px;bottom:10px}.scpanel{left:10px;bottom:62px;width:calc(100vw - 20px)}}
 /* ==== V2 dropdowns, per reference/select-field, reference/single-select and reference/multi-select ====
-   Field: 44px, 1px #D0D5DD, 8px radius, 12px / 40px padding, 20px chevron 12px from the right (up while open).
+   Field: 40px, 1px #D0D5DD, 8px radius, 12px / 40px padding, 20px chevron 12px from the right (up while open).
    Menu: 6px below, 1px #EAECF0, 8px radius, 4px list padding, 36px options (two lines with a description),
    7 rows then it scrolls. Single: the chosen option is #F2F4F7 with a 16px blue check. Multi: a 20px checkbox
    per option and chips in a 46px field, the ones that do not fit counted in "+N". */
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick){position:relative;display:flex;align-items:center;justify-content:flex-start;gap:8px;
-  width:100%;max-width:none;height:44px;margin:0;padding:0 40px 0 12px;border:1px solid #D0D5DD;border-radius:8px;background-color:#fff;box-shadow:none;
-  font-family:inherit;font-size:16px;font-weight:400;line-height:24px;color:#101828;text-align:left;cursor:pointer}
+  width:100%;max-width:none;height:40px;margin:0;padding:0 40px 0 12px;border:1px solid #D0D5DD;border-radius:8px;background-color:#fff;box-shadow:none;
+  font-family:inherit;font-size:14px;font-weight:400;line-height:20px;color:#101828;text-align:left;cursor:pointer}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) > .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) .phold{color:#98A2B3}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick){background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;
@@ -3783,8 +3781,8 @@ body[data-v="5"] #v5-drawer .msbtn .msmore{flex:none;display:inline-flex;align-i
   background:#F2F4F7;font-size:14px;font-weight:500;line-height:20px;color:#344054;white-space:nowrap}
 body[data-v="5"] #v5-drawer .msbtn .msmore[hidden]{display:none}
 /* ==== V2 buttons, per reference/button (Button.tsx, IconButton.tsx, button.css) ====
-   One hierarchy for every V2 screen. Sizes: lg 44px (page and editor headers, next to 44px fields),
-   sm 36px (cards, table rows, dialogs). 8px corners, 600 weight, 20px icons. Focus shows for the keyboard only:
+   One hierarchy for every V2 screen. Sizes: lg 40px (page and editor headers),
+   sm 32px (cards, table rows, dialogs). 8px corners, 600 weight, 20px icons. Focus shows for the keyboard only:
    primary / secondary take a 4px ring, tertiary and links a 2px blue outline. The buttons keep their own
    class names; this block gives each one its variant. */
 /* the shared box is written at low weight (:where), so every variant below overrides it */
@@ -3793,13 +3791,13 @@ body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:8px;
   background:transparent;box-shadow:none;opacity:1;cursor:pointer;white-space:nowrap;text-decoration:none;
   font-family:inherit;font-weight:600;line-height:normal;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s}
-/* lg 44px */
+/* lg 40px */
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5create,.v5add,.v5upgo,.v5exit,.v5aiopen){
-  height:44px;padding:0 16px;font-size:16px}
-body[data-v="5"] :is(#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer) .v5catdlgft button{height:44px;padding:0 16px;font-size:16px}
-/* sm 36px; 12px sides with an icon + label */
+  height:40px;padding:0 16px;font-size:14px}
+body[data-v="5"] :is(#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer) .v5catdlgft button{height:40px;padding:0 16px;font-size:14px}
+/* sm 32px; 12px sides with an icon + label */
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.emft .btn,.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd){
-  height:36px;padding:0 14px;font-size:14px}
+  height:32px;padding:0 14px;font-size:14px}
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd):has(> img,> svg,> .ph){padding:0 12px}
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5create,.emft .btn,.v5catdlgft button,.v5add,.v5file .v5fileremove,.v5upgo,.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd) > :is(img,svg){display:block;flex:none;width:20px;height:20px}
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5add,.addbtn,.v5exit) > .ph{font-size:20px}
@@ -3849,34 +3847,29 @@ body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5rule
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:disabled{color:#98A2B3;cursor:not-allowed}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 
-/* link blue: no box (Watch tutorial, View Proration Forecasting, Additional Options) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn){height:auto;padding:0;border:0;border-radius:4px;background:none;
+/* link blue: no box (Watch tutorial, View Proration Forecasting) */
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview){height:auto;padding:0;border:0;border-radius:4px;background:none;
   font-size:14px;font-weight:600;line-height:20px;color:#2970FF;text-decoration:none;cursor:pointer}
 /* only the label underlines on hover, never the icon: the words are the button's span. Disabled, it doesn't react;
    open, it is tertiary text and turns secondary on hover (it still underlines, as it can still be clicked) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover:not(:disabled,[aria-disabled="true"],[aria-expanded="true"]){color:#155EEF;text-decoration:none}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):hover:not(:disabled,[aria-disabled="true"]) > span{text-decoration:underline;text-underline-offset:2px}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview,#v5-panels .addwrap .addbtn):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):hover:not(:disabled,[aria-disabled="true"],[aria-expanded="true"]){color:#155EEF;text-decoration:none}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):hover:not(:disabled,[aria-disabled="true"]) > span{text-decoration:underline;text-underline-offset:2px}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#667085}
 /* open (Hide Proration Forecasting): hovering keeps it gray, its text in secondary rather than turning blue */
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]:hover{color:#344054}
-/* a link starts at the content's edge; open, it keeps its blue */
-body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn{margin-left:0}
-/* open, it turns gray, as View Proration Forecasting does */
-body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]{color:#667085}
-body[data-v="5"] #v5-drawer #v5-panels .addwrap .addbtn[aria-expanded="true"]:hover{color:#344054}
 /* no annual amount yet: greyed out, its tooltip says why */
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"],
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"]:hover{color:#98A2B3;text-decoration:none;cursor:not-allowed}
 
-/* icon-only, tertiary: 44px next to a 44px field (remove a setting), 36px in rows, cards and dialogs */
+/* icon-only, tertiary: 44px next to a 44px field (remove a setting), 32px in rows, cards and dialogs */
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(
   #v5-panels .rmbtn,.empmore,.v5polrow .act .v5polassign,.v5tenrow .act .v5polassign,.v5polrow .act .v5polkebab > button,.v5tenrow .act .v5polkebab > button,.v5grp .v5polkebab > button,
   .emx,.v5catdlgx,.v5aix,.v5uptrash,.v5tenx,.v5tendel){
-  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:0;padding:0;
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin:0;padding:0;
   border:1px solid transparent;border-radius:8px;background:transparent;color:#475467;opacity:1;cursor:pointer;
   transition:background-color .12s,border-color .12s,color .12s}
-body[data-v="5"] #v5-drawer #v5-panels .rmbtn{width:44px;height:44px}
+body[data-v="5"] #v5-drawer #v5-panels .rmbtn{width:40px;height:40px}
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(
   #v5-panels .rmbtn,.empmore,.v5polrow .act .v5polassign,.v5tenrow .act .v5polassign,.v5polrow .act .v5polkebab > button,.v5tenrow .act .v5polkebab > button,.v5grp .v5polkebab > button,
   .emx,.v5catdlgx,.v5aix,.v5uptrash,.v5tenx,.v5tendel):hover:not(:disabled){background:#F2F4F7;color:#344054}
