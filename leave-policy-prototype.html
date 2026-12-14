@@ -672,7 +672,7 @@ body[data-v="2"] .empmore:hover,body[data-v="2"] .empmore[aria-expanded="true"]{
 body[data-v="2"] .empcard .dmempty{padding:40px 24px;text-align:center;border-top:1px solid #EAECF0}
 body[data-v="2"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
-body[data-v="2"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="2"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:8px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="2"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
@@ -1169,7 +1169,7 @@ body[data-v="4"] .empmore:hover,body[data-v="4"] .empmore[aria-expanded="true"]{
 body[data-v="4"] .empcard .dmempty{padding:40px 24px;text-align:center;border-top:1px solid #EAECF0}
 body[data-v="4"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
-body[data-v="4"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="4"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:8px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="4"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
@@ -1656,11 +1656,13 @@ body[data-v="4"] .v4catact[hidden]{display:none}
 body[data-v="4"] .v4aibtn span{background:linear-gradient(90deg,#2970FF,#EE46BC);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* ---- V4 settings page (as V1): Leave Policies (Figma 757:32731) — search, then one table grouped by category ---- */
 /* search: a 320px field, 20px icon then 16px text */
-body[data-v="4"] .v4catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:12px;box-sizing:border-box;
+body[data-v="4"] .v4catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:0 12px;box-sizing:border-box;
   border:1px solid #D0D5DD;border-radius:8px;background:#fff}
 body[data-v="4"] .v4catsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="4"] .v4catsearch img{display:block;flex:none}
-body[data-v="4"] .v4catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14px;line-height:1.4;letter-spacing:-.32px;color:#101828}
+body[data-v="4"] .v4catsearch input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:none;background:none;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:14px;font-weight:400;line-height:20px;color:#101828}
+body[data-v="4"] .v4catsearch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+body[data-v="4"] .v4catsearch > :is(i,img){flex:none}
 body[data-v="4"] .v4catsearch input::placeholder{color:#98A2B3}
 body[data-v="4"] .v4polrow[hidden]{display:none}
 /* Figma 758:33294 — All Policies (200px) and Search (320px) side by side, 12px apart, 16px above the table */
@@ -1771,7 +1773,7 @@ body[data-v="4"] .v4polkebab > button{display:grid;place-items:center;width:32px
 body[data-v="4"] .v4polkebab > button:hover,body[data-v="4"] .v4polkebab > button[aria-expanded="true"]{background:var(--sunken);color:#101828}
 /* ⋯ menus (LMS Figma 1076:16479): white, 8px corners, 8px above and below; each item a 20px icon and 14px medium text
    in an 8px-padded pill, 2px/8px around it */
-body[data-v="4"] .v4polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:4px;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="4"] .v4polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:8px;border:1px solid #EAECF0;border-radius:8px;
   background:#fff;box-shadow: 0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="4"] .v4polmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="4"] .v4polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:8px;
@@ -1943,7 +1945,7 @@ body[data-v="5"] .empmore:hover,body[data-v="5"] .empmore[aria-expanded="true"]{
 body[data-v="5"] .empcard .dmempty{padding:40px 24px;text-align:center;border-top:1px solid #EAECF0}
 body[data-v="5"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
-body[data-v="5"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="5"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:8px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="5"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
@@ -1954,7 +1956,7 @@ body[data-v="5"] .empmenu button:hover,body[data-v="5"] .empmenu button:focus-vi
 body[data-v="5"] .empmenu button.danger,body[data-v="5"] .empmenu button.danger .ph{color:var(--danger)}
 /* the assigned users' ⋯ menu (reference/action-menu): 4px in, 200px at least, 32px items 4px apart with 8px 12px padding and 8px corners,
    20px #344054 icons 8px before 14/20 medium labels, no dividers */
-body[data-v="5"] #v5-empMenu{display:flex;flex-direction:column;min-width:200px;width:max-content;gap:4px;padding:4px}
+body[data-v="5"] #v5-empMenu{display:flex;flex-direction:column;min-width:200px;width:max-content;gap:4px;padding:8px}
 body[data-v="5"] #v5-empMenu[hidden]{display:none}
 body[data-v="5"] #v5-empMenu button{gap:8px;padding:8px 12px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:500;line-height:20px;color:#101828;white-space:nowrap}
 body[data-v="5"] #v5-empMenu button .ph{flex:none;width:20px;font-size:20px;color:#344054;text-align:center}
@@ -2698,7 +2700,7 @@ body[data-v="5"] .v5rulesel .dmpick .txt{overflow:hidden;text-overflow:ellipsis;
 body[data-v="5"] .v5rulesel .dmpick .txt.phold{color:#667085}
 body[data-v="5"] .v5rulesel .dmpick.bad{border-color:#FDA29B}
 body[data-v="5"] .v5rulesel .menu{left:0;right:auto;min-width:100%;width:max-content;max-width:320px}
-body[data-v="5"] .v5rulesel .menu-list{display:flex;flex-direction:column;gap:4px;max-height:256px;overflow-y:auto}
+body[data-v="5"] .v5rulesel .menu-list{display:flex;flex-direction:column;gap:4px;max-height:264px;overflow-y:auto}
 body[data-v="5"] .v5rulechk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;color:#101828}
 body[data-v="5"] .v5rulechk:hover{background:#F9FAFB}
 body[data-v="5"] .v5rulechk input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
@@ -3382,11 +3384,13 @@ body[data-v="5"] .v5aifound .v5upitem[aria-current="true"] .v5aiuse{border-color
 
 /* ---- V5 settings page: Leave Policies (Figma 757:32731) — search, then one table grouped by category ---- */
 /* search: a 320px field, 20px icon then 16px text */
-body[data-v="5"] .v5catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:12px;box-sizing:border-box;
+body[data-v="5"] .v5catsearch{display:flex;align-items:center;gap:12px;width:320px;max-width:100%;height:40px;padding:0 12px;box-sizing:border-box;
   border:1px solid #D0D5DD;border-radius:8px;background:#fff}
 body[data-v="5"] .v5catsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"] .v5catsearch img{display:block;flex:none}
-body[data-v="5"] .v5catsearch input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14px;line-height:1.4;letter-spacing:-.32px;color:#101828}
+body[data-v="5"] .v5catsearch input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:none;background:none;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:14px;font-weight:400;line-height:20px;color:#101828}
+body[data-v="5"] .v5catsearch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+body[data-v="5"] .v5catsearch > :is(i,img){flex:none}
 body[data-v="5"] .v5catsearch input::placeholder{color:#98A2B3}
 body[data-v="5"] .v5polrow[hidden]{display:none}
 body[data-v="5"] .v5polsearch{margin-bottom:16px}
@@ -3394,10 +3398,11 @@ body[data-v="5"] .v5polsearch{margin-bottom:16px}
 /* above the table: the tabs, then search at the right end */
 body[data-v="5"] .v5poltools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:0}
 body[data-v="5"] .v5poltools .v5polsearch{margin-bottom:0}
-body[data-v="5"] .v5seg{display:inline-flex;align-items:center;gap:0;padding:4px;border:1px solid #EAECF0;border-radius:8px;background:#F2F4F7}
-body[data-v="5"] .v5seg button{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 12px;border:0;border-radius:6px;background:none;cursor:pointer;
+body[data-v="5"] .v5seg{display:inline-flex;align-items:center;gap:0;box-sizing:border-box;height:40px;padding:2px;border:1px solid #D0D5DD;border-radius:8px;background:#F2F4F7}
+body[data-v="5"] .v5seg button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:100%;padding:0 12px;border:0;border-radius:6px;background:none;cursor:pointer;
   font:inherit;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#344054}
-body[data-v="5"] .v5seg button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06)}
+body[data-v="5"] .v5seg button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06);color:#101828}
+body[data-v="5"] .v5seg button[aria-selected="true"] .cnt{border-color:#2970FF;background:#2970FF;color:#fff}
 body[data-v="5"] .v5seg button:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] :is(.v5seg .cnt,.v5grp .v5grpbadge){display:inline-flex;align-items:center;padding:2px 8px;border:1px solid #EAECF0;border-radius:16px;background:#F9FAFB;
   font-size:12px;font-weight:500;line-height:1.3;letter-spacing:-.24px;color:#344054}
@@ -3482,7 +3487,7 @@ body[data-v="5"] .v5polkebab > button{display:grid;place-items:center;width:32px
 body[data-v="5"] .v5polkebab > button:hover,body[data-v="5"] .v5polkebab > button[aria-expanded="true"]{background:var(--sunken);color:#101828}
 /* ⋯ menus (LMS Figma 1076:16479): white, 8px corners, 8px above and below; each item a 20px icon and 14px medium text
    in an 8px-padded pill, 2px/8px around it */
-body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:4px;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:8px;border:1px solid #EAECF0;border-radius:8px;
   background:#fff;box-shadow: 0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="5"] .v5polmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="5"] .v5polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:8px;
@@ -3587,11 +3592,6 @@ body[data-v="5"] .v5tenedit{display:grid;place-items:center;width:32px;height:32
   font-size:20px;color:#475467}
 body[data-v="5"] .v5tenedit:hover{background:var(--sunken);color:#101828}
 body[data-v="5"] .v5tenure .v5catact{margin-top:8px}
-/* State Mandated Sick Leave: an open state's policies — Leave Policy, Accrual, Annual Cap, Assigned To (right-aligned), the 96px actions */
-body[data-v="5"] #v5-sickTbl .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 220px 120px 120px 96px}
-body[data-v="5"] #v5-sickTbl .v5grpinner > .v5polrow.hd > :nth-child(3){text-align:left}
-body[data-v="5"] #v5-sickTbl .v5grpinner > .v5polrow.hd > :nth-child(4){text-align:right}
-@media (max-width:900px){body[data-v="5"] #v5-sickTbl .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 160px 96px 96px 96px}}
 /* Vacation: Vacation Payout, Tenure Configuration, Method, Overrides, Status, then Assign Users and More Options */
 body[data-v="5"] #v5-vacTbl .v5polrow{grid-template-columns:minmax(0,1fr) 180px 140px 112px 88px 96px}
 body[data-v="5"] #v5-vacTbl .v5polrow.hd > :nth-child(3){text-align:left}
@@ -3685,9 +3685,9 @@ body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):is(:d
 body[data-v="5"] #v5-drawer .combo > .menu:not(.mdmenu){top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:45;
   min-width:100%;width:max-content;max-width:min(400px,calc(100vw - 32px));padding:0;overflow:hidden;
   border:1px solid #EAECF0;border-radius:8px;background:#fff;box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:4px;padding:4px;
-  max-height:256px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list:has(.od){max-height:396px}
+body[data-v="5"] #v5-drawer .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:4px;padding:8px;
+  max-height:264px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
+body[data-v="5"] #v5-drawer .combo > .menu > .menu-list:has(.od){max-height:404px}
 /* a 6px thumb, 2px in from the right edge */
 body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar{width:10px}
 body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar-thumb{background:#D0D5DD;border:2px solid transparent;border-radius:5px;background-clip:padding-box;min-height:24px}
@@ -4751,27 +4751,6 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         <p>Manage and control time off settings for your organization</p>
       </div>
 
-      <!-- the leave each state requires: categories per state, enabled and disabled on separate tabs, as Custom Leaves does -->
-      <section class="v5set" aria-labelledby="v5-sickHd">
-        <div class="v5setintro">
-          <h2 id="v5-sickHd">State Mandated Sick Leaves</h2>
-          <p>Add a category for each state that requires sick leave, and set how users earn and use it under that state’s law.</p>
-        </div>
-        <div class="v5setmain v5polmain">
-        <div class="v5poltools">
-        <div class="v5seg" id="v5-sickSeg" role="tablist" aria-label="State category status">
-          <button type="button" role="tab" aria-selected="true" data-on="1">Enabled<span class="cnt"></span></button>
-          <button type="button" role="tab" aria-selected="false" data-on="0">Disabled<span class="cnt"></span></button>
-        </div>
-        <label class="v5catsearch v5polsearch"><i class="ph ph-magnifying-glass ic20" aria-hidden="true"></i><input type="search" id="v5-sickSearch" placeholder="Search" aria-label="Search state mandated sick leave" autocomplete="off"></label>
-        </div>
-        <div class="v5poltbl v5grptbl" id="v5-sickTbl" role="table" aria-labelledby="v5-sickHd"></div>
-        <div class="v5catacts">
-          <button type="button" class="v5catact" id="v5-addSickBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Category</button>
-        </div>
-        </div>
-      </section>
-
       <!-- Canada: vacation pay configurations, then the one company-wide rule for requests over the balance -->
       <section class="v5set" aria-labelledby="v5-vacHd">
         <div class="v5setintro">
@@ -4882,11 +4861,18 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             <p class="v5catdlgerr" id="v5-catErr" hidden></p>
           </div>
         </div>
-        <!-- State Mandated Sick Leave only: the state whose law the category follows -->
-        <div class="v5catfld" data-stonly hidden>
+        <!-- state-mandated categories name the state whose law they follow -->
+        <div class="v5catfld" role="radiogroup" aria-labelledby="v5-catStLbl">
+          <span class="v5catlbl" id="v5-catStLbl">Is this state-mandated?</span>
+          <div class="v5catopts">
+            <label class="opt"><input type="radio" name="v5cat_st" value="yes"><span class="lbl">Yes</span></label>
+            <label class="opt"><input type="radio" name="v5cat_st" value="no" checked><span class="lbl">No</span></label>
+          </div>
+        </div>
+        <div class="v5catfld" id="v5-catStateFld" hidden>
           <label class="v5catlbl" for="v5-catState">State</label>
           <div>
-            <select class="sel" id="v5-catState" aria-describedby="v5-catStateErr"><option value="">State</option></select>
+            <select class="sel" id="v5-catState" aria-describedby="v5-catStateErr"><option value="">Select state</option></select>
             <p class="v5catdlgerr" id="v5-catStateErr" hidden></p>
           </div>
         </div>
@@ -4913,13 +4899,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <span class="v5catlbl">Pay statement</span>
           <label class="cbline"><input type="checkbox" id="v5-catStmt" checked><span class="lbl">Show on pay statement</span></label>
         </div>
-        <div class="v5catfld" data-stonly hidden>
-          <span class="v5catlbl">Leave request hours</span>
-          <label class="cbline"><input type="checkbox" id="v5-catShift"><span class="lbl">Restrict leave to shift hours</span></label>
-        </div>
       </section>
       <!-- probation, read-only: the probation configuration sets these, not the category -->
-      <section class="v5catdlgbd v5catprob" data-nostate aria-labelledby="v5-catProbHd">
+      <section class="v5catdlgbd v5catprob" aria-labelledby="v5-catProbHd">
         <h2 class="v5catsechd" id="v5-catProbHd">Probation Period</h2>
         <div class="v5catfld">
           <span class="v5catlbl">Probation period</span>
@@ -4933,7 +4915,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     </div>
     <div class="dfoot v5catdlgft">
       <button type="button" id="v5-catCancel">Cancel</button>
-      <button type="button" id="v5-catAgain" data-stonly hidden>Save &amp; New</button>
+      <button type="button" id="v5-catAgain" hidden>Save &amp; New</button>
       <button type="submit" class="pri" id="v5-catSubmit">Add Category</button>
     </div>
   </form>
@@ -14202,11 +14184,15 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var CAT_META={'Sick Leave':{paid:'paid',type:'sick',stmt:true,enabled:true},
     'Leave of Absence (LOA)':{paid:'unpaid',type:'loa',stmt:true,enabled:true},
     'Family and Medical Leave Act (FMLA)':{paid:'unpaid',type:'fmla',stmt:true,enabled:true},
-    'Bereavement':{paid:'paid',type:'other',stmt:true,enabled:true}};
+    'Bereavement':{paid:'paid',type:'other',stmt:true,enabled:true},
+    'Sick Leave(AZ)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'AZ',base:'Sick Leave'},
+    'Sick Leave(CO)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'CO',base:'Sick Leave'},
+    'Sick Leave(AR)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'AR',base:'Sick Leave'},
+    'Sick Leave(CA)':{paid:'paid',type:'sick',stmt:true,enabled:false,state:'CA',base:'Sick Leave'}};
   window.__catMeta5={
     /* type: the kind of leave, Sick Leave / LOA / FMLA / Other; Sick Leave is paid only */
-    get:function(n){ var m=CAT_META[n]; return m?{paid:m.paid,type:m.type||(m.paid==='unpaid'?'loa':'sick'),stmt:m.stmt,enabled:m.enabled}:{paid:'paid',type:'sick',stmt:true,enabled:true}; },
-    set:function(n,m,old){ if(old&&old!==n) delete CAT_META[old]; CAT_META[n]={paid:m.paid,type:m.type,stmt:m.stmt!==false,enabled:m.enabled!==false}; },
+    get:function(n){ var m=CAT_META[n]; return m?{paid:m.paid,type:m.type||(m.paid==='unpaid'?'loa':'sick'),stmt:m.stmt,enabled:m.enabled,state:m.state||'',base:m.base||''}:{paid:'paid',type:'sick',stmt:true,enabled:true}; },
+    set:function(n,m,old){ if(old&&old!==n) delete CAT_META[old]; CAT_META[n]={paid:m.paid,type:m.type,stmt:m.stmt!==false,enabled:m.enabled!==false,state:m.state||'',base:m.base||''}; },
     remove:function(n){ delete CAT_META[n]; },
     all:function(){ return JSON.parse(JSON.stringify(CAT_META)); },
     load:function(m){ Object.keys(CAT_META).forEach(function(k){ delete CAT_META[k]; }); Object.keys(m||{}).forEach(function(k){ CAT_META[k]=m[k]; }); }
@@ -14385,7 +14371,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   /* leave category: chosen in Policy Settings while the policy is new, then fixed */
   (function(){
-    var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement'];
+    var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)','Sick Leave(AR)','Sick Leave(CA)'];
     var combo=document.getElementById('v5-catCombo'), btn=document.getElementById('v5-leaveCategory'),
         menu=document.getElementById('v5-catMenu'), list=menu.querySelector('.menu-list'), txt=btn.querySelector('.txt');
     function label(){ btn.setAttribute('aria-label','Category: '+txt.textContent+(btn.disabled?'':'. Change category')); }
@@ -15574,7 +15560,7 @@ window.__hasErr5=function(sec){
 (function(){
   "use strict";
   var app=document.getElementById('v5-app'), tbl=document.getElementById('v5-polTbl'), q=document.getElementById('v5-catSearch');
-  var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement'];
+  var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)','Sick Leave(AR)','Sick Leave(CA)'];
   /* every policy belongs to a category */
   /* f: what the table shows of each — limited, how it's earned, its unit, and when the accrual year renews */
   var JAN1={reset:'custom',resetMonth:'1',resetDay:'1'}, ANNIV={reset:'anniversary'};
@@ -15587,7 +15573,10 @@ window.__hasErr5=function(sec){
     {name:'FMLA – Employee Medical',emp:4,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
     {name:'FMLA – Family Care',emp:2,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
     {name:'Bereavement – Immediate Family',emp:5,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
-    {name:'Bereavement – Extended Family',emp:2,cat:'Bereavement',f:F('1','fixed','days',JAN1)}
+    {name:'Bereavement – Extended Family',emp:2,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
+    {name:'Arizona Earned Paid Sick Time',emp:0,cat:'Sick Leave(AZ)',f:F('1','worked','hours',JAN1)},
+    {name:'Colorado Healthy Families and Workplaces',emp:3,cat:'Sick Leave(CO)',f:F('1','worked','hours',JAN1)},
+    {name:'California Paid Sick Leave',emp:0,cat:'Sick Leave(CA)',f:F('1','worked','hours',JAN1)}
   ];
   var opened={}, openMenu=null, showOn=true, seg=document.getElementById('v5-catSeg');
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -15830,12 +15819,10 @@ window.__hasErr5=function(sec){
 })();
 </script>
 <script>
-/* V5 (data-v="5") — settings page: State Mandated Sick Leave (one category per state, folding to its policies, as Custom Leaves does)
-   and Vacation (Canada: payout configurations, each with its status, Assign Users and a ⋯ menu) */
+/* V5 (data-v="5") — settings page: Vacation (Canada: payout configurations, each with its status, Assign Users and a ⋯ menu) */
 (function(){
   "use strict";
-  var sTbl=document.getElementById('v5-sickTbl'), sQ=document.getElementById('v5-sickSearch'), sSeg=document.getElementById('v5-sickSeg'),
-      vTbl=document.getElementById('v5-vacTbl');
+  var vTbl=document.getElementById('v5-vacTbl');
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function toast(t){
     document.querySelectorAll('.toast').forEach(function(x){ x.remove(); });
@@ -15856,102 +15843,6 @@ window.__hasErr5=function(sec){
     return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 17.5V12.5M13.3333 15H18.3333M10 12.5H6.66667C5.11353 12.5 4.33696 12.5 3.72439 12.7537C2.90763 13.092 2.25871 13.741 1.9204 14.5577C1.66667 15.1703 1.66667 15.9469 1.66667 17.5M12.9167 2.7423C14.1383 3.23679 15 4.43443 15 5.83333C15 7.23224 14.1383 8.42988 12.9167 8.92437M11.25 5.83333C11.25 7.67428 9.75762 9.16667 7.91667 9.16667C6.07572 9.16667 4.58333 7.67428 4.58333 5.83333C4.58333 3.99238 6.07572 2.5 7.91667 2.5C9.75762 2.5 11.25 3.99238 11.25 5.83333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   }
   function editDel(name,lock){ return kebab(name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',lock)); }
-
-  /* ---- State Mandated Sick Leave: a category with users can't be deleted until they're moved off it ---- */
-  /* each category's settings (meta) are its drawer's; a policy's f is what the leave policy editor opens on */
-  function M(st,on){ return {paid:'paid',type:'sick',stmt:true,enabled:on,state:st,shift:false}; }
-  var WORKED={limited:'1',earn:'worked',unit:'hours',every:'30',reset:'custom',resetMonth:'1',resetDay:'1'};
-  var SICK=[
-    {cat:'Sick Leave(AZ)',meta:M('AZ',true),pols:[{name:'Arizona Earned Paid Sick Time',accr:'1 hr per 30 hrs worked',cap:'40 hours',emp:0,f:WORKED}]},
-    {cat:'Sick Leave(CO)',meta:M('CO',true),pols:[{name:'Colorado Healthy Families and Workplaces',accr:'1 hr per 30 hrs worked',cap:'48 hours',emp:3,f:WORKED}]},
-    {cat:'Sick Leave(AR)',meta:M('AR',true),pols:[]},
-    {cat:'Sick Leave(CA)',meta:M('CA',false),pols:[{name:'California Paid Sick Leave',accr:'1 hr per 30 hrs worked',cap:'40 hours',emp:0,f:WORKED}]}
-  ];
-  function taken(name,edit){ return SICK.some(function(g){ return g.cat===name&&g.cat!==edit; }); }
-  var sOpen={}, showOn=true;
-  function users(g){ return g.pols.reduce(function(a,p){ return a+p.emp; },0); }
-  function sDraw(){
-    closeMenu(false);
-    var t=sQ.value.trim().toLowerCase(), html='', any=false;
-    function has(x){ return x.toLowerCase().indexOf(t)>-1; }
-    var HD='<div class="v5polrow hd" role="row"><span role="columnheader">Leave Policy</span><span role="columnheader">Accrual</span>'+
-      '<span role="columnheader">Annual Cap</span><span role="columnheader">Assigned To</span><span role="columnheader"><span class="sr">Actions</span></span></div>';
-    var on=SICK.filter(function(g){ return g.meta.enabled; }).length;
-    sSeg.children[0].lastChild.textContent=on; sSeg.children[1].lastChild.textContent=SICK.length-on;
-    SICK.forEach(function(g,gi){
-      if(!!g.meta.enabled!==showOn) return;
-      var byName=!t||has(g.cat), list=byName?g.pols:g.pols.filter(function(p){ return has(p.name); });
-      if(!byName&&!list.length) return;
-      any=true;
-      var open=t&&!byName?true:!!sOpen[g.cat], n=g.pols.length, u=users(g);
-      html+='<div class="v5grp" role="row" data-g="'+gi+'" tabindex="0" aria-expanded="'+open+'">'+
-        '<i class="ph ph-caret-right ic16 v5grpcv" aria-hidden="true"></i>'+
-        '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.cat)+'</span>'+
-        '<span class="gsub"><span class="v5grpbadge'+(g.meta.paid!=='unpaid'?' paid">Paid':'">Unpaid')+'</span>'+
-        '<span aria-hidden="true">•</span>'+n+(n===1?' policy':' policies')+'<span aria-hidden="true">•</span>'+u+(u===1?' user':' users')+'</span></span>'+
-        kebab(g.cat,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',u?'Move its users off before deleting this category':''))+'</div>';
-      if(!open) return;
-      html+='<div class="v5grpbody" role="rowgroup"><div class="v5grpinner" role="presentation">';
-      if(!list.length) html+='<div class="v5polempty" role="row"><span role="cell">No policies in this category yet.</span></div>';
-      else{
-        html+=HD;
-        list.forEach(function(p){
-          html+='<div class="v5polrow" role="row" data-i data-p="'+g.pols.indexOf(p)+'"><span class="nm" role="cell" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+
-            '<span role="cell">'+esc(p.accr)+'</span><span role="cell">'+esc(p.cap)+'</span><span class="n" role="cell">'+p.emp+'</span>'+
-            '<span class="act" role="cell">'+assign(p.name)+editDel(p.name,p.emp?'Move its users off before deleting this policy':'')+'</span></div>';
-        });
-      }
-      html+='</div><div class="v5grpadd" role="row"><span role="cell"><button type="button" class="v5catact" data-addpol>'+
-        '<i class="ph ph-plus ic20" aria-hidden="true"></i>Add Leave Policy</button></span></div></div>';
-    });
-    if(!any) html+='<div class="v5polempty" role="row"><span role="cell">'+(t?'No states or policies match “'+esc(sQ.value.trim())+'”.':'No '+(showOn?'enabled':'disabled')+' categories.')+'</span></div>';
-    sTbl.innerHTML=html;
-  }
-  function groupOf(el){ var b=el.closest('.v5grpbody'), g=b?b.previousElementSibling:el.closest('.v5grp'); return SICK[+g.dataset.g]; }
-  sTbl.addEventListener('click',function(e){
-    var t=e.target;
-    if(toggleMenu(e)) return;
-    var a=t.closest('[data-act]'), grp=t.closest('.v5grp');
-    if(grp&&!a){
-      if(t.closest('.v5polkebab')) return;
-      var g0=SICK[+grp.dataset.g]; sOpen[g0.cat]=!sOpen[g0.cat]; sDraw();
-      var gr=sTbl.querySelector('.v5grp[data-g="'+grp.dataset.g+'"]'); if(gr) gr.focus(); return;
-    }
-    /* a state's policies are set up in the same leave policy editor as Custom Leaves' */
-    var addp=t.closest('[data-addpol]');
-    if(addp){ window.__edit5.openNew(groupOf(t).cat,addp); return; }
-    var row=t.closest('.v5polrow[data-p]'), g=row||grp?groupOf(t):null;
-    if(row&&t.closest('.v5polassign')){ toast('Assign users to “'+g.pols[+row.dataset.p].name+'”'); return; }
-    if(row&&!t.closest('.act')){ closeMenu(false); window.__edit5.openEdit(g.pols[+row.dataset.p],g.cat,row.querySelector('.v5polkebab > button'),sDraw); return; }
-    if(!a||a.disabled) return;
-    closeMenu(false);
-    var name=row?g.pols[+row.dataset.p].name:g.cat;
-    if(a.dataset.act==='edit'){
-      if(row){ window.__edit5.openEdit(g.pols[+row.dataset.p],g.cat,row.querySelector('.v5polkebab > button'),sDraw); return; }
-      window.__catDlg5.open(grp.querySelector('.v5polkebab > button'),function(nm,old,meta){
-        if(nm!==old){ sOpen[nm]=sOpen[old]; delete sOpen[old]; }
-        g.cat=nm; g.meta=meta; sDraw();
-      },g.cat,{meta:g.meta,taken:taken});
-      return;
-    }
-    if(row) g.pols.splice(+row.dataset.p,1); else SICK.splice(SICK.indexOf(g),1);
-    sDraw(); toast('“'+name+'” deleted');
-  });
-  sQ.addEventListener('input',sDraw);
-  sSeg.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    showOn=b.dataset.on==='1';
-    [].forEach.call(sSeg.children,function(x){ x.setAttribute('aria-selected',String(x===b)); });
-    sDraw();
-  });
-  /* Add Category: Custom Leaves' drawer, asking for the state; the new category joins this list, open and empty */
-  document.getElementById('v5-addSickBtn').addEventListener('click',function(e){
-    window.__catDlg5.open(e.currentTarget,function(name,old,m){
-      SICK.push({cat:name,meta:m,pols:[]});
-      sOpen[name]=true; sQ.value='';
-      if(showOn!==!!m.enabled) sSeg.children[m.enabled?0:1].click(); else sDraw();
-    },null,{taken:taken});
-  });
 
   /* ---- Vacation (Canada): a configuration applied to users, or with overrides, can't be deleted ---- */
   var VAC=[
@@ -16306,9 +16197,10 @@ window.__hasErr5=function(sec){
       inp=document.getElementById('v5-catName'), err=document.getElementById('v5-catErr'), at=null,
       head=document.getElementById('v5-catDlgTitle'), submit=document.getElementById('v5-catSubmit'),
       stmt=document.getElementById('v5-catStmt'), enabled=document.getElementById('v5-catEnabled'),
-      state=document.getElementById('v5-catState'), stateErr=document.getElementById('v5-catStateErr'), shift=document.getElementById('v5-catShift'),
+      state=document.getElementById('v5-catState'), stateErr=document.getElementById('v5-catStateErr'),
+      stateFld=document.getElementById('v5-catStateFld'),
       again=document.getElementById('v5-catAgain');
-  /* State Mandated Sick Leave: a category per state, named for it */
+  /* state-mandated categories are named for their state */
   var STATES=[['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],
     ['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],
     ['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],
@@ -16327,7 +16219,6 @@ window.__hasErr5=function(sec){
     if(msg) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');
   }
   function taken(name){
-    if(at&&at.st) return at.st.taken(name,at.edit);
     var all=(window.__pols5?window.__pols5.cats():[]).concat(window.__catPick5?window.__catPick5.cats():[]);
     return all.some(function(c){ return c.toLowerCase()===name.toLowerCase()&&c!==(at&&at.edit); });
   }
@@ -16337,31 +16228,37 @@ window.__hasErr5=function(sec){
     box.querySelectorAll('[data-cattype]').forEach(function(g){ g.hidden=g.getAttribute('data-cattype')!==paid; });
   }
   box.querySelectorAll('[name="v5cat_paid"]').forEach(function(r){ r.addEventListener('change',showType); });
-  /* edit: the category's name, its settings filled in; without it, a new category.
-     st (State Mandated Sick Leave): the name is Sick Leave and the state; st.meta holds an edited one's settings,
-     st.taken checks the name, and the category's settings go to onAdd in place of the custom categories' store */
-  function open(trigger,onAdd,edit,st){
+  /* state-mandated: the State question shows on Yes, and a state's paid leave is sick leave or other */
+  function isSt(){ return box.querySelector('[name="v5cat_st"]:checked').value==='yes'; }
+  function showState(){
+    var on=isSt();
+    stateFld.hidden=!on;
+    box.querySelectorAll('[name="v5cat_ptype"] option').forEach(function(o){ o.hidden=o.disabled=on&&o.value!=='sick'&&o.value!=='other'; });
+    var pt=box.querySelector('[name="v5cat_ptype"]'); if(on&&pt.value!=='sick'&&pt.value!=='other') pt.value='sick';
+    if(!on) sayState('');
+  }
+  box.querySelectorAll('[name="v5cat_st"]').forEach(function(r){ r.addEventListener('change',showState); });
+  /* edit: the category's name, its settings filled in; without it, a new category;
+     a state-mandated category is stored as its name and state, e.g. Sick Leave(AK) */
+  function open(trigger,onAdd,edit){
     /* the editor may already hold the page's scroll lock; closing gives back only what this took */
-    at={trigger:trigger,onAdd:onAdd,edit:edit||null,st:st||null,locked:document.body.classList.contains('locked')};
-    var m=st?(st.meta||{paid:'paid',type:'sick',stmt:true,enabled:true}):window.__catMeta5.get(edit||'');
-    box.querySelectorAll('[data-stonly]').forEach(function(el){ el.hidden=!st; });
-    box.querySelectorAll('[data-nostate]').forEach(function(el){ el.hidden=!!st; });
-    /* a state's paid leave is sick leave or other */
-    box.querySelectorAll('[name="v5cat_ptype"] option').forEach(function(o){ o.hidden=o.disabled=!!st&&o.value!=='sick'&&o.value!=='other'; });
-    inp.readOnly=!!st; sayState('');
-    if(st){ state.value=m.state||''; shift.checked=!!m.shift; }
-    inp.value=st?'Sick Leave':edit||''; say('');
+    at={trigger:trigger,onAdd:onAdd,edit:edit||null,locked:document.body.classList.contains('locked')};
+    var m=window.__catMeta5.get(edit||'');
+    sayState('');
+    box.querySelector('[name="v5cat_st"][value="'+(edit&&m.state?'yes':'no')+'"]').checked=true;
+    state.value=edit&&m.state?m.state:'';
+    inp.value=edit?(m.base||edit):''; say('');
     box.querySelector('[name="v5cat_paid"][value="'+(edit?m.paid:'paid')+'"]').checked=true;
     box.querySelector('[name="v5cat_ptype"]').value=edit&&m.paid==='paid'?m.type:'sick';
     box.querySelector('[name="v5cat_utype"]').value=edit&&m.paid==='unpaid'?m.type:'loa';
-    showType();
+    showType(); showState();
     stmt.checked=edit?m.stmt:true; enabled.checked=edit?m.enabled:true;
-    head.textContent=st?(edit?'Edit Sick Leave Category':'Add Sick Leave Category'):edit?'Edit Category':'Add Category';
-    submit.textContent=edit?'Save Changes':st?'Save':'Add Category';
-    again.hidden=!st||!!edit;
+    head.textContent=edit?'Edit Category':'Add Category';
+    submit.textContent=edit?'Save Changes':'Save';
+    again.hidden=!!edit;
     scrim.hidden=false; document.body.classList.add('locked');
     requestAnimationFrame(function(){ bg.classList.add('show'); box.classList.add('open'); });
-    (st?state:inp).focus();
+    inp.focus();
   }
   /* slides out as Add Tenure does, then leaves the page */
   function close(){
@@ -16371,24 +16268,22 @@ window.__hasErr5=function(sec){
     if(!at.locked) document.body.classList.remove('locked');
     if(at.trigger) at.trigger.focus();
   }
-  /* Save & New (state categories): saves, then opens a blank one */
+  /* Save & New: saves, then opens a blank one */
   function submitIt(next){
-    var name=inp.value.trim().replace(/\s+/g,' ');
-    if(at.st){
+    var base=inp.value.trim().replace(/\s+/g,' '), name=base, st=isSt();
+    if(!base){ say('Enter a category name'); inp.focus(); return; }
+    if(st){
       if(!state.value){ sayState('Select a state'); state.focus(); return; }
-      name='Sick Leave('+state.value+')';
-      if(taken(name)){ sayState('“'+name+'” already exists'); state.focus(); return; }
-    }else{
-      if(!name){ say('Enter a category name'); inp.focus(); return; }
-      if(taken(name)){ say('“'+name+'” already exists'); inp.focus(); return; }
+      name=base+'('+state.value+')';
     }
+    if(taken(name)){ if(st){ sayState('“'+name+'” already exists'); state.focus(); } else{ say('“'+name+'” already exists'); inp.focus(); } return; }
     var a=at;
     var paid=box.querySelector('[name="v5cat_paid"]:checked').value;
     var meta={paid:paid,type:box.querySelector('[name="'+(paid==='paid'?'v5cat_ptype':'v5cat_utype')+'"]').value,
       stmt:stmt.checked,enabled:enabled.checked};
-    if(a.st){ meta.state=state.value; meta.shift=shift.checked; }
-    else window.__catMeta5.set(name,meta,a.edit);
-    if(next){ a.onAdd(name,a.edit,meta); open(a.trigger,a.onAdd,null,{taken:a.st.taken}); }
+    if(st){ meta.state=state.value; meta.base=base; }
+    window.__catMeta5.set(name,meta,a.edit);
+    if(next){ a.onAdd(name,a.edit,meta); open(a.trigger,a.onAdd,null); }
     else{ close(); a.onAdd(name,a.edit,meta); }
     document.querySelectorAll('.toast').forEach(function(x){ x.remove(); });
     var t=document.createElement('div'); t.className='toast'; t.textContent='“'+name+'” '+(a.edit?'saved':'added');
