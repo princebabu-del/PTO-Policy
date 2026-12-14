@@ -674,8 +674,10 @@ body[data-v="2"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
 body[data-v="2"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="2"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;
+body[data-v="2"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
+body[data-v="2"] .empmenu button{height:32px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+body[data-v="2"] .empmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="2"] .empmenu button .ph{font-size:16px;color:#667085}
 body[data-v="2"] .empmenu button:hover,body[data-v="2"] .empmenu button:focus-visible{background:#F4F6FA;outline:none}
 body[data-v="2"] .empmenu button.danger,body[data-v="2"] .empmenu button.danger .ph{color:var(--danger)}
@@ -1169,8 +1171,10 @@ body[data-v="4"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
 body[data-v="4"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="4"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;
+body[data-v="4"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
+body[data-v="4"] .empmenu button{height:32px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+body[data-v="4"] .empmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="4"] .empmenu button .ph{font-size:16px;color:#667085}
 body[data-v="4"] .empmenu button:hover,body[data-v="4"] .empmenu button:focus-visible{background:#F4F6FA;outline:none}
 body[data-v="4"] .empmenu button.danger,body[data-v="4"] .empmenu button.danger .ph{color:var(--danger)}
@@ -1767,9 +1771,10 @@ body[data-v="4"] .v4polkebab > button{display:grid;place-items:center;width:32px
 body[data-v="4"] .v4polkebab > button:hover,body[data-v="4"] .v4polkebab > button[aria-expanded="true"]{background:var(--sunken);color:#101828}
 /* ⋯ menus (LMS Figma 1076:16479): white, 8px corners, 8px above and below; each item a 20px icon and 14px medium text
    in an 8px-padded pill, 2px/8px around it */
-body[data-v="4"] .v4polmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:6;min-width:160px;padding:8px 0;border:1px solid #EAECF0;border-radius:8px;
-  background:#fff;box-shadow:0 20px 24px -4px rgba(16,24,40,.08),0 8px 8px -4px rgba(16,24,40,.03)}
-body[data-v="4"] .v4polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:2px 8px;padding:8px;border:0;border-radius:8px;
+body[data-v="4"] .v4polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:4px;border:1px solid #EAECF0;border-radius:8px;
+  background:#fff;box-shadow: 0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
+body[data-v="4"] .v4polmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
+body[data-v="4"] .v4polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:8px;
   background:none;cursor:pointer;font-size:14px;font-weight:500;line-height:normal;color:#000;text-align:left;white-space:nowrap}
 body[data-v="4"] .v4polmenu [role="menuitem"] img{display:block;flex:none}
 body[data-v="4"] .v4polmenu [role="menuitem"]:hover,body[data-v="4"] .v4polmenu [role="menuitem"]:focus-visible{background:#F9FAFB;outline:none}
@@ -1940,20 +1945,22 @@ body[data-v="5"] .dmempty[hidden]{display:none}
 /* the ⋯ menu */
 body[data-v="5"] .empmenu{position:fixed;z-index:40;min-width:168px;padding:4px;background:#fff;border:1px solid #EAECF0;border-radius:8px;
   box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="5"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;
+body[data-v="5"] .empmenu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:8px;background:none;
   font-size:14px;font-weight:500;color:#101828;text-align:left;cursor:pointer}
+body[data-v="5"] .empmenu button{height:32px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+body[data-v="5"] .empmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="5"] .empmenu button .ph{font-size:16px;color:#667085}
 body[data-v="5"] .empmenu button:hover,body[data-v="5"] .empmenu button:focus-visible{background:#F4F6FA;outline:none}
 body[data-v="5"] .empmenu button.danger,body[data-v="5"] .empmenu button.danger .ph{color:var(--danger)}
-/* the assigned users' ⋯ menu (reference/action-menu): 4px in, 200px at least, 36px items with 8px 12px padding and 8px corners,
+/* the assigned users' ⋯ menu (reference/action-menu): 4px in, 200px at least, 32px items 4px apart with 8px 12px padding and 8px corners,
    20px #344054 icons 8px before 14/20 medium labels, no dividers */
-body[data-v="5"] #v5-empMenu{display:flex;flex-direction:column;min-width:200px;width:max-content;padding:4px}
+body[data-v="5"] #v5-empMenu{display:flex;flex-direction:column;min-width:200px;width:max-content;gap:4px;padding:4px}
 body[data-v="5"] #v5-empMenu[hidden]{display:none}
 body[data-v="5"] #v5-empMenu button{gap:8px;padding:8px 12px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:500;line-height:20px;color:#101828;white-space:nowrap}
 body[data-v="5"] #v5-empMenu button .ph{flex:none;width:20px;font-size:20px;color:#344054;text-align:center}
 body[data-v="5"] #v5-empMenu button:hover{background:#F9FAFB}
 body[data-v="5"] #v5-empMenu button:focus-visible{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
-body[data-v="5"] #v5-empMenu button{width:calc(100% - 16px);margin:2px 8px;padding:8px;border-radius:8px;color:#344054}
+body[data-v="5"] #v5-empMenu button{width:100%;margin:0;height:32px;box-sizing:border-box;padding:0 12px;border-radius:8px;color:#344054}
 body[data-v="5"] #v5-empMenu button .ph{flex:none;width:20px;font-size:20px;color:#344054;text-align:center}
 body[data-v="5"] #v5-empMenu button:hover,body[data-v="5"] #v5-empMenu button:focus-visible{background:#F9FAFB}
 body[data-v="5"] #v5-empMenu hr{height:1px;margin:4px 0;border:0;background:#EAECF0}
@@ -2414,10 +2421,10 @@ body[data-v="5"] #v5-drawer .editor__body{flex:1;min-width:0;display:grid;grid-t
 /* Figma 737:23140: 4px between steps, 8 × 12 padding, the current one on white */
 /* the body's 24px top padding sets the columns down; the steps and the summary stick at top:0, which already keeps
    them inside that padding (a sticky offset is measured from inside the scrolling body's padding, so 24px here would double it) */
-body[data-v="5"] .editor__nav{position:sticky;top:0;padding-top:0;display:flex;flex-direction:column;gap:0}
+body[data-v="5"] .editor__nav{position:sticky;top:0;padding-top:0;display:flex;flex-direction:column;gap:4px}
 /* the right column (aside.editor__aside): the summary and caution; each page places and pins it */
 body[data-v="5"] .editor__aside{min-width:0;align-self:start}
-body[data-v="5"] .v5step{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:0;border-radius:8px;
+body[data-v="5"] .v5step{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;padding:0 12px;border:0;border-radius:8px;
   background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.07px;color:#344054}
 body[data-v="5"] .v5lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] .v5step:hover{background:rgba(255,255,255,.6)}
@@ -2691,7 +2698,7 @@ body[data-v="5"] .v5rulesel .dmpick .txt{overflow:hidden;text-overflow:ellipsis;
 body[data-v="5"] .v5rulesel .dmpick .txt.phold{color:#667085}
 body[data-v="5"] .v5rulesel .dmpick.bad{border-color:#FDA29B}
 body[data-v="5"] .v5rulesel .menu{left:0;right:auto;min-width:100%;width:max-content;max-width:320px}
-body[data-v="5"] .v5rulesel .menu-list{max-height:260px;overflow-y:auto}
+body[data-v="5"] .v5rulesel .menu-list{display:flex;flex-direction:column;gap:4px;max-height:256px;overflow-y:auto}
 body[data-v="5"] .v5rulechk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;color:#101828}
 body[data-v="5"] .v5rulechk:hover{background:#F9FAFB}
 body[data-v="5"] .v5rulechk input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
@@ -3475,9 +3482,10 @@ body[data-v="5"] .v5polkebab > button{display:grid;place-items:center;width:32px
 body[data-v="5"] .v5polkebab > button:hover,body[data-v="5"] .v5polkebab > button[aria-expanded="true"]{background:var(--sunken);color:#101828}
 /* ⋯ menus (LMS Figma 1076:16479): white, 8px corners, 8px above and below; each item a 20px icon and 14px medium text
    in an 8px-padded pill, 2px/8px around it */
-body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:6;min-width:160px;padding:8px 0;border:1px solid #EAECF0;border-radius:8px;
-  background:#fff;box-shadow:0 20px 24px -4px rgba(16,24,40,.08),0 8px 8px -4px rgba(16,24,40,.03)}
-body[data-v="5"] .v5polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:2px 8px;padding:8px;border:0;border-radius:8px;
+body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:4px;border:1px solid #EAECF0;border-radius:8px;
+  background:#fff;box-shadow: 0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
+body[data-v="5"] .v5polmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
+body[data-v="5"] .v5polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:8px;
   background:none;cursor:pointer;font-size:14px;font-weight:500;line-height:normal;color:#101828;text-align:left;white-space:nowrap}
 body[data-v="5"] .v5polmenu [role="menuitem"] img{display:block;flex:none}
 body[data-v="5"] .v5polmenu [role="menuitem"]:hover,body[data-v="5"] .v5polmenu [role="menuitem"]:focus-visible{background:#F9FAFB;outline:none}
@@ -3677,16 +3685,16 @@ body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):is(:d
 body[data-v="5"] #v5-drawer .combo > .menu:not(.mdmenu){top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:45;
   min-width:100%;width:max-content;max-width:min(400px,calc(100vw - 32px));padding:0;overflow:hidden;
   border:1px solid #EAECF0;border-radius:8px;background:#fff;box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:0;padding:4px;
-  max-height:260px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list:has(.od){max-height:400px}
+body[data-v="5"] #v5-drawer .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:4px;padding:4px;
+  max-height:256px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
+body[data-v="5"] #v5-drawer .combo > .menu > .menu-list:has(.od){max-height:396px}
 /* a 6px thumb, 2px in from the right edge */
 body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar{width:10px}
 body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar-thumb{background:#D0D5DD;border:2px solid transparent;border-radius:5px;background-clip:padding-box;min-height:24px}
 body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar-thumb:hover{background-color:#98A2B3}
 body[data-v="5"] #v5-drawer .combo .menu-item{display:flex;flex:none;width:100%;padding:0;border:0;border-radius:8px;background:none;outline:none;cursor:pointer}
 body[data-v="5"] #v5-drawer .combo .menu-item .label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;
-  min-height:36px;padding:8px 12px;border-radius:8px;background:none;text-align:left;
+  min-height:32px;padding:6px 12px;border-radius:8px;background:none;text-align:left;
   font-size:14px;line-height:20px;font-weight:500;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body[data-v="5"] #v5-drawer .combo .menu-item .label > *{grid-column:1;min-width:0}
 body[data-v="5"] #v5-drawer .combo .menu-item .label b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
@@ -3737,7 +3745,7 @@ body[data-v="5"] #v5-drawer .mscombo .msclear{position:absolute;right:10px;top:5
   width:20px;height:20px;padding:0;border:0;border-radius:4px;background:none;color:#667085;cursor:pointer}
 body[data-v="5"] #v5-drawer .mscombo .msclear[hidden],
 body[data-v="5"] #v5-drawer .mscombo .menu-item[hidden]{display:none}
-body[data-v="5"] #v5-drawer .v5rulechk{display:flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border-radius:8px;cursor:pointer;
+body[data-v="5"] #v5-drawer .v5rulechk{display:flex;align-items:center;gap:8px;min-height:32px;padding:6px 12px;border-radius:8px;cursor:pointer;
   font-size:14px;line-height:20px;font-weight:500;color:#101828;white-space:nowrap}
 body[data-v="5"] #v5-drawer .v5rulechk:hover{background:#F9FAFB}
 body[data-v="5"] #v5-drawer .v5rulechk input{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:20px;height:20px;margin:0;
