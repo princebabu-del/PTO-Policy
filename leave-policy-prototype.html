@@ -205,7 +205,7 @@ select.sel.wide{width:100%}
 .fieldmeta[hidden]{display:none}
 .pickfield{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;
   background:var(--field);color:var(--ink);font-size:13.5px;font-family:inherit;text-align:left;cursor:pointer}
-.pickfield:hover{border-color:var(--blue)}
+.pickfield:not(:focus):not([aria-expanded="true"]):hover{border-color:var(--blue)}
 .pickfield .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pickfield .chev{flex:none;color:var(--muted)}
 .callout{background:var(--blue-soft);border-radius:6px;padding:11px 13px;font-size:14px;font-weight:500;color:var(--ink-2);line-height:1.5}
@@ -642,7 +642,7 @@ body[data-v="2"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
 body[data-v="2"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
-body[data-v="2"] .empsearch:hover{border-color:#344054}
+body[data-v="2"] .empsearch:not(:focus-within):hover{border-color:#344054}
 body[data-v="2"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="2"] .empsearch > img{flex:none;display:block}
 body[data-v="2"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
@@ -1137,7 +1137,7 @@ body[data-v="4"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
 body[data-v="4"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
-body[data-v="4"] .empsearch:hover{border-color:#344054}
+body[data-v="4"] .empsearch:not(:focus-within):hover{border-color:#344054}
 body[data-v="4"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="4"] .empsearch > img{flex:none;display:block}
 body[data-v="4"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
@@ -1908,7 +1908,7 @@ body[data-v="5"] .emptools{display:flex;align-items:center;gap:12px;min-width:0}
 /* Figma 702:18977 — Gray/300 border at rest, Gray/700 on hover, blue with a 4px ring on focus */
 body[data-v="5"] .empsearch{display:flex;align-items:center;gap:12px;width:240px;min-width:0;height:40px;padding:0 12px;background:#fff;
   border:1px solid #D0D5DD;border-radius:8px;cursor:text}
-body[data-v="5"] .empsearch:hover{border-color:#344054}
+body[data-v="5"] .empsearch:not(:focus-within):hover{border-color:#344054}
 body[data-v="5"] .empsearch:focus-within{border-color:#2970FF;box-shadow:0 0 0 4px rgba(0,134,201,.1)}
 body[data-v="5"] .empsearch > img{flex:none;display:block}
 body[data-v="5"] .empsearch input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;
@@ -2513,17 +2513,17 @@ body[data-v="5"] .v5fields .dmpick[aria-expanded="true"]{background:var(--field)
 body[data-v="5"] .v5fields .dmpick:disabled{background:#F9FAFB;color:#667085}
 /* every field: hover only darkens the border; focused or open, the blue border and focus ring
    (a picker button takes the ring only while open or keyboard-focused, so it does not linger after a click) */
-body[data-v="5"] .v5inp:not(:disabled):not(.bad):hover,
-body[data-v="5"] input.text:not(:disabled):not(.bad):hover,
-body[data-v="5"] input.num:not(:disabled):not(.bad):hover,
-body[data-v="5"] input.datetext:not(:disabled):not(.bad):hover,
-body[data-v="5"] select.sel:not(:disabled):not(.bad):hover,
-body[data-v="5"] .pickfield:not(:disabled):not(.bad):hover,
-body[data-v="5"] .v5fields .dmpick:not(:disabled):not(.bad):hover,
-body[data-v="5"] .prdate input:not([readonly]):not(:disabled):not(.bad):hover,
-body[data-v="5"] .menu-search:hover,
-body[data-v="5"] .emsearch:hover,
-body[data-v="5"] .empsearch:hover{border-color:#98A2B3}
+body[data-v="5"] .v5inp:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] input.text:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] input.num:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] input.datetext:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] select.sel:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] .pickfield:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] .v5fields .dmpick:not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] .prdate input:not([readonly]):not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover,
+body[data-v="5"] .menu-search:not(:focus-within):hover,
+body[data-v="5"] .emsearch:not(:focus-within):hover,
+body[data-v="5"] .empsearch:not(:focus-within):hover{border-color:#98A2B3}
 body[data-v="5"] .v5inp:not(:disabled):not(.bad):focus,
 body[data-v="5"] input.text:not(:disabled):not(.bad):focus,
 body[data-v="5"] input.num:not(:disabled):not(.bad):focus,
@@ -2615,8 +2615,8 @@ body[data-v="5"] .v5tiertable .v5tiernote{margin:0;padding:16px;font-size:14px;l
 /* fields inside a table (the tier tables, the payout's overrides) are the small size: 36px tall, 14px text */
 body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) :is(.v5tiertable,#v5-vacOvr) :is(input.num,input.text,select.sel,.pickfield,.combo-btn,.dmpick){
   height:36px;min-height:36px;padding-top:0;padding-bottom:0;font-size:14px;line-height:20px}
-/* a dropdown's chosen option sits on gray, in the usual ink, not blue */
-body[data-v="5"] .menu-item[aria-selected="true"] .label{background:#F2F4F7;color:#101828}
+/* a dropdown's chosen option sits on light blue, in the usual ink */
+body[data-v="5"] .menu-item[aria-selected="true"] .label{background:#EFF4FF;color:#101828}
 /* the tenure menu's footer: Add Tenure, under a rule, opens the tenure configuration */
 /* a dropdown's own action (Add Category, Add Tenure): 4px in, as the options are; a tertiary gray sm button,
    its icon and label lined up with the options' text */
@@ -3664,7 +3664,7 @@ body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick)[aria-
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick) > .chev{display:none}
 body[data-v="5"] #v5-drawer .mdcombo > .pickfield > .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;color:#667085}
-body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):hover{border-color:#98A2B3}
+body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover{border-color:#98A2B3}
 /* focused or open: the blue border and the 4px ring, as on the text fields */
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):is(:focus,[aria-expanded="true"]){outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):focus-visible{outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
@@ -3698,7 +3698,7 @@ body[data-v="5"] #v5-drawer .combo .menu-item .label .od{display:block;margin-to
   font-size:14px;line-height:20px;font-weight:400;color:#667085}
 body[data-v="5"] #v5-drawer .combo .menu-item:is(:hover,.on) .label{background:#F9FAFB}
 body[data-v="5"] #v5-drawer .combo .menu-item:focus-visible .label{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
-body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label{background:#F2F4F7;color:#101828}
+body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label{background:#EFF4FF;color:#101828}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label::after{content:"";grid-column:2;grid-row:1;width:16px;height:16px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath fill='%232970FF' d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") no-repeat center}
 /* with a description under it, the check (or checkbox) is centred on both lines */
@@ -3897,7 +3897,7 @@ body[data-v="5"] #v5-drawer #v5-panels .prnote .prnotex:focus-visible{outline:2p
    hover #98A2B3; focused or open #2970FF with a 4px ring (however focus arrived); error #DC2626 with a red ring;
    disabled #F9FAFB, #667085 (tertiary) text and one #D0D5DD chevron. Search bars keep their own rules. */
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])){background-color:#fff;border:1px solid #D0D5DD;border-radius:8px;color:#101828;box-shadow:none}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):not(:disabled):not(.bad):not([aria-invalid="true"]):hover{border-color:#98A2B3}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):not(:disabled):not(.bad):not([aria-invalid="true"]):not(:focus):not([aria-expanded="true"]):hover{border-color:#98A2B3}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):not(:disabled):is(:focus,[aria-expanded="true"]){outline:none;border-color:#2970FF;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):is(.bad,[aria-invalid="true"]){border-color:#DC2626}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):is(.bad,[aria-invalid="true"]):not(:disabled):is(:focus,[aria-expanded="true"]){border-color:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.16)}
