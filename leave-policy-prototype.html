@@ -2191,7 +2191,6 @@ body[data-v="5"] #v5-panels .prview i.ph{font-size:20px;line-height:1}
 body[data-v="5"] #v5-panels .prview .hide,
 body[data-v="5"] #v5-panels .prview[aria-expanded="true"] .show{display:none}
 body[data-v="5"] #v5-panels .prview[aria-expanded="true"] .hide{display:block}
-body[data-v="5"] #v5-panels .prview[aria-expanded="true"]{color:#667085}
 body[data-v="5"] #v5-panels .prview:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 body[data-v="5"] #v5-panels .prview{position:relative}
 body[data-v="5"] .prmodal{width:100%;padding:20px;border:1px solid #EAECF0;border-radius:8px;background:#fff}
@@ -3787,7 +3786,7 @@ body[data-v="5"] #v5-drawer .msbtn .msmore[hidden]{display:none}
    class names; this block gives each one its variant. */
 /* the shared box is written at low weight (:where), so every variant below overrides it */
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :where(
-  .v5create,.emft .btn,.v5catdlgft button,.v5add,.v5file .v5fileremove,.v5upgo,.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd){
+  .v5create,.emft .btn,.v5catdlgft button,.v5add,.v5file .v5fileremove,.v5upgo,.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview){
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:8px;
   background:transparent;box-shadow:none;opacity:1;cursor:pointer;white-space:nowrap;text-decoration:none;
   font-family:inherit;font-weight:600;line-height:normal;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s}
@@ -3796,13 +3795,13 @@ body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer
   height:40px;padding:0 16px;font-size:14px}
 body[data-v="5"] :is(#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer) .v5catdlgft button{height:40px;padding:0 16px;font-size:14px}
 /* sm 32px; 12px sides with an icon + label */
-body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.emft .btn,.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd){
+body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.emft .btn,.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd,.prview){
   height:32px;padding:0 14px;font-size:14px}
-body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd):has(> img,> svg,> .ph){padding:0 12px}
-body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5create,.emft .btn,.v5catdlgft button,.v5add,.v5file .v5fileremove,.v5upgo,.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd) > :is(img,svg){display:block;flex:none;width:20px;height:20px}
-body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5add,.addbtn,.v5exit) > .ph{font-size:20px}
+body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5file .v5fileremove,.v5catact,.addbtn,.v5ruleadd,.prview):has(> img,> svg,> .ph){padding:0 12px}
+body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5create,.emft .btn,.v5catdlgft button,.v5add,.v5file .v5fileremove,.v5upgo,.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview) > :is(img,svg){display:block;flex:none;width:20px;height:20px}
+body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(.v5add,.addbtn,.v5exit,.prview) > .ph{font-size:20px}
 /* a tertiary action in content keeps its icon on the content's edge; the hover fill reaches past it */
-body[data-v="5"] #v5-drawer :is(.addbtn,.v5ruleadd){margin-left:-12px}
+body[data-v="5"] #v5-drawer :is(.addbtn,.v5ruleadd,.prview){margin-left:-12px}
 /* a button row: 12px apart */
 body[data-v="5"] :is(#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upLeaveScrim,#v5-viewScrim) :is(.emft,.v5catdlgft){gap:12px}
 
@@ -3840,24 +3839,21 @@ body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit{height:auto;pa
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled){background:none;color:#101828}
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled) > span{text-decoration:underline;text-underline-offset:2px}
 /* tertiary blue (Build with AI keeps its gradient label) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd){color:#2970FF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd):hover:not(:disabled){background:#EFF4FF;color:#155EEF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd)[aria-expanded="true"]{background:#EFF4FF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd):disabled{color:#D0D5DD;cursor:not-allowed}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview){color:#2970FF}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):hover:not(:disabled){background:#EFF4FF;color:#155EEF}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview)[aria-expanded="true"]{background:#EFF4FF}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):disabled{color:#D0D5DD;cursor:not-allowed}
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:disabled{color:#98A2B3;cursor:not-allowed}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 
-/* link blue: no box (Watch tutorial, View Proration Forecasting) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview){height:auto;padding:0;border:0;border-radius:4px;background:none;
+/* link blue: no box (Watch tutorial) */
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial){height:auto;padding:0;border:0;border-radius:4px;background:none;
   font-size:14px;font-weight:600;line-height:20px;color:#2970FF;text-decoration:none;cursor:pointer}
 /* only the label underlines on hover, never the icon: the words are the button's span. Disabled, it doesn't react;
    open, it is tertiary text and turns secondary on hover (it still underlines, as it can still be clicked) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):hover:not(:disabled,[aria-disabled="true"],[aria-expanded="true"]){color:#155EEF;text-decoration:none}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):hover:not(:disabled,[aria-disabled="true"]) > span{text-decoration:underline;text-underline-offset:2px}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial,#v5-panels .prview):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
-body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]{color:#667085}
-/* open (Hide Proration Forecasting): hovering keeps it gray, its text in secondary rather than turning blue */
-body[data-v="5"] #v5-drawer #v5-panels .prview[aria-expanded="true"]:hover{color:#344054}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial):hover:not(:disabled,[aria-disabled="true"],[aria-expanded="true"]){color:#155EEF;text-decoration:none}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial):hover:not(:disabled,[aria-disabled="true"]) > span{text-decoration:underline;text-underline-offset:2px}
+body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 /* no annual amount yet: greyed out, its tooltip says why */
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"],
 body[data-v="5"] #v5-drawer #v5-panels .prview[aria-disabled="true"]:hover{color:#98A2B3;text-decoration:none;cursor:not-allowed}
