@@ -2490,8 +2490,8 @@ body[data-v="5"] #v5-panels .section > .addwrap{padding-top:16px;border-top:1px 
 body[data-v="5"] #v5-panels .addwrap .addmenu.up{top:auto;bottom:calc(100% + 2px)}
 @media (max-width:560px){body[data-v="5"] #v5-panels .section{padding:20px}}
 /* tier tabs, when the policy has tenure: V1's chips, one per tier, under Policy Details */
-body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:8px;border:0;background:none;overflow:visible}
-body[data-v="5"] .editor__main > .tabs .tierslabel{font-size:14px;font-weight:600;color:#344054;white-space:nowrap;margin-right:4px}
+body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;overflow:visible}
+body[data-v="5"] .editor__main > .tabs .tierslabel{font-size:14px;font-weight:400;color:#667085;white-space:nowrap;margin-right:4px}
 body[data-v="5"] .editor__main > .tabs .tab{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
   background:#fff;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#344054}
 body[data-v="5"] .editor__main > .tabs .tab:hover{background:#F9FAFB;color:#101828}
@@ -2601,6 +2601,8 @@ body[data-v="5"] .v5tiertable .v5tcell{display:flex;align-items:center;gap:8px;w
 body[data-v="5"] .v5tiertable .v5tat{display:contents}
 body[data-v="5"] .v5tiertable .v5tcell:has(> .v5tat:not([hidden])){flex-wrap:wrap;row-gap:8px;padding:6px 0}
 body[data-v="5"] .v5tiertable .v5tat[hidden]{display:none}
+/* a setting that doesn't apply to a tier (an unlimited one, or the other earning method) */
+body[data-v="5"] .v5tiertable .v5tcell.v5off{opacity:.45}
 /* a cell with just one field fills the cell, inside its 4px sides */
 body[data-v="5"] .v5tiertable .v5tcell > :only-child{flex:1 1 auto;width:100%;min-width:0;max-width:none}
 /* the setting column is 200px in every tier table (a longer name wraps inside it); the tiers share the rest */
@@ -2742,6 +2744,7 @@ body[data-v="5"] .v5tablebox .emptable th,body[data-v="5"] .v5tablebox .emptable
   font-size:14px;font-weight:500;line-height:normal;vertical-align:middle}
 /* the box draws the top edge, so the header row has no top border of its own */
 body[data-v="5"] .v5tablebox .emptable th{background:#F9FAFB;color:#667085;border-top:0;border-bottom:1px solid #EAECF0;text-transform:none;letter-spacing:0}
+body[data-v="5"] .v5tablebox .emptable td{height:56px}
 body[data-v="5"] .v5tablebox .emptable th:not(:last-child){border-right:1px solid #EAECF0}
 body[data-v="5"] .v5tablebox .emptable td,body[data-v="5"] .v5tablebox .emptable td.nm,body[data-v="5"] .v5tablebox .emptable td.num{color:#344054}
 body[data-v="5"] .v5tablebox .emptable tbody tr:hover td{background:#F9FAFB}
@@ -2750,6 +2753,7 @@ body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .empt
    Name 40%, the actions 52px, the columns between them share the rest */
 body[data-v="5"] .v5tablebox .emptable{table-layout:fixed}
 body[data-v="5"] .v5tablebox .emptable th:first-child{width:40%}
+body[data-v="5"] .v5tablebox .emptable[aria-labelledby="v5-assignedLbl"] th:nth-child(2),body[data-v="5"] .v5tablebox .emptable[aria-labelledby="v5-assignedLbl"] th:nth-child(3){width:200px}
 body[data-v="5"] .v5tablebox .emptable .empmore{display:grid;place-items:center;width:32px;height:32px;padding:8px;border-radius:8px}
 body[data-v="5"] .v5tablebox .emptable .empmore img{display:block}
 body[data-v="5"] .v5tablebox .emptable .empmore:hover,body[data-v="5"] .v5tablebox .emptable .empmore[aria-expanded="true"]{background:var(--sunken)}
@@ -3125,7 +3129,7 @@ body[data-v="5"] #v5-vacDrawer .notebanner[hidden]{display:none}
 /* Overrides and Applies: the settings table */
 body[data-v="5"] #v5-vacOvr .v5polrow{grid-template-columns:minmax(0,1fr) 128px 160px 52px}
 body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) > *{display:flex;align-items:center;padding:0 8px}
-body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd){height:auto;padding:6px 0}
+body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd){height:auto;min-height:56px;padding:10px 0}
 body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) .v5inp,body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) select.sel{height:36px;font-size:14px}
 body[data-v="5"] #v5-vacOvr .v5polrow.hd > :nth-child(3){text-align:left}
 /* Add Category: the Add Tenure drawer's frame; inside its cards, each setting's label left and its answer right */
@@ -3442,8 +3446,8 @@ body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 200
 body[data-v="5"] .v5grpinner .v5polna{color:#98A2B3}
 @media (max-width:900px){body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 160px 96px 96px}}
 /* under an open category's policies: its Add Leave Policy, the plus lined up with the table's edge */
-body[data-v="5"] .v5grpbody > .v5grpadd{padding:4px 0 12px}
-body[data-v="5"] .v5grpbody > .v5grpadd .v5catact{margin-left:-12px}
+body[data-v="5"] .v5grpbody > .v5grpadd{padding:12px 0}
+body[data-v="5"] .v5grpbody > .v5grpadd .v5catact{margin:0}
 /* Enable / Disable in a policy's ⋯ menu: icon-font glyphs at the menu's 20px */
 body[data-v="5"] .v5polmenu [role="menuitem"] .ph{flex:none;width:20px;font-size:20px;color:#344054;text-align:center}
 /* Figma 749:31687 — the settings table, shared by Tenure and each category's policies: 12px corners, 44px rows,
@@ -3457,6 +3461,9 @@ body[data-v="5"] .v5polrow,body[data-v="5"] .v5tenrow{display:grid;align-items:s
 body[data-v="5"] .v5polrow > *,body[data-v="5"] .v5tenrow > *{display:block;min-width:0;padding:0 16px;line-height:43px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] .v5polrow.hd > *,body[data-v="5"] .v5tenrow.hd > *{line-height:44px}
+/* body rows are 56px tall (headers stay 44px) */
+body[data-v="5"] .v5polrow:not(.hd),body[data-v="5"] .v5tenrow:not(.hd){height:56px}
+body[data-v="5"] .v5polrow:not(.hd) > *,body[data-v="5"] .v5tenrow:not(.hd) > *{line-height:55px}
 /* the action column fits its 32px buttons with 8px either side — 52px for one, 96px for two —
    set per table, as every row is its own grid, so the header cell matches the cells below */
 body[data-v="5"] .v5polrow.hd > :last-child,body[data-v="5"] .v5tenrow.hd > :last-child{padding:0 8px}
@@ -3487,7 +3494,7 @@ body[data-v="5"] .v5polkebab > button{display:grid;place-items:center;width:32px
 body[data-v="5"] .v5polkebab > button:hover,body[data-v="5"] .v5polkebab > button[aria-expanded="true"]{background:var(--sunken);color:#101828}
 /* ⋯ menus (LMS Figma 1076:16479): white, 8px corners, 8px above and below; each item a 20px icon and 14px medium text
    in an 8px-padded pill, 2px/8px around it */
-body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:160px;padding:8px;border:1px solid #EAECF0;border-radius:8px;
+body[data-v="5"] .v5polmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:6;min-width:160px;padding:4px;border:1px solid #EAECF0;border-radius:8px;
   background:#fff;box-shadow: 0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
 body[data-v="5"] .v5polmenu:not([hidden]){display:flex;flex-direction:column;gap:4px}
 body[data-v="5"] .v5polmenu [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:8px;
@@ -3647,6 +3654,8 @@ body:not([data-v="5"]) .scsec[data-for="5"]{display:none}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M13.3333 4L6 11.3333L2.66667 8' stroke='%232970FF' stroke-width='1.33333' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
 .scopt.sccheck::before{content:"";flex:none;box-sizing:border-box;width:16px;height:16px;border:1px solid #D0D5DD;border-radius:4px;background:#fff}
 .scsec.off .scopt{opacity:.5;cursor:not-allowed}
+.scopt:disabled{opacity:.45;cursor:not-allowed}
+.scopt:disabled:hover{background:none}
 /* an on/off option: a square box, ticked when on */
 .scopt.sccheck[aria-checked="true"]::before{border:0;background:#2970FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M10 3L4.5 8.5L2 6' stroke='white' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center no-repeat}
 .scsec.off .scopt:hover{background:none}
@@ -4032,6 +4041,22 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   </div>
   <div class="scfoot"><button type="button" class="screset">Reset demo</button></div>
 </div>
+<script>
+/* The scenarios are locked to V1 · White · Full page, Tenure open (Tabs or Table), Probation and Who is eligible? off, so nobody sees another variation:
+   saved choices are dropped before the scenarios read them, and once the page is up every option that isn't selected is disabled */
+(function(){
+  "use strict";
+  try{ ['lp-version6','lp-v5look','lp-v5prob','lp-v5elig','lp-v5vacview'].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('#scPanel .scopt').forEach(function(b){
+      /* Tenure (Tabs or Table) is open */
+      if(b.closest('#v5-tenMode')) return;
+      if(b.getAttribute('aria-checked')==='true'&&b.getAttribute('role')==='radio') return;
+      b.disabled=true; b.setAttribute('aria-disabled','true'); b.title='Locked';
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -5194,7 +5219,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           </div>
         <div class="v5tablebox">
           <table class="emptable" aria-labelledby="v5-assignedLbl">
-            <thead><tr><th scope="col">Name</th><th scope="col">Accrual Date</th><th scope="col" class="num">Balance (hrs)</th><th scope="col" class="act"><span class="sr">More options</span></th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Effective From</th><th scope="col" class="num">Balance (hrs)</th><th scope="col" class="act"><span class="sr">More options</span></th></tr></thead>
             <tbody id="v5-empRows"></tbody>
           </table>
           <div class="dmempty" id="v5-empEmpty" hidden>
@@ -6522,7 +6547,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var KEY={'1':'5','2':'4','3':'2','4':'1'}, keys=['1','2','4','5'];
   var saved=null; try{saved=localStorage.getItem('lp-version6');}catch(e){}
   var hash=KEY[(location.hash||'').replace('#v','')];
-  var start=hash||(keys.indexOf(saved)>=0?saved:'5');
+  var start='5';
   apply(start,false);
 })();
 </script>
@@ -13176,6 +13201,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     src.querySelectorAll('[data-f]').forEach(function(el){
       var f=el.getAttribute('data-f'), to;
       if(only&&only.indexOf(f)<0) return;
+      /* Tenure › Table: each tier has its own limit and earning method */
+      if((f==='earn'||f==='limited')&&window.__tierOwn5&&window.__tierOwn5()) return;
       if(el.type==='radio'){
         to=dst.querySelector('[data-f="'+f+'"][value="'+el.value+'"]');
         if(to) to.checked=el.checked;
@@ -13210,8 +13237,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   var footMsg=document.getElementById('v5-footMsg');
   function select(id){
-    if(!edited[id]) copyTier(panelOf('t1'),panelOf(id));
-    else if(id!=='t1') copyTier(panelOf('t1'),panelOf(id),SHARED);
+    /* the tier whose answers the others follow: the first, or in Tenure › Table the first that is limited */
+    var srcId=window.__srcTier5?window.__srcTier5():'t1';
+    if(id!==srcId){
+      if(!edited[id]) copyTier(panelOf(srcId),panelOf(id));
+      else copyTier(panelOf(srcId),panelOf(id),SHARED);
+    }
     active=id;
     TIERS.forEach(function(t){
       document.getElementById('v5-tab-'+t.id).setAttribute('aria-selected',t.id===id?'true':'false');
@@ -13423,7 +13454,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   window.__editor5={
     /* what the policies table shows of a policy: its limit, how it's earned, its unit and when it renews */
     facts:function(){
-      var p=panelOf('t1');
+      var p=panelOf(window.__srcTier5?window.__srcTier5():'t1');
       return {limited:isOn(p,'limited')?'1':'0',earn:get(p,'earn'),unit:get(p,'unit'),
         reset:get(p,'reset'),resetMonth:get(p,'resetMonth'),resetDay:get(p,'resetDay')};
     },
@@ -13475,9 +13506,11 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* Accruals › How much leave can users take?: Unlimited, or an earning method (which makes it limited).
      One answer for every tier, stored in each tier's hidden limit row; Unlimited is shown checked while it is "0" */
   function limitedShow(){
-    var on=get(panelOf('t1'),'limited')==='1';
+    var on=get(panelOf('t1'),'limited')==='1', own=window.__tierOwn5&&window.__tierOwn5();
     TIERS.forEach(function(t){
       var u=panelOf(t.id).querySelector('[data-unlimited]'); if(!u) return;
+      /* Tenure › Table: each tier has its own limit */
+      if(own) on=get(panelOf(t.id),'limited')==='1';
       if(!on) u.checked=true; else if(u.checked) u.checked=false;
     });
   }
@@ -13491,6 +13524,18 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   }
   document.getElementById('v5-panels').addEventListener('change',function(e){
     var t=e.target; if(!t.checked) return;
+    var own=window.__tierOwn5&&window.__tierOwn5(), pn=t.closest('[data-tier]');
+    if(own&&pn){
+      /* Tenure › Table: the answer is this tier's alone */
+      if(window.__markTier5) window.__markTier5(pn.dataset.tier);
+      var isU=t.hasAttribute('data-unlimited');
+      if(isU||(t.getAttribute('data-f')==='earn'&&get(pn,'limited')!=='1')){
+        var r=pn.querySelector('[data-f="limited"][value="'+(isU?'0':'1')+'"]');
+        if(r){ r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
+        limitedShow();
+      }
+      return;
+    }
     if(t.hasAttribute('data-unlimited')) setLimited('0');
     else if(t.getAttribute('data-f')==='earn'&&get(panelOf('t1'),'limited')!=='1') setLimited('1');
   });
@@ -14759,22 +14804,44 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     if(e.type==='radio'){ var c=panel.querySelector('[data-f="'+f+'"]:checked'); return c?c.value:''; }
     return e.value;
   }
-  /* a field the first tier is showing right now */
-  function shown(f){ var e=el(P('t1'),f); return !!e&&!e.closest('[hidden],.unlhide'); }
+  /* a field the given tier's form is showing right now */
+  function shownIn(p,f){
+    var e=el(p,f); if(!e) return false;
+    for(var n=e;n&&n!==p;n=n.parentNode){ if(n.hidden||(n.classList&&n.classList.contains('unlhide'))) return false; }
+    return true;
+  }
   function words(u){ return u==='days'?'days':'hours'; }
 
-  /* the columns: the first tier's answers decide which settings are in use */
+  /* each tier is Unlimited, Based on hours worked or Fixed amount per year */
+  var TYPES=[['','Select'],['unlimited','Unlimited'],['worked','Based on hours worked'],['fixed','Fixed amount per year']];
+  function limitedOn(p){ return val(p,'limited')==='1'; }
+  function typeOf(id){ var p=P(id); return limitedOn(p)?(val(p,'earn')||''):'unlimited'; }
+  /* the tier whose form is on the page, and whose answers the others follow: the first with a method chosen,
+     else the first that is limited, else the first */
+  function ref(){
+    var l=tiers(), k, w;
+    for(k=0;k<l.length;k++){ w=typeOf(l[k].id); if(w==='worked'||w==='fixed') return l[k].id; }
+    for(k=0;k<l.length;k++) if(limitedOn(P(l[k].id))) return l[k].id;
+    return 't1';
+  }
+  /* a tier the admin has not set follows the reference tier's type */
+  var typeSet={};
+  function fixUnl(){
+    tiers().forEach(function(t){ var p=P(t.id), u=p.querySelector('[data-unlimited]'); if(u&&!limitedOn(p)) u.checked=true; });
+  }
+
+  /* the rows: the type of leave of each tier, then the settings the reference tier's form has switched on */
   function cols(){
-    var t1=P('t1'), u=val(t1,'unit')||'hours', w=words(u), c=[];
-    /* sub: said once under the setting's name, so each tier's cell is just the amount and its unit */
-    /* the accrual amount is named by its earning method; with hours worked, a tier's amount is how many it takes to earn one */
+    var r=P(ref()), u=val(r,'unit')||'hours', w=words(u), c=[];
+    function shown(f){ return shownIn(r,f); }
+    c.push({f:'earnType',h:'How much leave can users take?',type:true});
     if(shown('every')) c.push({f:'every',h:'Based on hours worked',one:'1 '+(u==='days'?'day':'hour')+' per',post:w+' worked'});
     if(shown('fixedAmount')) c.push({f:'fixedAmount',h:'Fixed amount per year',post:w});
     if(shown('freq')) c.push({f:'freq',h:'Accrual cycle',opts:CYCLE,at:[{f:'onceAt',opts:ONCE,pre:'at the',when:'once'},{f:'addAt',opts:ADDAT,pre:'at',when:'spread'}]});
     if(shown('minWorked')) c.push({f:'minWorked',h:'Minimum hours worked',post:'hours'});
     if(shown('minBal')) c.push({f:'minBal',h:'Minimum balance',post:w});
     if(shown('maxBal')) c.push({f:'maxBal',h:'Maximum accrual',post:w});
-    if(shown('eolCarryMax')){ var cu=val(t1,'eolCarryMaxUnit'); c.push({f:'eolCarryMax',h:'Carryover amount',post:cu==='pct'?'%':words(cu||u)}); }
+    if(shown('eolCarryMax')){ var cu=val(r,'eolCarryMaxUnit'); c.push({f:'eolCarryMax',h:'Carryover amount',post:cu==='pct'?'%':words(cu||u)}); }
     if(shown('usage')) c.push({f:'usage',h:'Annual usage cap',sub:'Per year',post:w});
     if(shown('minReq')) c.push({f:'minReq',h:'Minimum request',sub:'Per request',post:w});
     if(shown('reqStep')) c.push({f:'reqStep',h:'Request increments',post:w});
@@ -14791,35 +14858,54 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   }
   function setCycle(panel,v){ setPick(panel,'freq',v,FREQ); }
 
-  /* every tier after the first takes the first tier's answers, keeping its own amounts */
+  /* every other tier takes the reference tier's answers, keeping its own amounts (and its own type, once it has been set) */
   var busy=false;
   function mirror(){
-    var o=window.__editor5.snap('t1');
-    tiers().slice(1).forEach(function(t){
+    var rid=ref(), o=window.__editor5.snap(rid);
+    tiers().forEach(function(t){
+      if(t.id===rid) return;
       var own=window.__editor5.snap(t.id), x=JSON.parse(JSON.stringify(o));
-      /* a tier's own amount starts as the first tier's, so no tier is left blank */
+      /* a tier's own amount starts as the reference tier's, so no tier is left blank */
       OWN.forEach(function(f){ var k=f+'#1'; if(k in own.f&&own.f[k]!=='') x.f[k]=own.f[k]; });
+      if(typeSet[t.id]) ['limited=0#1','limited=1#1','earn=worked#1','earn=fixed#1'].forEach(function(k){ if(k in own.f) x.f[k]=own.f[k]; });
       /* its accrual cycle's face and menu stay its own too */
       if(own.c['freq#1']&&own.f['freq#1']!=='') x.c['freq#1']=own.c['freq#1'];
       ['onceAt#1','addAt#1'].forEach(function(k){ if(own.c[k]&&own.f[k]) x.c[k]=own.c[k]; });
       window.__editor5.restore(t.id,x);
     });
+    fixUnl();
+  }
+  /* the answers that are one for the policy are the reference tier's to change; the other tiers' are read-only */
+  var SH='[data-f="unit"],[data-f="earn"],select.unitsel,.pickcombo[data-pick="reset"] .combo-btn,.mdcombo[data-md="resetMonth"] .mdbtn';
+  function applyShared(){
+    var tb=on()&&tiered(), r=tb?ref():'t1';
+    document.querySelectorAll('#v5-panels > [role="tabpanel"]').forEach(function(p){
+      var lock=p.dataset.tier!==r;
+      p.querySelectorAll(SH).forEach(function(e){ e.disabled=lock; });
+    });
+  }
+  window.__tierOwn5=function(){ return on()&&tiered(); };
+  window.__markTier5=function(id){ typeSet[id]=true; };
+  window.__srcTier5=function(){ return on()&&tiered()?ref():'t1'; };
+  function showRef(){
+    var r=ref(), open=document.querySelector('#v5-panels > [role="tabpanel"]:not([hidden])');
+    if(open&&open.dataset.tier!==r){ var b=document.getElementById('v5-tab-'+r); if(b) b.click(); }
   }
 
   var drawn='', card=document.getElementById('tenure');
   function paint(){
+    /* the Tenure section is always there: the first tier can be unlimited while the others are limited */
+    card.classList.remove('v5wait');
+    var tb=on()&&tiered();
+    body.classList.toggle('v5tiered',tb);
+    applyShared();
+    if(tb) showRef();
     var list=tiers(), c=cols();
-    /* the Tenure section waits for an accrual amount: until then there is nothing to vary by tier */
-    var t1=P('t1'), earn=val(t1,'earn'), amt=parseFloat(val(t1,earn==='worked'?'every':earn==='fixed'?'fixedAmount':''));
-    /* like the sections around it, once an amount has gone in it stays, even if the amount is cleared */
-    var seen=(earn==='worked'||earn==='fixed')&&t1.dataset.amtSeen==='1';
-    card.classList.toggle('v5wait',!(amt>0)&&!seen);
-    box.hidden=!on()||!tiered();
+    box.hidden=!tb;
     if(box.hidden){ drawn=''; return; }
     var key=list.map(function(t){ return t.id+t.label; }).join()+'|'+c.map(function(x){ return x.f+x.pre+x.post; }).join();
     if(key!==drawn){
       drawn=key;
-      if(!c.length){ box.innerHTML='<p class="v5tiernote">Choose how leave is earned in Accruals to set what changes for each tier.</p>'; return; }
       /* a column per tier, a row per setting */
       /* the settings column's header is left blank (named for screen readers only) */
       box.innerHTML='<table style="min-width:'+(200+240*list.length)+'px"><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+list.map(function(t){ return '<th scope="col">'+t.label+'</th>'; }).join('')+'</tr></thead><tbody>'+
@@ -14829,7 +14915,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
               return '<select class="sel" data-tier="'+t.id+'" data-tf="'+f+'" aria-label="'+label+', '+t.label+'">'+
                 opts.map(function(o){ return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join('')+'</select>';
             }
-            return '<td><div class="v5tcell">'+(x.opts
+            return '<td><div class="v5tcell">'+(x.type?sel('earnType',TYPES,x.h):x.opts
               ? sel(x.f,x.opts,x.h)+
                 /* when in the cycle: its own field, after "at the" (once a year) or "at" (every other cycle) */
                 (x.at||[]).map(function(a){
@@ -14846,8 +14932,23 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     /* the amounts are each tier's own fields; the one being typed in is left alone */
     box.querySelectorAll('[data-tf]').forEach(function(inp){
       if(inp===document.activeElement) return;
+      if(inp.dataset.tf==='earnType'){ inp.value=typeOf(inp.dataset.tier); return; }
       var e=el(P(inp.dataset.tier),inp.dataset.tf); inp.value=e?e.value:'';
       if(inp.dataset.tf==='onceAt'||inp.dataset.tf==='addAt') inp.value=inp.value||'start';
+    });
+    /* hours worked and a fixed amount can't be mixed (either can sit beside Unlimited), and an unlimited tier has no other settings */
+    var types={}; list.forEach(function(t){ types[t.id]=typeOf(t.id); });
+    box.querySelectorAll('select[data-tf="earnType"]').forEach(function(sl){
+      var others=list.filter(function(t){ return t.id!==sl.dataset.tier; }).map(function(t){ return types[t.id]; });
+      var hasW=others.indexOf('worked')>-1, hasF=others.indexOf('fixed')>-1;
+      [].forEach.call(sl.options,function(o){ o.disabled=o.value===''||(o.value==='fixed'&&hasW)||(o.value==='worked'&&hasF); });
+    });
+    box.querySelectorAll('.v5tcell').forEach(function(cell){
+      var ctl=cell.querySelector('[data-tf]'), f=ctl.dataset.tf; if(f==='earnType') return;
+      var ty=types[ctl.dataset.tier];
+      var ok=f==='every'?ty==='worked':(f==='fixedAmount'||f==='freq')?ty==='fixed':(ty==='worked'||ty==='fixed');
+      cell.classList.toggle('v5off',!ok);
+      cell.querySelectorAll('[data-tf]').forEach(function(c2){ c2.disabled=!ok; });
     });
     /* each tier shows the "when" that goes with its cycle */
     box.querySelectorAll('[data-at]').forEach(function(a){
@@ -14867,9 +14968,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   var render=window.__afterSync5;
   window.__afterSync5=function(panel){
     if(busy) return;
-    if(on()&&tiered()&&panel&&panel.dataset.tier==='t1'){ busy=true; try{ mirror(); }finally{ busy=false; } }
-    /* the summary describes the open tier (in Table, the first), whichever tier changed */
-    render(on()&&tiered()?P('t1'):(document.querySelector('#v5-panels > [role="tabpanel"]:not([hidden])')||panel)); paint(); tierLines();
+    if(on()&&tiered()&&panel&&panel.dataset.tier===ref()){ busy=true; try{ mirror(); }finally{ busy=false; } }
+    /* the summary describes the open tier (in Table, the reference tier), whichever tier changed */
+    render(on()&&tiered()?P(ref()):(document.querySelector('#v5-panels > [role="tabpanel"]:not([hidden])')||panel)); paint(); tierLines();
   };
 
   /* typing an amount sets that tier's own field; the first tier's is also the one in Accruals */
@@ -14877,8 +14978,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     var inp=e.target.closest('input[data-tf]'); if(!inp) return;
     var e2=el(P(inp.dataset.tier),inp.dataset.tf); if(!e2) return;
     e2.value=inp.value;
-    if(inp.dataset.tier==='t1') e2.dispatchEvent(new Event('input',{bubbles:true}));
-    else window.__afterSync5(P('t1'));
+    if(inp.dataset.tier===ref()) e2.dispatchEvent(new Event('input',{bubbles:true}));
+    else window.__afterSync5(P(ref()));
   });
   /* the Setting column is pinned once the tiers overflow, and casts its shadow only while tiers are scrolled under it */
   function pinned(){ box.classList.toggle('pinned',box.scrollWidth>box.clientWidth+1); }
@@ -14887,6 +14988,15 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* a cycle picked in the table is that tier's; its form works out the rest from it */
   box.addEventListener('change',function(e){
     var sel=e.target.closest('select[data-tf]'); if(!sel) return;
+    if(sel.dataset.tf==='earnType'){
+      var id=sel.dataset.tier, v=sel.value, lim=v==='worked'||v==='fixed', o=window.__editor5.snap(id);
+      typeSet[id]=true;
+      o.f['limited=0#1']=!lim; o.f['limited=1#1']=lim;
+      o.f['earn=worked#1']=v==='worked'; o.f['earn=fixed#1']=v==='fixed';
+      window.__editor5.restore(id,o); fixUnl();
+      window.__afterSync5(P(ref()));
+      return;
+    }
     var panel=P(sel.dataset.tier);
     if(sel.dataset.tf==='onceAt') setPick(panel,'onceAt',sel.value,ONCE);
     else if(sel.dataset.tf==='addAt') setPick(panel,'addAt',sel.value,ADDAT);
@@ -14898,16 +15008,16 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   function relayout(){
     if(on()){
       if(field.parentNode!==slot) slot.appendChild(field);
-      var first=document.getElementById('v5-tab-t1');
+      var first=document.getElementById('v5-tab-'+(tiered()?ref():'t1'));
       if(first&&first.getAttribute('aria-selected')!=='true') first.click();
     }else if(field.parentNode!==home) home.appendChild(field);
     /* the form's own hints differ between the layouts, so the open tier is worked through again */
     var open=document.querySelector('#v5-panels > [role="tabpanel"]:not([hidden])');
     if(open&&window.__editor5) window.__editor5.restore(open.dataset.tier,window.__editor5.snap(open.dataset.tier));
-    window.__afterSync5(P('t1'));
+    window.__afterSync5(P(on()&&tiered()?ref():'t1'));
   }
   document.addEventListener('v5look',relayout);
-  store.addEventListener('change',function(){ window.__afterSync5(P('t1')); });
+  store.addEventListener('change',function(){ window.__afterSync5(P(on()&&tiered()?ref():'t1')); });
   relayout();
 })();
 </script>
@@ -16185,7 +16295,7 @@ window.__hasErr5=function(sec){
   document.querySelectorAll('[name="v5appr"]').forEach(function(r){
     r.addEventListener('change',function(){ document.getElementById('v5-apprSelf').hidden=r.value!=='all'; });
   });
-  sDraw(); vDraw();
+  vDraw();
 })();
 </script>
 <script>
