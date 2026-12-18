@@ -2596,7 +2596,9 @@ body[data-v="5"] #v5-drawer .editor__main[data-kind="bereave"] [data-kinds]:not(
 body[data-v="5"] #v5-drawer .editor__main[data-kind="loa"] [data-kinds]:not([data-kinds~="loa"]),
 body[data-v="5"] #v5-drawer .editor__main[data-kind="unpaid"] #probation-period,
 body[data-v="5"] #v5-drawer .editor__main[data-kind="bereave"] #probation-period,
-body[data-v="5"] #v5-drawer .editor__main[data-kind="loa"] #probation-period{display:none!important}
+body[data-v="5"] #v5-drawer .editor__main[data-kind="loa"] #probation-period,
+body[data-v="5"] #v5-drawer .editor__main:not([data-paid="paid"]) [data-paidonly]{display:none!important}
+body[data-v="5"] #v5-drawer .v5paidpct{margin-top:4px}
 /* so is Who is eligible?; Assigned users stays */
 body[data-v="5"]:not(.v5elig) #v5-elig > .v5fieldopt{display:none!important}
 /* ---- Tenure › Table: its own section with a table of the per-tier settings, and no tier tabs ---- */
@@ -12596,6 +12598,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
           '</div>'+
           '<p class="err" hidden>Enter an amount greater than 0.</p>'+
         '</div>'+
+        /* Paid LOA only: the share of pay the leave is paid at, limited or not */
+        '<div class="cbrow v5paidpct" data-kinds="loa" data-paidonly>'+
+          '<span class="unit">Paid percentage</span>'+
+          '<input class="num" type="number" min="0" max="100" step="1" id="'+i('paidPct')+'" data-f="paidPct" value="'+(d.paidPct||'100')+'" aria-label="Paid percentage">'+
+          '<span class="unit">%</span>'+
+        '</div>'+
       '</div>',' data-q="slim" data-kinds="unpaid bereave loa"');
 
     /* holding accruals until probation ends is the category's setting (Add Category › Probation Period), not the policy's */
@@ -17026,8 +17034,9 @@ window.__hasErr5=function(sec){
     return 'std';
   }
   function apply(){
-    var k=kindOf(txt.textContent.trim());
+    var k=kindOf(txt.textContent.trim()), meta=window.__catMeta5?window.__catMeta5.get(txt.textContent.trim()):{paid:'paid'};
     main.setAttribute('data-kind',k);
+    main.setAttribute('data-paid',meta.paid==='unpaid'?'unpaid':'paid');
     var daysOnly=k==='bereave'||k==='loa', hrs=unitPick.querySelector('[value="hours"]'), days=unitPick.querySelector('[value="days"]');
     hrs.disabled=daysOnly;
     hrs.closest('label').setAttribute('aria-disabled',String(daysOnly));
