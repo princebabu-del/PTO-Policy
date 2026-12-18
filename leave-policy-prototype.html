@@ -4052,6 +4052,8 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
 /* Additional Options' Remove: the trash icon in tertiary text; on hover, the red version on a light red fill, as Delete in the ⋯ menus */
 body[data-v="5"] #v5-drawer #v5-panels .rmbtn{color:#667085}
 body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#FEF3F2;color:#D92D20}
+/* the override table's remove: red on hover, as Additional Settings' remove */
+body[data-v="5"] #v5-vacDrawer #v5-vacOvr .v5tendel:hover:not(:disabled){background:#FEF3F2;color:#D92D20}
 /* V1 (data-v="5") — icons from Figma (Exploration · Lumber Web App, Icons 1106:1201). Each icon-font glyph that has a Figma
    counterpart is drawn as that icon instead: same 1em box (so the same 12/16/20/24px size) and the same colour (currentColor). */
 body[data-v="5"] :is(.ph,.ph-fill):is(.ph-caret-down,.ph-caret-up,.ph-caret-left,.ph-caret-right,.ph-x,.ph-plus,.ph-trash,.ph-sparkle,.ph-pencil-simple,.ph-magnifying-glass,.ph-lock,.ph-info,.ph-check,.ph-x-circle,.ph-warning,.ph-play-circle,.ph-eye,.ph-eye-slash,.ph-arrow-counter-clockwise)::before{content:"";display:block;flex:none;width:1em;height:1em;
@@ -16411,11 +16413,13 @@ window.__hasErr5=function(sec){
   var OVR_HD='<div class="v5polrow hd" role="row"><span role="columnheader">Earning Type</span><span role="columnheader">Override %</span>'+
     '<span role="columnheader">Method</span><span role="columnheader"><span class="sr">Remove</span></span></div>';
   function ovrRow(o){
-    o=o||{type:EARN[1][0],pct:'',method:vMethod.value};
+    /* Policy Method, first and the default: the override follows the policy's own Method */
+    o=o||{type:EARN[1][0],pct:'',method:'Policy Method'};
     return '<div class="v5polrow" role="row"><span role="cell"><select class="sel" aria-label="Earning type">'+
       EARN.map(function(e){ return '<option data-desc="'+esc(e[1])+'"'+(e[0]===o.type?' selected':'')+'>'+esc(e[0])+'</option>'; }).join('')+'</select></span>'+
       '<span role="cell"><span class="v5vacamt"><input class="num" type="number" min="0" max="100" step="0.01" value="'+esc(o.pct)+'" aria-label="Override percent"><span class="unit">%</span></span></span>'+
-      '<span role="cell"><select class="sel" aria-label="Override method"><option'+(o.method==='Accrue & hold'?' selected':'')+'>Accrue &amp; hold</option>'+
+      '<span role="cell"><select class="sel" aria-label="Override method"><option'+(o.method==='Policy Method'?' selected':'')+'>Policy Method</option>'+
+      '<option'+(o.method==='Accrue & hold'?' selected':'')+'>Accrue &amp; hold</option>'+
       '<option'+(o.method==='Pay as you go'?' selected':'')+'>Pay as you go</option></select></span>'+
       '<span class="act" role="cell"><button type="button" class="v5tendel" data-tip="Remove" aria-label="Remove override"><i class="ph ph-trash ic20" aria-hidden="true"></i></button></span></div>';
   }
@@ -16456,7 +16460,7 @@ window.__hasErr5=function(sec){
     drawTiers(v&&v.rates);
     vOvr.innerHTML=OVR_HD;
     var ovs=v&&v.ovrs?v.ovrs:[];
-    if(v&&!v.ovrs) for(var i=0;i<v.ovr;i++) ovs.push({type:EARN[(i+1)%EARN.length][0],pct:String(4+i),method:v.method});
+    if(v&&!v.ovrs) for(var i=0;i<v.ovr;i++) ovs.push({type:EARN[(i+1)%EARN.length][0],pct:String(4+i),method:'Policy Method'});
     ovs.forEach(function(o){ vOvr.insertAdjacentHTML('beforeend',ovrRow(o)); });
     ovrEmpty(); drawApplies(v);
     /* the page's dropdowns: new override rows are wrapped, every face shows what was just filled in */
