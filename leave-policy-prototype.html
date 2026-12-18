@@ -3072,7 +3072,7 @@ body[data-v="5"] #v5-vacDrawer .v5tenx img{display:block}
 body[data-v="5"] #v5-vacDrawer [hidden]{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacScrim{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacDrawer.drawer{left:0;width:auto;max-width:none;transform:none;transition:none;box-shadow:none;background:#fff}
-body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{display:grid;grid-template-columns:200px minmax(0,900px) 320px;justify-content:center;column-gap:40px;
+body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{display:grid;grid-template-columns:200px minmax(0,1200px) 320px;justify-content:center;column-gap:40px;
   row-gap:40px;align-items:start;padding:8px 32px 48px;background:#fff}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsteps{grid-column:1;grid-row:1 / span 5;padding-top:24px}
 body[data-v="5"].v5vacpage #v5-vacDrawer .editor__aside{grid-column:3;grid-row:1 / span 5;position:sticky;top:0;margin:0;padding-top:24px;
@@ -3092,6 +3092,8 @@ body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:1
 body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label:has(.v5desc){padding-top:0}
 body[data-v="5"].v5vacpage #v5-vacDrawer :is(.setting,.v5vacctl) > .selcombo{width:320px;max-width:100%}
 body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{grid-column:2}
+/* the tier table sits in the answers' column, 32px under the Tenure dropdown (the column's gap) */
+body[data-v="5"] .v5vacctl.v5vactenctl{gap:32px}
 @media (max-width:1440px){
   body[data-v="5"].v5vacpage #v5-vacDrawer .setting{grid-template-columns:minmax(0,1fr);gap:8px}
   body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:0}
@@ -3144,9 +3146,9 @@ body[data-v="5"] .v5vacamt{display:inline-flex;align-items:center;gap:8px;font-s
 body[data-v="5"] #v5-vacDrawer .notebanner{display:grid;width:auto}
 body[data-v="5"] #v5-vacDrawer .notebanner[hidden]{display:none}
 /* Overrides and Applies: the settings table */
-body[data-v="5"] #v5-vacOvr .v5polrow{grid-template-columns:minmax(0,1fr) 128px 160px 52px}
-body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) > *{display:flex;align-items:center;padding:0 8px}
-body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd){height:auto;min-height:56px;padding:10px 0}
+body[data-v="5"] #v5-vacOvr .v5polrow{grid-template-columns:minmax(0,1fr) 128px 200px 52px}
+body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) > *{display:flex;align-items:center;padding:0 4px}
+body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd){height:auto;min-height:56px;padding:0}
 body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) .v5inp,body[data-v="5"] #v5-vacOvr .v5polrow:not(.hd) select.sel{height:36px;font-size:14px}
 body[data-v="5"] #v5-vacOvr .v5polrow.hd > :nth-child(3){text-align:left}
 /* Add Category: the Add Tenure drawer's frame; inside its cards, each setting's label left and its answer right */
@@ -3496,6 +3498,8 @@ body[data-v="5"] .v5grp .gname{max-width:100%}
 body[data-v="5"] .v5grp .gsub{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;line-height:20px;color:#667085;white-space:nowrap}
 /* the Paid / Unpaid badge sits 8px from the text after it (6px gap + 2px) */
 body[data-v="5"] .v5grp .gsub .v5grpbadge{margin-right:2px}
+/* the separators: a small 3px dot in the text's colour */
+body[data-v="5"] .v5grp .gsub .gdot{flex:none;width:3px;height:3px;border-radius:50%;background:currentColor}
 /* a group's row: chevron, "Name (N)", then More Options */
 body[data-v="5"] .v5grp{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px;box-sizing:border-box;border-top:1px solid #EAECF0;background:#fff;cursor:pointer}
 body[data-v="5"] .v5grp .v5grpcv{transition:transform .15s ease}
@@ -3700,8 +3704,20 @@ body[data-v="5"] .v5vacbal .opts{gap:12px}
 /* settings-page answers (Balance Overage Policy, Leave Approval): 14px medium label in primary ink, 14px regular description in tertiary */
 body[data-v="5"] :is(.v5vacbal,.v5appr) .opt .lbl{font-size:14px;font-weight:500;line-height:20px;color:#101828}
 body[data-v="5"] :is(.v5vacbal,.v5appr) .opt .help{font-size:14px;font-weight:400;line-height:20px;color:#667085}
+/* Balance Overage and Leave Approval: once an answer changes, Cancel (tertiary) and Save (primary) below it, lg 40px, 12px apart */
+body[data-v="5"] .v5setft{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+body[data-v="5"] .v5setft[hidden]{display:none}
+body[data-v="5"] .v5setft button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:40px;margin:0;padding:0 16px;
+  border:1px solid transparent;border-radius:8px;background:transparent;font-family:inherit;font-size:14px;font-weight:600;line-height:normal;
+  white-space:nowrap;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s}
+body[data-v="5"] .v5setft .v5setcancel{color:#475467}
+body[data-v="5"] .v5setft .v5setcancel:hover{background:#F2F4F7;color:#344054}
+body[data-v="5"] .v5setft .v5setcancel:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] .v5setft .v5setsave{border-color:#2970FF;background:#2970FF;color:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body[data-v="5"] .v5setft .v5setsave:hover{border-color:#155EEF;background:#155EEF}
+body[data-v="5"] .v5setft .v5setsave:focus-visible{outline:none;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px rgba(41,112,255,.24)}
 /* notes read in secondary text */
-body[data-v="5"] .v5vacbal .v5vacnote{margin-top:16px;font-size:14px;color:#344054}
+body[data-v="5"] .v5vacbal .v5vacnote{margin-top:16px;font-size:14px;color:#667085}
 @media (max-width:1100px){body[data-v="5"] #v5-app .v5set{grid-template-columns:minmax(0,1fr);row-gap:24px}}
 /* ---------- prototype scenarios: one button bottom-left opens a panel of versions and V2's layout ---------- */
 .scfab{position:fixed;left:18px;bottom:18px;z-index:41;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;
@@ -3939,12 +3955,12 @@ body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit{height:auto;pa
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled){background:none;color:#101828}
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:hover:not(:disabled) > span{text-decoration:underline;text-underline-offset:2px}
 /* tertiary blue (Build with AI keeps its gradient label) */
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview){color:#2970FF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):hover:not(:disabled){background:#EFF4FF;color:#155EEF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview)[aria-expanded="true"]{background:#EFF4FF}
-body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):disabled{color:#D0D5DD;cursor:not-allowed}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-vacDrawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview){color:#2970FF}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-vacDrawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):hover:not(:disabled){background:#EFF4FF;color:#155EEF}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-vacDrawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview)[aria-expanded="true"]{background:#EFF4FF}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-vacDrawer) :is(.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):disabled{color:#D0D5DD;cursor:not-allowed}
 body[data-v="5"] :is(#v5-drawer,#v5-upload,#v5-vacDrawer) .v5exit:disabled{color:#98A2B3;cursor:not-allowed}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload) :is(.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-upload,#v5-vacDrawer) :is(.v5exit,.v5aiopen,.v5catact,.addbtn,.v5ruleadd,.prview):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 
 /* link blue: no box (Watch tutorial) */
 body[data-v="5"] :is(#v5-app,#v5-drawer) :is(.v5tutorial){height:auto;padding:0;border:0;border-radius:4px;background:none;
@@ -4951,6 +4967,8 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
               <span class="help">The employee is paid the full amount now. The shortfall is recovered from vacation pay earned on later cheques.</span></label>
           </div>
           <p class="v5vacnote">For Canadian employees, vacation pay never expires, has no carryover limit or year-end reset, is paid in full on termination, and can’t be used to pay for other leave.</p>
+          <!-- a changed answer: Save keeps it, Cancel puts the saved one back -->
+          <div class="v5setft" hidden><button type="button" class="v5setcancel">Cancel</button><button type="button" class="v5setsave">Save</button></div>
         </div>
       </section>
 
@@ -4998,6 +5016,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
             <label class="opt"><input type="radio" name="v5appr" value="approvers"><span class="lbl">Only time off approvers</span>
               <span class="help">Requests go to the employee’s assigned time off approver. Admins can approve or reject any request, but requests they create aren’t auto-approved.</span></label>
           </div>
+          <div class="v5setft" hidden><button type="button" class="v5setcancel">Cancel</button><button type="button" class="v5setsave">Save</button></div>
         </div>
       </section>
       </div>
@@ -5174,12 +5193,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <div class="setting">
         <div class="setting-label"><label class="setting-title" for="v5-vacTenure">Tenure <span class="req" aria-hidden="true">*</span></label>
           <span class="v5desc" id="v5-vacTenureDesc">Set a different vacation pay rate for each tier based on length of service.</span></div>
-        <div class="v5vacctl">
+        <div class="v5vacctl v5vactenctl">
           <select class="sel" id="v5-vacTenure" aria-describedby="v5-vacTenureDesc" data-addten><option>None</option><option>TC 01</option><option>TC 02</option><option>TC 03</option><option>TC 04</option></select>
+        <!-- with a tenure: the tier table under the dropdown, in the answers' column, a column per tier -->
+        <div class="v5tiertable v5vactbl" id="v5-vacTierTbl" hidden></div>
         </div>
       </div>
-      <!-- with a tenure, as in the leave policy editor: the tier table across the section's full width, a column per tier -->
-      <div class="v5tiertable v5vactbl" id="v5-vacTierTbl" hidden></div>
       <!-- no tenure: the single amount, a row of its own -->
       <div class="v5vactiers" id="v5-vacTiers" role="group" aria-label="Vacation pay rate"></div>
     </section>
@@ -5774,7 +5793,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <span class="v5done-ic v5exit-ic" aria-hidden="true"><i class="ph ph-x ic24" aria-hidden="true"></i></span>
       <div class="v5done-txt">
         <h2 id="v5-exitTitle">Are you sure you want to exit?</h2>
-        <p id="v5-exitText">You can save this <span id="v5-exitWhat">leave policy</span> now and it will show up under <b id="v5-exitList">Sick Leave</b> in <b id="v5-exitIn">Leave Policies</b> settings.</p>
+        <p id="v5-exitText">You can save this <span id="v5-exitWhat">leave policy</span> now and it will show up under <b id="v5-exitList">Sick Leave</b><span id="v5-exitInWrap"> in <b id="v5-exitIn">Leave Policies</b></span> settings.</p>
       </div>
     </div>
     <button type="button" class="v5done-x" id="v5-exitX" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
@@ -16076,7 +16095,7 @@ window.__hasErr5=function(sec){
   function gsub(g){
     var n=g.list.length, u=g.list.reduce(function(a,i){ return a+POLS[i].emp; },0);
     return '<span class="gsub"><span class="v5grpbadge'+(meta(g.cat).paid==='unpaid'?'">Unpaid':' paid">Paid')+'</span>'+
-      '<span aria-hidden="true">•</span>'+n+(n===1?' policy':' policies')+'<span aria-hidden="true">•</span>'+u+(u===1?' user':' users')+'</span>';
+      '<span class="gdot" aria-hidden="true"></span>'+n+(n===1?' policy':' policies')+'<span class="gdot" aria-hidden="true"></span>'+u+(u===1?' user':' users')+'</span>';
   }
   /* search matches group and policy names: a group found by name lists all its policies,
      one found only through its policies opens to list just those */
@@ -16623,9 +16642,6 @@ window.__hasErr5=function(sec){
     else if(!vDrw.contains(document.activeElement)){ e.preventDefault(); e.stopPropagation(); a.focus(); }
     else e.stopPropagation();
   },true);
-  document.querySelectorAll('[name="v5vac_over"]').forEach(function(r){
-    r.addEventListener('change',function(){ toast('Balance overage: '+r.parentElement.querySelector('.lbl').textContent.toLowerCase()); });
-  });
 
   /* ⋯ menus in both tables: one open at a time; Escape or a click outside closes it, arrows move through it */
   var openMenu=null;
@@ -16656,6 +16672,29 @@ window.__hasErr5=function(sec){
   /* Leave Approval: self-approval belongs to the first answer only */
   document.querySelectorAll('[name="v5appr"]').forEach(function(r){
     r.addEventListener('change',function(){ document.getElementById('v5-apprSelf').hidden=r.value!=='all'; });
+  });
+  /* Balance Overage and Leave Approval are saved by hand: a changed answer shows Cancel and Save below the setting.
+     Save keeps what's chosen; Cancel puts the saved answers back; choosing the saved answer again hides them */
+  [{main:document.querySelector('.v5vacbal'),what:'Balance overage policy'},
+   {main:document.querySelector('.v5appr').closest('.v5setmain'),what:'Leave approval'}].forEach(function(o){
+    var ins=[].slice.call(o.main.querySelectorAll('input[type="radio"],input[type="checkbox"]')),
+        ft=o.main.querySelector('.v5setft');
+    function now(){ return ins.map(function(i){ return i.checked?1:0; }).join(''); }
+    var saved=now();
+    function sync(){ ft.hidden=now()===saved; }
+    ins.forEach(function(i){ i.addEventListener('change',sync); });
+    ft.querySelector('.v5setsave').addEventListener('click',function(){
+      saved=now(); sync(); toast(o.what+' saved');
+      var c=o.main.querySelector('input:checked'); if(c) c.focus();
+    });
+    ft.querySelector('.v5setcancel').addEventListener('click',function(){
+      var bits=saved.split('');
+      ins.forEach(function(i,k){ i.checked=bits[k]==='1'; });
+      /* the radios' own listeners (self-approval's nest) follow the answer put back */
+      ins.forEach(function(i){ if(i.type==='radio'&&i.checked) i.dispatchEvent(new Event('change',{bubbles:true})); });
+      sync();
+      var c=o.main.querySelector('input:checked'); if(c) c.focus();
+    });
   });
   vDraw();
 })();
@@ -17707,9 +17746,9 @@ window.__hasErr5=function(sec){
     at=btn;
     var vac=btn===vacExit;
     document.getElementById('v5-exitWhat').textContent=vac?'vacation policy':'leave policy';
-    /* a leave policy shows up under its category in Leave Policies; a vacation policy in Vacation Policies, under Time Off */
+    /* a leave policy shows up under its category in Leave Policies settings; a vacation policy under Vacation Policies settings */
     document.getElementById('v5-exitList').textContent=vac?'Vacation Policies':document.querySelector('#v5-leaveCategory .txt').textContent.trim();
-    document.getElementById('v5-exitIn').textContent=vac?'Time Off':'Leave Policies';
+    document.getElementById('v5-exitInWrap').hidden=vac;
     scrim.hidden=false;
     document.getElementById('v5-exitSave').focus();
   }
