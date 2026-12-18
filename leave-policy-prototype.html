@@ -1738,7 +1738,7 @@ body[data-v="4"] .v4polrow{grid-template-columns:minmax(0,1fr) 160px 96px}
 body[data-v="4"] .v4tenrow{grid-template-columns:minmax(0,1fr) 160px 160px 52px}
 body[data-v="4"] .v4polrow,body[data-v="4"] .v4tenrow{display:grid;align-items:stretch;gap:0;height:44px;min-height:0;padding:0;box-sizing:border-box;
   border-top:1px solid #EAECF0;font-size:14px;font-weight:500;line-height:normal;color:#344054}
-/* cells stay blocks so long names end in an ellipsis; 43px lines fill a row under its 1px rule, 44px in the header */
+/* cells stay blocks so long names end in an ellipsis; 43px lines fill a row under its 1px rule */
 body[data-v="4"] .v4polrow > *,body[data-v="4"] .v4tenrow > *{display:block;min-width:0;padding:0 16px;line-height:43px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="4"] .v4polrow.hd > *,body[data-v="4"] .v4tenrow.hd > *{line-height:44px}
@@ -2419,7 +2419,7 @@ body[data-v="5"] .v5main{flex:1;min-height:0;display:flex}
 /* the editor: one body under its header, which scrolls (what .v5main + .dbody did, in one) */
 body[data-v="5"] #v5-drawer .editor__body{min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
 /* steps | cards | summary: the cards grow to 900px; the three are centred as one group */
-body[data-v="5"] #v5-drawer .editor__body{flex:1;min-width:0;display:grid;grid-template-columns:240px minmax(0,1200px) 320px;justify-content:center;
+body[data-v="5"] #v5-drawer .editor__body{flex:1;min-width:0;display:grid;grid-template-columns:200px minmax(0,1200px) 320px;justify-content:center;
   column-gap:16px;row-gap:0;align-items:start;padding:24px 32px 40px;background:#F2F4F7}
 
 /* section steps (Figma 7757:21033): 48px rows, the current one on white */
@@ -2452,7 +2452,7 @@ body[data-v="5"] #v5-panels .setting > .setting-label{font-size:14px;font-weight
   body[data-v="5"] #v5-panels .setting:is(:has(> .ctl > .cbrow:first-child),:has(> .ctl > .pickcombo:first-child),
     :has(> .ctl > .opts:first-child > :is(.cbrow,.pickcombo):first-child)) > .setting-label:not(:has(.desc)){padding-top:12px}
 }
-@media (max-width:1279px){
+@media (max-width:1440px){
   body[data-v="5"] #v5-panels .setting{grid-template-columns:minmax(0,1fr);gap:0}
   body[data-v="5"] #v5-panels .setting > .ctl{grid-column:1}
   body[data-v="5"] #v5-panels .setting > .setting-label{margin-bottom:14px}
@@ -2567,7 +2567,7 @@ body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting{display:
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label{padding-top:12px}
 /* a label with a description starts level with the top of its field */
 body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label:has(.v5desc){padding-top:0}
-@media (max-width:1279px){
+@media (max-width:1440px){
   body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting{grid-template-columns:minmax(0,1fr);gap:8px}
   body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label,body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setting-label:has(.v5desc){padding-top:0}
 }
@@ -2609,7 +2609,7 @@ body[data-v="5"].v5tiertbl .editor__main > .tabs{display:none}
 body[data-v="5"] .v5tiertable{border:1px solid #EAECF0;border-radius:12px;background:#fff;overflow-x:auto}
 body[data-v="5"] .v5tiertable[hidden]{display:none}
 body[data-v="5"] .v5tiertable table{width:100%;border-collapse:collapse;font-size:14px;font-weight:500;line-height:20px;color:#344054}
-body[data-v="5"] .v5tiertable thead th{height:44px;padding:0 16px;background:#F9FAFB;border-bottom:1px solid #EAECF0;text-align:left;
+body[data-v="5"] .v5tiertable thead th{height:40px;padding:0 16px;background:#F9FAFB;border-bottom:1px solid #EAECF0;text-align:left;
   font-size:14px;font-weight:500;color:#667085;white-space:nowrap}
 body[data-v="5"] .v5tiertable thead th:not(:last-child){border-right:1px solid #EAECF0}
 body[data-v="5"] .v5tiertable tbody th{height:56px;padding:0 16px;text-align:left;font-weight:500;color:#344054;white-space:nowrap}
@@ -2764,6 +2764,7 @@ body[data-v="5"] .v5tablebox .emptable tr:last-child td{border-bottom:0}
 body[data-v="5"] .v5tablebox .emptable th,body[data-v="5"] .v5tablebox .emptable td{height:44px;padding:0 16px;box-sizing:border-box;
   font-size:14px;font-weight:500;line-height:normal;vertical-align:middle}
 /* the box draws the top edge, so the header row has no top border of its own */
+body[data-v="5"] .v5tablebox .emptable th{height:40px}
 body[data-v="5"] .v5tablebox .emptable th{background:#F9FAFB;color:#667085;border-top:0;border-bottom:1px solid #EAECF0;text-transform:none;letter-spacing:0}
 body[data-v="5"] .v5tablebox .emptable td{height:56px}
 body[data-v="5"] .v5tablebox .emptable th:not(:last-child){border-right:1px solid #EAECF0}
@@ -2825,14 +2826,13 @@ body[data-v="5"] :is(.v5tablebox,#v5-vacOvr) .dmempty p{margin:0;font-size:14px;
 body[data-v="5"] .v5add{gap:8px;padding:0 16px;border-color:#D0D5DD;border-radius:8px;font-size:16px;font-weight:600;color:#344054}
 body[data-v="5"] .v5add .ph{font-size:20px}
 
-/* narrower windows: the steps fold away */
+/* narrower windows: the summary drops under the cards; the steps stay, 200px wide */
 @media (max-width:960px){
   body[data-v="5"] .v5main{position:relative}
   body[data-v="5"] #v5-drawer .editor__body{position:relative}
-  body[data-v="5"] #v5-drawer .editor__body{grid-template-columns:minmax(0,1fr);padding:16px 16px 40px}
+  body[data-v="5"] #v5-drawer .editor__body{grid-template-columns:200px minmax(0,1fr);padding:16px 16px 40px}
   body[data-v="5"] .editor__main{padding-top:0}
-  body[data-v="5"] #v5-drawer .editor__body > .editor__aside{grid-column:1;position:static;max-height:none;padding-top:16px}
-  body[data-v="5"] .editor__nav{display:none}
+  body[data-v="5"] #v5-drawer .editor__body > .editor__aside{grid-column:2;position:static;max-height:none;padding-top:16px}
   body[data-v="5"] .editor__header{flex-wrap:wrap;gap:12px;padding:12px 16px}
   body[data-v="5"] .editor__header .msg{order:9;flex-basis:100%;text-align:left}
   body[data-v="5"] .editor__header .msg.bad{justify-content:flex-start}
@@ -3057,7 +3057,7 @@ body[data-v="5"] .v5tenlist{display:flex;flex-direction:column;gap:12px}
 body[data-v="5"] :is(.v5tencard,#v5-vacDrawer .section) .v5catdlgerr{margin:-8px 0 0}
 /* the name's error sits under its field: the field's column when the label is beside it, 6px below it */
 body[data-v="5"] #v5-nameErr{grid-column:2;margin:8px 0 0}
-@media (max-width:1279px){ body[data-v="5"] #v5-nameErr{grid-column:1;margin:0} }
+@media (max-width:1440px){ body[data-v="5"] #v5-nameErr{grid-column:1;margin:0} }
 body[data-v="5"] #v5-tenDrawer .v5catact{align-self:flex-start;margin-left:-12px}
 /* Vacation Payout Configuration: the Add Tenure drawer's frame, 720px; a white card per part, its title over a rule */
 body[data-v="5"] #v5-vacScrim{z-index:40}
@@ -3072,14 +3072,14 @@ body[data-v="5"] #v5-vacDrawer .v5tenx img{display:block}
 body[data-v="5"] #v5-vacDrawer [hidden]{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacScrim{display:none!important}
 body[data-v="5"].v5vacpage #v5-vacDrawer.drawer{left:0;width:auto;max-width:none;transform:none;transition:none;box-shadow:none;background:#fff}
-body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{display:grid;grid-template-columns:240px minmax(0,900px) 320px;justify-content:center;column-gap:40px;
+body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{display:grid;grid-template-columns:200px minmax(0,900px) 320px;justify-content:center;column-gap:40px;
   row-gap:40px;align-items:start;padding:8px 32px 48px;background:#fff}
 body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsteps{grid-column:1;grid-row:1 / span 5;padding-top:24px}
 body[data-v="5"].v5vacpage #v5-vacDrawer .editor__aside{grid-column:3;grid-row:1 / span 5;position:sticky;top:0;margin:0;padding-top:24px;
   max-height:calc(100vh - 100px);overflow-y:auto}
 /* the summary drops under the sections once three columns don't fit */
 @media (max-width:1240px){
-  body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:240px minmax(0,1fr)}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:200px minmax(0,1fr)}
   body[data-v="5"].v5vacpage #v5-vacDrawer .editor__aside{grid-column:2;grid-row:auto;position:static;max-height:none}
 }
 /* its settings read as the leave policy editor's: the label in a 240px column, its field right, 32px between rows;
@@ -3092,7 +3092,7 @@ body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:1
 body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label:has(.v5desc){padding-top:0}
 body[data-v="5"].v5vacpage #v5-vacDrawer :is(.setting,.v5vacctl) > .selcombo{width:320px;max-width:100%}
 body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{grid-column:2}
-@media (max-width:1279px){
+@media (max-width:1440px){
   body[data-v="5"].v5vacpage #v5-vacDrawer .setting{grid-template-columns:minmax(0,1fr);gap:8px}
   body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .setting-label{padding-top:0}
   body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{grid-column:1}
@@ -3106,9 +3106,8 @@ body[data-v="5"].v5vacpage #v5-vacDrawer .section:first-of-type{padding-top:24px
 body[data-v="5"].v5vacpage #v5-vacDrawer .section + .section{padding-top:40px;border-top:2px solid #F2F4F7}
 body[data-v="5"].v5vacpage #v5-vacDrawer .section > h2{padding-bottom:0;border-bottom:0;font-size:20px;line-height:1.2}
 @media (max-width:900px){
-  body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:minmax(0,1fr);padding:0 16px 16px}
-  body[data-v="5"].v5vacpage #v5-vacDrawer .v5vacsteps{display:none!important}
-  body[data-v="5"].v5vacpage #v5-vacDrawer :is(.section,.editor__aside){grid-column:1}
+  body[data-v="5"].v5vacpage #v5-vacDrawer .dbody{grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:0 16px 16px}
+  body[data-v="5"].v5vacpage #v5-vacDrawer :is(.section,.editor__aside){grid-column:2}
 }
 /* every card spans the drawer's width */
 body[data-v="5"] #v5-vacDrawer .section{align-self:stretch;width:auto;box-sizing:border-box}
@@ -3201,13 +3200,51 @@ body[data-v="5"] #v5-tenDrawer :is(.v5tenx,.v5tendel) img{display:block}
 body[data-v="5"] .v5aibtn span{background:linear-gradient(90deg,#2970FF,#EE46BC);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the page fills the window, as the editor does, and sits above it */
 body[data-v="5"] #v5-upload.drawer{left:0;z-index:22;width:auto;max-width:none;transform:none;transition:none;box-shadow:none;background:#F2F4F7}
-body[data-v="5"] .v5upbody{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+body[data-v="5"] .v5upbody{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 480px}
 /* right: every policy found, pre-filled; the one under review on blue */
-body[data-v="5"] .v5uplist{order:2;min-height:0;overflow:auto;padding:24px 16px;background:#fff;border-left:1px solid #EAECF0}
-body[data-v="5"] .v5uplisthd{display:flex;align-items:center;gap:8px;padding:0 8px 12px}
+body[data-v="5"] .v5uplist{order:2;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:24px;background:#fff;border-left:1px solid #EAECF0}
+/* until the document is read, the right panel is where it goes: what it should cover, then the drop zone filling the rest */
+body[data-v="5"] .v5uplist > .v5updocs{padding:0}
+body[data-v="5"] .v5uplist > .v5updocs > .v5file{flex:none}
+body[data-v="5"] .v5uplisthd{display:flex;align-items:center;gap:8px;padding:0 0 12px}
 body[data-v="5"] .v5uplisthd h2{font-size:16px;font-weight:600;color:#101828}
-/* Figma 277:10227 — the empty sidebar: illustration, then title and caption, centred */
-body[data-v="5"] .v5upnone{display:flex;flex-direction:column;align-items:center;gap:32px;padding:120px 0 16px;text-align:center}
+/* Figma 277:10227 — the left side before any policy is found: illustration, title and caption, then the steps, centred */
+body[data-v="5"] .v5upnone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px 0;text-align:center}
+body[data-v="5"] .v5upcenter.review > .v5upnone{display:none}
+/* the steps: three cards side by side, each a grey tile holding a small copy of its component as the UI shows it, then title and description */
+body[data-v="5"] .v5upsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;width:min(880px,100%)}
+body[data-v="5"] .v5upsteps li{display:flex;flex-direction:column;gap:16px;min-width:0}
+body[data-v="5"] .v5upsteps .vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:176px;padding:20px;overflow:hidden;
+  border-radius:12px;background:#F2F4F7;color:#667085;font-size:10px;font-weight:500;line-height:1.3;letter-spacing:0;text-align:left;pointer-events:none}
+body[data-v="5"] .v5upsteps .vis > *{width:100%;max-width:200px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body[data-v="5"] .v5upsteps .vis small{display:block;font-size:9px;font-weight:400;color:#667085}
+body[data-v="5"] .v5upsteps .mname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#101828}
+/* 1: the drop zone, and the document card under it */
+body[data-v="5"] .v5upsteps .mdrop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border:1px dashed #D0D5DD;border-radius:8px;background:#F9FAFB;box-shadow:none}
+body[data-v="5"] .v5upsteps .mic{display:grid;place-items:center;width:20px;height:20px;margin-bottom:2px;border:1px solid #EAECF0;border-radius:5px;background:#fff;font-size:12px;color:#344054}
+body[data-v="5"] .v5upsteps .mt{font-weight:600;color:#101828}
+body[data-v="5"] .v5upsteps .mfile{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #EAECF0;border-radius:8px;background:#fff}
+body[data-v="5"] .v5upsteps .mfile .mname{font-weight:500;color:#344054}
+body[data-v="5"] .v5upsteps .mpdf{position:relative;flex:none;width:16px;height:20px}
+body[data-v="5"] .v5upsteps .mpdf img{display:block}
+body[data-v="5"] .v5upsteps .mpdf b{position:absolute;left:0;right:0;top:11px;font-size:5px;font-weight:700;text-align:center;color:#fff}
+body[data-v="5"] .v5upsteps .mbtn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #B2CCFF;border-radius:5px;background:#fff;font-weight:600}
+body[data-v="5"] .v5upsteps .mbtn i{color:#2970FF}
+body[data-v="5"] .v5upsteps .mbtn span{background:linear-gradient(90deg,#2970FF,#EE46BC);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 2: the policy cards found in the document; the one under review on blue */
+body[data-v="5"] .v5upsteps .mlist{display:flex;flex-direction:column;gap:6px;box-shadow:none}
+body[data-v="5"] .v5upsteps .mcard{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid #EAECF0;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body[data-v="5"] .v5upsteps .mcard.on{border-color:#2970FF;background:var(--blue-soft)}
+body[data-v="5"] .v5upsteps .mpill{flex:none;padding:1px 6px;border-radius:99px;background:#F2F4F7;font-size:9px;color:#344054}
+body[data-v="5"] .v5upsteps .mpill.todo{background:#FEF3F2;color:#B42318}
+/* 3: the editor's first fields, and Create Policy */
+body[data-v="5"] .v5upsteps .mform{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid #EAECF0;border-radius:8px;background:#fff}
+body[data-v="5"] .v5upsteps .mlab{font-weight:600;color:#344054}
+body[data-v="5"] .v5upsteps .minp{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;padding:4px 6px;border:1px solid #D0D5DD;border-radius:5px;color:#101828}
+body[data-v="5"] .v5upsteps .minp i{color:#667085}
+body[data-v="5"] .v5upsteps .mcreate{align-self:flex-end;padding:4px 8px;border-radius:5px;background:#2970FF;font-weight:600;color:#fff}
+body[data-v="5"] .v5upsteps .tx{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:-.28px;color:#667085;text-align:center}
+body[data-v="5"] .v5upsteps b{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.32px;color:#101828}
 body[data-v="5"] .v5upill{position:relative;flex:none;width:220px;height:160px}
 body[data-v="5"] .v5upill img{display:block;position:absolute;max-width:none}
 body[data-v="5"] .v5upill .bgc{left:30px;top:0}
@@ -3229,7 +3266,7 @@ body[data-v="5"] .v5upill .fi{position:absolute;left:82px;top:88px;width:56px;he
 body[data-v="5"] .v5upill .fi img{left:14px;top:14px}
 body[data-v="5"] .v5upnonetx{display:flex;flex-direction:column;align-items:center;gap:8px}
 body[data-v="5"] .v5upnonetx h3{font-size:20px;font-weight:600;line-height:normal;color:#101828}
-body[data-v="5"] .v5upnonetx p{max-width:280px;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.28px;color:#667085}
+body[data-v="5"] .v5upnonetx p{max-width:560px;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:-.28px;color:#667085}
 body[data-v="5"] .v5upitems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 /* every policy is a card of its own; the one under review is outlined in blue */
 body[data-v="5"] .v5upitem{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:16px;border:1px solid #EAECF0;border-radius:12px;
@@ -3258,12 +3295,12 @@ body[data-v="5"] .v5uppill.todo{background:#FEF3F2;color:#B42318}
 body[data-v="5"] .v5uppill.ready{background:#F2F4F7;color:#344054}
 body[data-v="5"] .v5uppill.done{background:#ECFDF3;color:#067647}
 /* left: the document, then the policy editor */
-body[data-v="5"] .v5upcenter{position:relative;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:12px 24px 24px;background:#fff}
+body[data-v="5"] .v5upcenter{position:relative;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:24px;background:#fff}
 /* Figma 277:10153 — before a document is added: what it should cover, then a grey drop zone filling the rest */
-body[data-v="5"] .v5updocs{flex:1;display:flex;flex-direction:column;gap:16px}
-body[data-v="5"] .v5upintro{display:flex;flex-direction:column;gap:8px;padding:12px 8px}
+body[data-v="5"] .v5updocs{flex:1;display:flex;flex-direction:column;gap:24px}
+body[data-v="5"] .v5upintro{display:flex;flex-direction:column;gap:8px;padding:0}
 body[data-v="5"] .v5upintrot{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#101828}
-body[data-v="5"] .v5upreq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+body[data-v="5"] .v5upreq{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body[data-v="5"] .v5upreq .cap{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.28px;color:#667085}
 body[data-v="5"] .v5upbadge{padding:2px 8px;border:1px solid #EAECF0;border-radius:16px;background:#F9FAFB;font-size:12px;font-weight:500;color:#344054}
 body[data-v="5"] .v5drop{flex:1;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 24px;
@@ -3281,7 +3318,6 @@ body[data-v="5"] .v5uperr{padding:0 8px;font-size:14px;color:var(--danger)}
 /* the one document: a card with its status and Remove; while it is read it sits alone at the top */
 /* Figma 277:10211 — the document card: type icon, name over size, then Upload and the bin; read, it offers Replace */
 body[data-v="5"] .v5file{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #EAECF0;border-radius:8px;background:#fff}
-body[data-v="5"] .v5upcenter.ready > .v5file{flex:none;margin:0 8px}
 body[data-v="5"] .v5ftype{position:relative;flex:none;width:32px;height:32px}
 body[data-v="5"] .v5ftype img{position:absolute;left:3.2px;top:0;display:block}
 body[data-v="5"] .v5ftype b{position:absolute;left:3.2px;right:3.2px;top:18.4px;font-size:9px;font-weight:700;line-height:normal;text-align:center;color:#fff}
@@ -3298,9 +3334,8 @@ body[data-v="5"] .v5uptrash{flex:none;display:grid;place-items:center;padding:4p
 body[data-v="5"] .v5uptrash:hover{background:#F2F4F7}
 body[data-v="5"] .v5uptrash img{display:block}
 /* each stage shows only its own actions: Upload and the bin before reading, nothing while reading, Replace once read */
-body[data-v="5"] .v5file:not([data-stage="ready"]) .v5upgo,body[data-v="5"] .v5file:not([data-stage="ready"]) .v5uptrash,
-body[data-v="5"] .v5file:not([data-stage="done"]) .v5fileremove{display:none}
-body[data-v="5"] .v5upcenter.ready .v5updocs{flex:none}
+body[data-v="5"] :is(#v5-upload,#v5-drawer) .v5file:is(#v5-upDoc,#v5-aiDoc):not([data-stage="ready"]) :is(.v5upgo,.v5uptrash),
+body[data-v="5"] :is(#v5-upload,#v5-drawer) .v5file:is(#v5-upDoc,#v5-aiDoc):not([data-stage="done"]) .v5fileremove{display:none}
 body[data-v="5"] .v5bar2{height:4px;margin-top:6px;border-radius:2px;background:#EAECF0;overflow:hidden}
 body[data-v="5"] .v5bar2 i{display:block;height:100%;width:0;background:#2970FF;transition:width 1.1s ease}
 body[data-v="5"] .v5file .v5fileremove{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;
@@ -3324,7 +3359,7 @@ body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-tenDrawer,#v5-upl
   font-size:14px;font-weight:500;line-height:20px}
 body[data-v="5"] #v5-drawer #v5-panels :is(.indent,.opts) > .err{margin:-4px 0 0}
 body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{margin:8px 0 0}
-@media (max-width:1279px){ body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{margin:0} }
+@media (max-width:1440px){ body[data-v="5"].v5vacpage #v5-vacDrawer .setting > .v5catdlgerr{margin:0} }
 body[data-v="5"] .v5inp.bad{border-color:var(--danger)}
 body[data-v="5"] .v5danger{background:#D92D20;border-color:#D92D20}
 body[data-v="5"] .v5danger:hover{background:#B42318;border-color:#B42318}
@@ -3376,8 +3411,10 @@ body[data-v="5"] .v5upleave p{padding:0 24px 20px;font-size:14px;color:#667085}
 }
 @media (max-width:900px){
   body[data-v="5"] .v5upbody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-  body[data-v="5"] .v5uplist{order:0;max-height:220px;border-left:0;border-bottom:1px solid #EAECF0}
-  body[data-v="5"] .v5upcenter{padding:12px 16px 16px}
+  body[data-v="5"] .v5uplist{order:0;border-left:0;border-bottom:1px solid #EAECF0}
+  body[data-v="5"] .v5uplist.list{max-height:220px}
+  body[data-v="5"] .v5uplist .v5drop{min-height:160px}
+  body[data-v="5"] .v5upcenter{padding:24px 16px 16px}
 }
 /* ---- New Leave Policy › Build with AI: a right-side drawer over the editor. One document is read and the policies it holds
    are listed; Use this policy pre-fills the editor, and what the document leaves unsaid is flagged for the admin to answer ---- */
@@ -3440,7 +3477,7 @@ body[data-v="5"] .v5polsearch{margin-bottom:16px}
 body[data-v="5"] .v5poltools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:0}
 body[data-v="5"] .v5poltools .v5polsearch{margin-bottom:0}
 body[data-v="5"] .v5seg{display:inline-flex;align-items:center;gap:0;box-sizing:border-box;height:40px;padding:2px;border:1px solid #D0D5DD;border-radius:8px;background:#F2F4F7}
-body[data-v="5"] .v5seg button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:100%;padding:0 12px;border:0;border-radius:6px;background:none;cursor:pointer;
+body[data-v="5"] .v5seg button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:100%;padding:0 12px;border:0;border-radius:6px;background:none;cursor:pointer;
   font:inherit;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#344054}
 body[data-v="5"] .v5seg button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06);color:#101828}
 body[data-v="5"] .v5seg button[aria-selected="true"] .cnt{border-color:#2970FF;background:#2970FF;color:#fff}
@@ -3452,6 +3489,8 @@ body[data-v="5"] .v5grp .v5grpbadge.paid{border-color:#ABEFC6;background:#ECFDF3
 body[data-v="5"] .v5grp .gtxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 body[data-v="5"] .v5grp .gname{max-width:100%}
 body[data-v="5"] .v5grp .gsub{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;line-height:20px;color:#667085;white-space:nowrap}
+/* the Paid / Unpaid badge sits 8px from the text after it (6px gap + 2px) */
+body[data-v="5"] .v5grp .gsub .v5grpbadge{margin-right:2px}
 /* a group's row: chevron, "Name (N)", then More Options */
 body[data-v="5"] .v5grp{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px;box-sizing:border-box;border-top:1px solid #EAECF0;background:#fff;cursor:pointer}
 body[data-v="5"] .v5grp .v5grpcv{transition:transform .15s ease}
@@ -3472,18 +3511,18 @@ body[data-v="5"] .v5grptbl > :last-child{border-radius:0 0 11px 11px}
 body[data-v="5"] .v5grptbl > :first-child{border-top:0;border-radius:11px 11px 0 0}
 /* an open category's policies: their own rounded table, inset as the category row's content is —
    28px in, 12px from the right (in line with its More Options) */
-body[data-v="5"] .v5grptbl > .v5grpbody{padding:0 12px 0 28px;background:#fff}
+body[data-v="5"] .v5grptbl > .v5grpbody{display:flex;flex-direction:column;gap:12px;padding:0 12px 12px 28px;background:#fff}
 body[data-v="5"] .v5grpinner{border:1px solid #EAECF0;border-radius:12px;background:#fff}
 body[data-v="5"] .v5grpinner > :first-child{border-top:0}
 body[data-v="5"] .v5grpinner > :last-child{border-radius:0 0 11px 11px}
 body[data-v="5"] .v5grpinner > .v5polempty:only-child{border-radius:11px}
 /* Figma 758:33733 — Leave Policy, Accrual, Assigned To, then the 96px actions */
-body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 200px 120px 96px}
+body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 200px 120px 88px}
 /* Assigned To (the third) reads right-aligned, its header with it; a setting that doesn't apply is a dash */
 body[data-v="5"] .v5grpinner .v5polna{color:#98A2B3}
-@media (max-width:900px){body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 160px 96px 96px}}
-/* under an open category's policies: its Add Leave Policy, the plus lined up with the table's edge */
-body[data-v="5"] .v5grpbody > .v5grpadd{padding:12px 0}
+@media (max-width:900px){body[data-v="5"] .v5grpinner > .v5polrow{grid-template-columns:minmax(0,1fr) 160px 96px 88px}}
+/* under an open category's policies: its Add Leave Policy, the plus lined up with the table's edge; the body's gap and padding space it */
+body[data-v="5"] .v5grpbody > .v5grpadd{padding:0}
 body[data-v="5"] .v5grpbody > .v5grpadd .v5catact{margin:0}
 /* Enable / Disable in a policy's ⋯ menu: icon-font glyphs at the menu's 20px */
 body[data-v="5"] .v5polmenu [role="menuitem"] .ph{flex:none;width:20px;font-size:20px;color:#344054;text-align:center}
@@ -3494,11 +3533,13 @@ body[data-v="5"] .v5polrow{grid-template-columns:minmax(0,1fr) 160px 96px}
 body[data-v="5"] .v5tenrow{grid-template-columns:minmax(0,1fr) 160px 160px 52px}
 body[data-v="5"] .v5polrow,body[data-v="5"] .v5tenrow{display:grid;align-items:stretch;gap:0;height:44px;min-height:0;padding:0;box-sizing:border-box;
   border-top:1px solid #EAECF0;font-size:14px;font-weight:500;line-height:normal;color:#344054}
-/* cells stay blocks so long names end in an ellipsis; 43px lines fill a row under its 1px rule, 44px in the header */
+/* cells stay blocks so long names end in an ellipsis; 43px lines fill a row under its 1px rule */
 body[data-v="5"] .v5polrow > *,body[data-v="5"] .v5tenrow > *{display:block;min-width:0;padding:0 16px;line-height:43px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body[data-v="5"] .v5polrow.hd > *,body[data-v="5"] .v5tenrow.hd > *{line-height:44px}
-/* body rows are 56px tall (headers stay 44px) */
+/* header rows are 40px tall */
+body[data-v="5"] .v5polrow.hd,body[data-v="5"] .v5tenrow.hd{height:40px}
+body[data-v="5"] .v5polrow.hd > *,body[data-v="5"] .v5tenrow.hd > *{line-height:40px}
+/* body rows are 56px tall (headers 40px) */
 body[data-v="5"] .v5polrow:not(.hd),body[data-v="5"] .v5tenrow:not(.hd){height:56px}
 body[data-v="5"] .v5polrow:not(.hd) > *,body[data-v="5"] .v5tenrow:not(.hd) > *{line-height:55px}
 /* the action column fits its 32px buttons with 8px either side — 52px for one, 96px for two —
@@ -3627,8 +3668,8 @@ body[data-v="5"] .v5tutorial:hover img{filter:brightness(.85)}
 body[data-v="5"] .v5tutorial:focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 body[data-v="5"] .v5tutorial img{display:block;flex:none}
 body[data-v="5"] .v5setmain{min-width:0}
-/* Leave Categories: tabs + search, the table, then its actions, 16px apart and nothing else between them */
-body[data-v="5"] .v5polmain{display:flex;flex-direction:column;gap:16px}
+/* Leave Categories: tabs + search, the table, then its actions, nothing else between them */
+body[data-v="5"] .v5polmain{display:flex;flex-direction:column;gap:12px}
 body[data-v="5"] .v5polmain > *{margin-top:0;margin-bottom:0}
 /* tenure: name | number of tiers | the longest service the tiers reach | actions — styled with the policies table above */
 body[data-v="5"] .v5tentbl{margin-top:0}
@@ -3637,14 +3678,14 @@ body[data-v="5"] .v5tenedit{display:grid;place-items:center;width:32px;height:32
 body[data-v="5"] .v5tenedit:hover{background:var(--sunken);color:#101828}
 body[data-v="5"] .v5tenure .v5catact{margin-top:8px}
 /* Vacation: Vacation Payout, Tenure Configuration, Method, Overrides, Status, then Assign Users and More Options */
-body[data-v="5"] #v5-vacTbl .v5polrow{grid-template-columns:minmax(0,1fr) 180px 140px 112px 88px 96px}
+body[data-v="5"] #v5-vacTbl .v5polrow{grid-template-columns:minmax(0,1fr) 180px 140px 112px 88px 88px}
 body[data-v="5"] #v5-vacTbl .v5polrow.hd > :nth-child(3){text-align:left}
 /* the count and the switch sit on the row's centre line, as its text does */
 body[data-v="5"] #v5-vacTbl .v5polrow:not(.hd) > .v5vacsw{display:flex;align-items:center;line-height:normal}
 /* Overrides is a plain count, left-aligned under its header */
 body[data-v="5"] #v5-vacTbl .v5polrow > .n{text-align:left}
 body[data-v="5"] #v5-vacTbl .v5vacsw .v5switch{align-self:center}
-@media (max-width:900px){body[data-v="5"] #v5-vacTbl .v5polrow{grid-template-columns:minmax(0,1fr) 120px 120px 112px 88px 96px}}
+@media (max-width:900px){body[data-v="5"] #v5-vacTbl .v5polrow{grid-template-columns:minmax(0,1fr) 120px 120px 112px 88px 88px}}
 /* Leave Approval: two answers; Allow self-approval nested under the first, shown only while it's picked */
 body[data-v="5"] .v5appr{gap:16px}
 body[data-v="5"] .v5apprnest{margin-left:25px}
@@ -5590,7 +5631,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <i class="ph ph-x ic20" aria-hidden="true"></i><span>Exit</span>
     </button>
     <span class="v5rule" aria-hidden="true"></span>
-    <h1 id="v5-upTitle">Upload Policies</h1>
+    <h1 id="v5-upTitle">Build with AI</h1>
     <span class="msg" id="v5-upMsg" aria-live="polite"></span>
     <button type="button" class="btn primary v5create" id="v5-upCreate" disabled>Create Policy</button>
   </div>
@@ -5598,7 +5639,36 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     <div class="v5upbody">
       <nav class="v5uplist" aria-labelledby="v5-upListTitle">
         <div class="v5uplisthd" id="v5-upListHd"><h2 id="v5-upListTitle">Policies</h2><span class="dmcount" id="v5-upCount">0</span></div>
-        <!-- Figma 277:10227 — before any policy is found: papers going up, a title and a caption -->
+        <!-- Figma 277:10153 — the right panel, before a document is read: what it should cover, then where to drop it.
+             One document only: once it is added, its card takes the drop zone's place. -->
+        <section class="v5updocs" id="v5-upDocs" aria-label="Upload a document">
+          <div class="v5upintro">
+            <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Accrual year renewal</span><span class="v5upbadge">Carryover</span></div>
+          </div>
+          <label class="v5drop" id="v5-drop">
+            <input type="file" class="sr" id="v5-upFile" accept=".pdf,.doc,.docx,.txt">
+            <span class="v5dropic" aria-hidden="true"><i class="ph ph-cloud-arrow-up ic20" aria-hidden="true"></i></span>
+            <span class="v5dropbig">
+              <span class="d">Drag &amp; Drop your file</span>
+              <span class="f">.pdf, .doc, .docx, .txt · up to 10 MB</span>
+              <span class="o">or <u>browse files</u> on your computer</span>
+            </span>
+          </label>
+          <p class="v5uperr" id="v5-upErr" role="alert" hidden></p>
+          <!-- the uploaded document: in the right panel until it is read, then a bar above the review on the left -->
+          <!-- Figma 277:10211 — the chosen document: Upload starts reading it; once read, Replace starts over with another -->
+          <div class="v5file" id="v5-upDoc" hidden>
+            <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-upDocExt"></b></span>
+            <div class="v5finfo"><b id="v5-upDocName"></b><span class="st" id="v5-upDocSt"></span><div class="v5bar2" id="v5-upDocBar" hidden><i></i></div></div>
+            <button type="button" class="v5upgo" id="v5-upGo"><i class="ph ph-sparkle ic16" aria-hidden="true"></i><span>Upload</span></button>
+            <button type="button" class="v5uptrash" id="v5-upDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
+            <button type="button" class="v5fileremove" id="v5-upDocRemove">Replace</button>
+          </div>
+        </section>
+        <ul class="v5upitems" id="v5-upItems"></ul>
+      </nav>
+      <div class="v5upcenter" id="v5-upCenter">
+        <!-- Figma 277:10227 — before any policy is found, the left side says what Build with AI does: papers going up, a title, a caption and the steps -->
         <div class="v5upnone" id="v5-upNone">
           <div class="v5upill" aria-hidden="true">
             <img class="bgc" src="assets/upempty-bg-circle.svg" width="160" height="160" alt="">
@@ -5615,40 +5685,39 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
             <div class="fi"><img src="assets/upload-cloud-02-28.svg" width="28" height="28" alt=""></div>
           </div>
           <div class="v5upnonetx">
-            <h3 id="v5-upNoneTitle">Let’s get your policies uploaded</h3>
-            <p id="v5-upNoneText">Upload your leave policy document and we’ll pre-fill each policy we find for you to review.</p>
+            <h3 id="v5-upNoneTitle">Build your leave policies with AI</h3>
+            <p id="v5-upNoneText">Upload the policy document you already have. We’ll extract every policy in it and pre-fill each one for you to check and create.</p>
           </div>
-        </div>
-        <ul class="v5upitems" id="v5-upItems"></ul>
-      </nav>
-      <div class="v5upcenter" id="v5-upCenter">
-        <!-- Figma 277:10153 — before a document is added: what it should cover, then where to drop it.
-             One document only: once it is added, this steps aside for its card. -->
-        <section class="v5updocs" id="v5-upDocs" aria-label="Upload a document">
-          <div class="v5upintro">
-            <p class="v5upintrot">You can upload any document you already have – just make sure these details are in it</p>
-            <div class="v5upreq"><span class="cap">Required details:</span><span class="v5upbadge">Policy name</span><span class="v5upbadge">Category</span><span class="v5upbadge">Accrual rate</span><span class="v5upbadge">Accrual year renewal</span><span class="v5upbadge">Carryover</span></div>
-          </div>
-          <label class="v5drop" id="v5-drop">
-            <input type="file" class="sr" id="v5-upFile" accept=".pdf,.doc,.docx,.txt">
-            <span class="v5dropic" aria-hidden="true"><i class="ph ph-cloud-arrow-up ic20" aria-hidden="true"></i></span>
-            <span class="v5dropbig">
-              <b class="t">Upload your policy document</b>
-              <span class="d">Drag &amp; Drop your file</span>
-              <span class="f">.pdf, .doc, .docx, .txt · up to 10 MB</span>
-              <span class="o">or <u>browse files</u> on your computer</span>
-            </span>
-          </label>
-          <p class="v5uperr" id="v5-upErr" role="alert" hidden></p>
-        </section>
-        <!-- the uploaded document; while policies are reviewed it sits above the editor's cards -->
-        <!-- Figma 277:10211 — the chosen document: Upload starts reading it; once read, Replace starts over with another -->
-        <div class="v5file" id="v5-upDoc" hidden>
-          <span class="v5ftype" aria-hidden="true"><img src="assets/file-page-green.svg" width="25.6" height="32" alt=""><b id="v5-upDocExt"></b></span>
-          <div class="v5finfo"><b id="v5-upDocName"></b><span class="st" id="v5-upDocSt"></span><div class="v5bar2" id="v5-upDocBar" hidden><i></i></div></div>
-          <button type="button" class="v5upgo" id="v5-upGo"><i class="ph ph-sparkle ic16" aria-hidden="true"></i><span>Upload</span></button>
-          <button type="button" class="v5uptrash" id="v5-upDocTrash" aria-label="Remove document"><i class="ph ph-trash ic20" aria-hidden="true"></i></button>
-          <button type="button" class="v5fileremove" id="v5-upDocRemove">Replace</button>
+          <!-- the three steps, each shown by a small grey copy of the component it happens in -->
+          <ol class="v5upsteps">
+            <li>
+              <div class="vis" aria-hidden="true">
+                <div class="mdrop"><span class="mic"><i class="ph ph-cloud-arrow-up"></i></span><span class="mt">Drag &amp; Drop your file</span><span class="ms">.pdf, .doc, .docx, .txt</span></div>
+                <div class="mfile"><span class="mpdf"><img src="assets/file-page-green.svg" width="16" height="20" alt=""><b>PDF</b></span><span class="mname">Employee_Handbook.pdf<small>2.4 MB</small></span><span class="mbtn"><i class="ph ph-sparkle"></i><span>Upload</span></span></div>
+              </div>
+              <span class="tx"><b>Upload your policy document</b>Add it in the panel on the right – PDF, DOC, DOCX or TXT, up to 10 MB.</span>
+            </li>
+            <li>
+              <div class="vis" aria-hidden="true">
+                <div class="mlist">
+                  <div class="mcard on"><span class="mname">Sick Leave<small>Sick Leave</small></span><span class="mpill todo">1 missing</span></div>
+                  <div class="mcard"><span class="mname">Leave of Absence<small>Paid LOA</small></span><span class="mpill">Ready to create</span></div>
+                  <div class="mcard"><span class="mname">Bereavement<small>Bereavement</small></span><span class="mpill">Ready to create</span></div>
+                </div>
+              </div>
+              <span class="tx"><b>We extract every policy</b>Each policy we find is pre-filled from the document.</span>
+            </li>
+            <li>
+              <div class="vis" aria-hidden="true">
+                <div class="mform">
+                  <span class="mlab">Policy Name</span><span class="minp">Sick Leave</span>
+                  <span class="mlab">Category</span><span class="minp">Sick Leave<i class="ph ph-caret-down"></i></span>
+                  <span class="mcreate">Create Policy (3)</span>
+                </div>
+              </div>
+              <span class="tx"><b>Check and create</b>Review each policy, fill in anything the document leaves out, then create them.</span>
+            </li>
+          </ol>
         </div>
         <!-- the New Leave Policy editor is moved in here while a policy is reviewed -->
         <div id="v5-upReview"></div>
@@ -15662,7 +15731,7 @@ window.__hasErr5=function(sec){
     if(p.state) loadState(p.state); else prefill(p);
     markMissing(p);
     if(attempted) flagErrors(p);
-    editor.querySelector('.dbody').scrollTop=0;
+    var sc=editor.querySelector('.editor__body,.dbody'); if(sc) sc.scrollTop=0;
     render();
     var card=itemsEl.querySelector('[data-id="'+id+'"]'); if(card) card.scrollIntoView({block:'nearest'});
   }
@@ -15772,20 +15841,24 @@ window.__hasErr5=function(sec){
 
   /* ---- right-hand list and header ---- */
   function render(){
-    /* chosen or being read: the intro stays, the card takes the drop zone's place; once read, the review takes over */
+    /* chosen or being read: the card takes the drop zone's place in the right panel; once read, the list takes the panel
+       and the card becomes the bar above the review on the left */
     var stage=doc?doc.stage:'';
     docs.hidden=stage==='done';
     drop.hidden=!!doc;
+    if(stage==='done'){ if(docEl.parentNode!==center) center.insertBefore(docEl,host); }
+    else if(docEl.parentNode!==docs) docs.appendChild(docEl);
+    itemsEl.parentNode.classList.toggle('list',policies.length>0);
     center.classList.toggle('ready',stage==='ready'||stage==='reading');
     docEl.hidden=!doc;
     docEl.setAttribute('data-stage',stage);
     noneEl.hidden=policies.length>0;
     /* the list's heading waits for the first policy; until then the empty state speaks for the sidebar */
     document.getElementById('v5-upListHd').hidden=!policies.length;
-    document.getElementById('v5-upNoneTitle').textContent=stage==='reading'?'Reading your document…':stage==='ready'?'Your document is ready':'Let’s get your policies uploaded';
-    document.getElementById('v5-upNoneText').textContent=stage==='reading'?'Each policy we find will appear here, pre-filled for you to review.':
-      stage==='ready'?'Click Upload on the document to find its policies and pre-fill them for you to review.':
-      'Upload your leave policy document and we’ll pre-fill each policy we find for you to review.';
+    document.getElementById('v5-upNoneTitle').textContent=stage==='reading'?'Reading your document…':stage==='ready'?'Your document is ready':'Build your leave policies with AI';
+    document.getElementById('v5-upNoneText').textContent=stage==='reading'?'We’re extracting every policy in it. Each one will open here, pre-filled for you to check and create.':
+      stage==='ready'?'Click Upload on the document in the right panel to extract its policies and pre-fill them for you to check.':
+      'Upload the policy document you already have. We’ll extract every policy in it and pre-fill each one for you to check and create.';
     countEl.textContent=policies.length;
     itemsEl.innerHTML=policies.map(function(p){
       var n=issues(p), miss=p.check.map(function(k){ return MISSING[k]?MISSING[k].label:k; });
@@ -15998,7 +16071,7 @@ window.__hasErr5=function(sec){
       var open=t&&!byName?true:!!opened[g.key];
       /* the row itself opens and closes the category (click, Enter or Space); the chevron is just its sign */
       html+='<div class="v5grp" role="row" data-g="'+esc(g.key)+'" tabindex="0" aria-expanded="'+open+'">'+
-        '<i class="ph ph-caret-right ic16 v5grpcv" aria-hidden="true"></i>'+
+        '<i class="ph ph-caret-right ic20 v5grpcv" aria-hidden="true"></i>'+
         '<span class="gtxt" role="rowheader"><span class="gname">'+esc(g.key)+'</span>'+gsub(g)+'</span>'+kebab(g.key,groupMenu(g))+'</div>';
       if(!open) return;
       html+='<div class="v5grpbody" role="rowgroup"><div class="v5grpinner" role="presentation">';
