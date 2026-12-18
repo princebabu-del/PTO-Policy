@@ -2175,7 +2175,7 @@ body[data-v="5"] #v5-panels .msmore{flex:none;display:inline-flex;align-items:ce
   background:#F2F4F7;font-size:14px;font-weight:500;line-height:16px;color:#344054;white-space:nowrap}
 body[data-v="5"] #v5-panels .msmenu{min-width:0}
 body[data-v="5"] #v5-panels .msmenu .menu-list{--ms-item-h:37px;
-  max-height:calc(var(--ms-item-h) * 6 + 16px);overflow-y:auto;scrollbar-gutter:stable}
+  max-height:256px;overflow-y:auto;scrollbar-gutter:stable}
 body[data-v="5"] #v5-panels .mscombo .menu-item .label{display:flex;align-items:center;gap:10px;
   font-size:14px;font-weight:500;white-space:normal}
 body[data-v="5"] #v5-panels .mscombo .menu-item .label b{flex:1;min-width:0;font-weight:500;color:#101828}
@@ -2325,6 +2325,11 @@ body[data-v="5"] .menu-search:focus-within{
 body[data-v="5"] input.num.bad:focus,
 body[data-v="5"] input.text.bad:focus{border-color:var(--danger);box-shadow:0 0 0 4px rgba(180,35,24,.14)}
 body[data-v="5"] .numwrap input.num.bad{border-color:var(--danger)}
+/* a numeric field is 80px at least and grows to fit its value (browsers without field-sizing are sized by script) */
+@supports (field-sizing:content){
+  body[data-v="5"] .numwrap{width:auto;min-width:80px}
+  body[data-v="5"] .numwrap input.num.num{field-sizing:content;width:auto;min-width:80px;max-width:100%}
+}
 body[data-v="5"] .numspin{position:absolute;top:3px;right:3px;bottom:3px;
   display:none;flex-direction:column;gap:2px}
 body[data-v="5"] .numwrap:hover input.num:not(:disabled) ~ .numspin,
@@ -2499,6 +2504,9 @@ body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]{background:var
 body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]::after{display:none}
 body[data-v="5"] .editor__main > .tabs .tab:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
 body[data-v="5"].no-tiers5 .editor__main > .tabs{display:none}
+/* White layout: the tier tabs sit on the divider under them, its line running on from the last tab —
+   the section below is drawn up by the tabs' half height and the 40px gap plus half its 2px rule, 57px */
+body[data-v="5"].v5flat .editor__main > .tabs{position:relative;z-index:1;width:fit-content;max-width:100%;background:#fff;margin-bottom:-57px}
 body[data-v="5"] .editor__main > .tabs .tab[hidden]{display:none}
 
 /* Policy Details fields (were the Policy Settings panel): name, category, tenure, pay */
@@ -2564,7 +2572,7 @@ body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .setting > .setti
 /* the tier dropdowns' fixed widths and two-line options do not apply here: tenure fills its column like category */
 body[data-v="5"] :is(#v5-details,#v5-tenure) .pickcombo{display:block;width:320px;max-width:100%;position:relative}
 body[data-v="5"] :is(#v5-details,#v5-tenure) .pickcombo .menu{min-width:0}
-body[data-v="5"] :is(#v5-details,#v5-tenure) .pickcombo .menu-item .label b{display:inline;font-size:inherit;font-weight:400}
+body[data-v="5"] :is(#v5-details,#v5-tenure) .pickcombo .menu-item .label b{display:inline;font-size:14px;line-height:20px;font-weight:500}
 /* accrual start is asked in Cards only */
 /* "starts on" and its dropdown are items of the line itself, so each wraps on its own */
 body[data-v="5"] #v5-panels .accstart{display:contents}
@@ -2702,7 +2710,7 @@ body[data-v="5"] .v5rulesel .dmpick .txt{overflow:hidden;text-overflow:ellipsis;
 body[data-v="5"] .v5rulesel .dmpick .txt.phold{color:#667085}
 body[data-v="5"] .v5rulesel .dmpick.bad{border-color:#FDA29B}
 body[data-v="5"] .v5rulesel .menu{left:0;right:auto;min-width:100%;width:max-content;max-width:320px}
-body[data-v="5"] .v5rulesel .menu-list{display:flex;flex-direction:column;gap:4px;max-height:264px;overflow-y:auto}
+body[data-v="5"] .v5rulesel .menu-list{display:flex;flex-direction:column;gap:4px;padding:4px;max-height:256px;overflow-y:auto}
 body[data-v="5"] .v5rulechk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;color:#101828}
 body[data-v="5"] .v5rulechk:hover{background:#F9FAFB}
 body[data-v="5"] .v5rulechk input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
@@ -2790,8 +2798,8 @@ body[data-v="5"] .v5emppg .pgdots{display:grid;place-items:center;min-width:32px
 body[data-v="5"] .v5emppg .selcombo{min-width:0;width:auto}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield{width:auto;height:32px;padding:0 38px 0 14px;border-color:#D0D5DD;background-color:#fff;
   box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:600;line-height:20px;color:#344054;
-  background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23344054' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
-body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23101828' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
+  background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23344054' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 12.5L10 7.5L5 12.5' stroke='%23101828' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:hover,[aria-expanded="true"]){border-color:#D0D5DD;background-color:#F9FAFB;color:#101828}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:focus,:focus-visible){outline:none;border-color:#D0D5DD;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px rgba(152,162,179,.14)}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):focus:not(:focus-visible):not([aria-expanded="true"]){box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -3147,7 +3155,26 @@ body[data-v="5"] #v5-catScrim .v5catfld{display:grid;grid-template-columns:160px
 body[data-v="5"] #v5-catScrim .v5catfld > .v5catlbl{padding-top:0}
 body[data-v="5"] #v5-catScrim .v5catfld:has(> div > .v5inp) > .v5catlbl{padding-top:12px}
 body[data-v="5"] #v5-catScrim .v5catfld .v5inp{width:320px;max-width:100%}
-body[data-v="5"] #v5-catScrim #v5-catState{width:320px;max-width:100%}
+body[data-v="5"] #v5-catScrim #v5-catState{width:296px;max-width:100%}
+body[data-v="5"] #v5-catScrim .nestopt[hidden]{display:none}
+/* the state error sits 8px under its field, as the name's does (the nested list's own 10px gap would otherwise add to its margin) */
+body[data-v="5"] #v5-catScrim .nestopt{gap:8px}
+/* clearable (reference/select-field): a 16px x-circle 40px from the right, #98A2B3 then #667085 on hover, shown on hover or focus once there is a value */
+body[data-v="5"] #v5-catScrim .v5selclr{position:relative;display:block;width:296px;max-width:100%}
+body[data-v="5"] #v5-catScrim .v5selclr #v5-catState{width:100%}
+body[data-v="5"] #v5-catScrim .selcombo{display:block;width:296px;max-width:100%}
+body[data-v="5"] #v5-catScrim .v5selclr .selcombo{width:100%}
+/* the chevron stays 12px from the right; the text stops short of the × (40px from the right, 20px wide) */
+body[data-v="5"] #v5-catScrim .v5selclr:has(.v5selclrbtn:not([hidden])) .selcombo .pickfield .txt{padding-right:32px}
+/* empty: the face reads as a placeholder; error: the field's border, as the hidden select's aria-invalid says */
+body[data-v="5"] #v5-catScrim .selcombo:has(select option[value=""]:checked) .pickfield .txt{color:#98A2B3}
+body[data-v="5"] #v5-catScrim .selcombo:has(select[aria-invalid="true"]) .pickfield{border-color:#DC2626}
+body[data-v="5"] #v5-catScrim .v5selclrbtn{position:absolute;top:50%;right:40px;transform:translateY(-50%);display:none;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;font-size:16px;color:#98A2B3}
+body[data-v="5"] #v5-catScrim .v5selclrbtn:hover{color:#667085}
+body[data-v="5"] #v5-catScrim .v5selclr:is(:hover,:focus-within) .v5selclrbtn:not([hidden]){display:grid}
+body[data-v="5"] #v5-catScrim .nestopt .v5catdlgerr{margin:0}
+/* "Select state" is a placeholder until a state is picked */
+
 body[data-v="5"] #v5-catScrim .v5catfld[hidden],body[data-v="5"] #v5-catScrim .v5catdlgft [hidden]{display:none}
 /* the kind of leave, picked from a select under Paid / Unpaid */
 body[data-v="5"] #v5-catScrim .nestopt select.sel{width:296px;max-width:100%}
@@ -3675,9 +3702,9 @@ body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick){position:relative;d
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) > .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick) .phold{color:#98A2B3}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick){background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick)[aria-expanded="true"]{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 12.5L10 7.5L5 12.5' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick) > .chev{display:none}
 body[data-v="5"] #v5-drawer .mdcombo > .pickfield > .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;color:#667085}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):not(:disabled):not(.bad):not(:focus):not([aria-expanded="true"]):hover{border-color:#98A2B3}
@@ -3688,42 +3715,42 @@ body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick).bad{border-color:#D
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick).bad:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(220,38,38,.16)}
 body[data-v="5"] #v5-drawer .combo > :is(.pickfield,.dmpick):is(:disabled,:disabled:hover){background-color:#F9FAFB;border-color:#D0D5DD;color:#98A2B3;cursor:not-allowed}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):is(:disabled,:disabled:hover){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* the menu */
-body[data-v="5"] #v5-drawer .combo > .menu:not(.mdmenu){top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:45;
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu:not(.mdmenu){top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:45;
   min-width:100%;width:max-content;max-width:min(400px,calc(100vw - 32px));padding:0;overflow:hidden;
   border:1px solid #EAECF0;border-radius:8px;background:#fff;box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03)}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:4px;padding:8px;
-  max-height:264px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list:has(.od){max-height:404px}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu > .menu-list{display:flex;flex-direction:column;gap:4px;padding:4px;
+  max-height:256px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu > .menu-list:has(.od){max-height:396px}
 /* a 6px thumb, 2px in from the right edge */
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar{width:10px}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar-thumb{background:#D0D5DD;border:2px solid transparent;border-radius:5px;background-clip:padding-box;min-height:24px}
-body[data-v="5"] #v5-drawer .combo > .menu > .menu-list::-webkit-scrollbar-thumb:hover{background-color:#98A2B3}
-body[data-v="5"] #v5-drawer .combo .menu-item{display:flex;flex:none;width:100%;padding:0;border:0;border-radius:8px;background:none;outline:none;cursor:pointer}
-body[data-v="5"] #v5-drawer .combo .menu-item .label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu > .menu-list::-webkit-scrollbar{width:10px}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu > .menu-list::-webkit-scrollbar-thumb{background:#D0D5DD;border:2px solid transparent;border-radius:5px;background-clip:padding-box;min-height:24px}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo > .menu > .menu-list::-webkit-scrollbar-thumb:hover{background-color:#98A2B3}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item{display:flex;flex:none;width:100%;padding:0;border:0;border-radius:8px;background:none;outline:none;cursor:pointer}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;
   min-height:32px;padding:6px 12px;border-radius:8px;background:none;text-align:left;
   font-size:14px;line-height:20px;font-weight:500;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body[data-v="5"] #v5-drawer .combo .menu-item .label > *{grid-column:1;min-width:0}
-body[data-v="5"] #v5-drawer .combo .menu-item .label b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label > *{grid-column:1;min-width:0}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:14px;line-height:20px;font-weight:500;color:#101828}
 /* the secondary line wraps rather than cutting off the policy wording (reference: one line, ellipsed);
    14px regular in tertiary text, as descriptions are elsewhere in the editor */
-body[data-v="5"] #v5-drawer .combo .menu-item .label .od{display:block;margin-top:2px;white-space:normal;
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label .od{display:block;margin-top:2px;white-space:normal;
   font-size:14px;line-height:20px;font-weight:400;color:#667085}
-body[data-v="5"] #v5-drawer .combo .menu-item:is(:hover,.on) .label{background:#F9FAFB}
-body[data-v="5"] #v5-drawer .combo .menu-item:focus-visible .label{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item:is(:hover,.on) .label{background:#F9FAFB}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item:focus-visible .label{background:#F9FAFB;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label{background:#EFF4FF;color:#101828}
 body[data-v="5"] #v5-drawer .combo:not(.mscombo) .menu-item[aria-selected="true"] .label::after{content:"";grid-column:2;grid-row:1;width:16px;height:16px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath fill='%232970FF' d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") no-repeat center}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.6666 5L7.49992 14.1667L3.33325 10' stroke='%232970FF' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
 /* with a description under it, the check (or checkbox) is centred on both lines */
-body[data-v="5"] #v5-drawer .combo .menu-item .label:has(.od)::after,
-body[data-v="5"] #v5-drawer .combo .menu-item .label:has(.od)::before{grid-row:1 / span 2}
-body[data-v="5"] #v5-drawer .combo .menu-item:disabled{cursor:not-allowed}
-body[data-v="5"] #v5-drawer .combo .menu-item:disabled .label,
-body[data-v="5"] #v5-drawer .combo .menu-item:disabled .label :is(b,.od){background:none;color:#98A2B3}
-body[data-v="5"] #v5-drawer .combo .menu-none{padding:16px 12px;text-align:center;font-size:14px;color:#667085}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label:has(.od)::after,
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item .label:has(.od)::before{grid-row:1 / span 2}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item:disabled{cursor:not-allowed}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item:disabled .label,
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-item:disabled .label :is(b,.od){background:none;color:#98A2B3}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer,#v5-catScrim,#v5-addModal) .combo .menu-none{padding:16px 12px;text-align:center;font-size:14px;color:#667085}
 
 /* multi-select: a checkbox per option, no row fill once picked */
 body[data-v="5"] #v5-drawer :is(.mscombo,.v5rulesel[data-k="v"]) > .menu{min-width:max(100%,280px)}
@@ -3920,9 +3947,9 @@ body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):disabled .chev path{stroke:#D0D5DD}
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) :is(input.text,input.num,input.datetext,.v5inp,select.sel,.pickfield,.combo-btn,.combo > .dmpick,.v5fields .dmpick,.prdate input:not([readonly])):disabled .chev.ph{color:#D0D5DD}
 /* the native select draws the same 20px chevron as the pickers: #667085, #D0D5DD when disabled */
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
-body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) select.sel:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* a disabled picker keeps its own chevron only; the background one is for fields that don't draw one */
 body[data-v="5"] :is(#v5-app,#v5-drawer,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-upload,#v5-addScrim) .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:has(> .chev){background-image:none}
 /* in the editor a picker's chevron is its background, 12px from the right end, enabled or not: disabled, it only turns #D0D5DD
@@ -3934,7 +3961,7 @@ body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disab
 /* Leave year renews on: the menu is as wide as its field, its descriptions wrapping inside it */
 body[data-v="5"] #v5-drawer #v5-panels .pickcombo[data-pick="reset"] > .menu:not(.mdmenu){width:100%;min-width:0;max-width:none}
 body[data-v="5"] #v5-drawer .combo:not(.mdcombo) > :is(.pickfield,.dmpick):disabled:not(.bad){
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 256 256'%3E%3Cpath fill='%23D0D5DD' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23D0D5DD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* number stepper: 36px right padding for the buttons; 26px buttons inset 4px, 2px apart, 4px corners,
    #F2F4F7 with a #667085 chevron, shown on hover or focus (120ms fade); hover #EAECF0, pressed #D0D5DD,
    at the limit #D0D5DD; hidden while the field is disabled */
@@ -3953,6 +3980,29 @@ body[data-v="5"].v5flat :is(#v5-panels .setting-label .desc,#v5-panels .gdesc,.v
 /* Additional Options' Remove: the trash icon in tertiary text; on hover, the red version on a light red fill, as Delete in the ⋯ menus */
 body[data-v="5"] #v5-drawer #v5-panels .rmbtn{color:#667085}
 body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#FEF3F2;color:#D92D20}
+/* V1 (data-v="5") — icons from Figma (Exploration · Lumber Web App, Icons 1106:1201). Each icon-font glyph that has a Figma
+   counterpart is drawn as that icon instead: same 1em box (so the same 12/16/20/24px size) and the same colour (currentColor). */
+body[data-v="5"] :is(.ph,.ph-fill):is(.ph-caret-down,.ph-caret-up,.ph-caret-left,.ph-caret-right,.ph-x,.ph-plus,.ph-trash,.ph-sparkle,.ph-pencil-simple,.ph-magnifying-glass,.ph-lock,.ph-info,.ph-check,.ph-x-circle,.ph-warning,.ph-play-circle,.ph-eye,.ph-eye-slash,.ph-arrow-counter-clockwise)::before{content:"";display:block;flex:none;width:1em;height:1em;
+  background-color:currentColor;-webkit-mask:var(--fig) center / 100% 100% no-repeat;mask:var(--fig) center / 100% 100% no-repeat}
+body[data-v="5"] :is(.ph,.ph-fill).ph-caret-down{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-caret-up{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 12.5L10 7.5L5 12.5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-caret-left{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M12.5 15L7.5 10L12.5 5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-caret-right{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M7.5 15L12.5 10L7.5 5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-x{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M15 5L5 15M5 5L15 15' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-plus{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.0001 4.16699V15.8337M4.16675 10.0003H15.8334' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-trash{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M7.5 2.5H12.5M2.5 5H17.5M15.8333 5L15.2489 13.7661C15.1612 15.0813 15.1174 15.7389 14.8333 16.2375C14.5833 16.6765 14.206 17.0294 13.7514 17.2497C13.235 17.5 12.5759 17.5 11.2578 17.5H8.74221C7.42409 17.5 6.76503 17.5 6.24861 17.2497C5.79396 17.0294 5.41674 16.6765 5.16665 16.2375C4.88259 15.7389 4.83875 15.0813 4.75107 13.7661L4.16667 5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-sparkle{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M3.75008 18.3337V14.167M3.75008 5.83366V1.66699M1.66675 3.75033H5.83341M1.66675 16.2503H5.83341M10.8334 2.50033L9.38827 6.25771C9.15326 6.86874 9.03575 7.17425 8.85302 7.43123C8.69107 7.65899 8.49208 7.85798 8.26432 8.01993C8.00734 8.20266 7.70182 8.32017 7.0908 8.55518L3.33342 10.0003L7.0908 11.4455C7.70183 11.6805 8.00734 11.798 8.26432 11.9807C8.49208 12.1427 8.69107 12.3417 8.85302 12.5694C9.03575 12.8264 9.15326 13.1319 9.38827 13.7429L10.8334 17.5003L12.2786 13.7429C12.5136 13.1319 12.6311 12.8264 12.8138 12.5694C12.9758 12.3417 13.1748 12.1427 13.4025 11.9807C13.6595 11.798 13.965 11.6805 14.576 11.4455L18.3334 10.0003L14.576 8.55518C13.965 8.32017 13.6595 8.20266 13.4025 8.01993C13.1747 7.85798 12.9758 7.65899 12.8138 7.43123C12.6311 7.17425 12.5136 6.86874 12.2786 6.25771L10.8334 2.50033Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-pencil-simple{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M14.9999 8.33326L11.6666 4.99993M2.08325 17.9166L4.90356 17.6032C5.24813 17.5649 5.42042 17.5458 5.58146 17.4937C5.72433 17.4474 5.86029 17.3821 5.98566 17.2994C6.12696 17.2062 6.24954 17.0836 6.49469 16.8385L17.4999 5.83326C18.4204 4.91279 18.4204 3.4204 17.4999 2.49993C16.5795 1.57945 15.0871 1.57945 14.1666 2.49992L3.16136 13.5052C2.91621 13.7503 2.79363 13.8729 2.70045 14.0142C2.61778 14.1396 2.55243 14.2755 2.50618 14.4184C2.45405 14.5794 2.43491 14.7517 2.39662 15.0963L2.08325 17.9166Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-magnifying-glass{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-lock{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 6.66699C5 3.90557 7.23858 1.66699 10 1.66699C12.7614 1.66699 15 3.90557 15 6.66699V7.6256C15.2355 7.6772 15.4615 7.75235 15.68 7.86364C16.3072 8.18322 16.8171 8.69315 17.1367 9.32036C17.3428 9.7248 17.4249 10.1554 17.4632 10.6238C17.5 11.0748 17.5 11.6284 17.5 12.2992V13.5348C17.5 14.2056 17.5 14.7592 17.4632 15.2102C17.4249 15.6786 17.3428 16.1092 17.1367 16.5136C16.8171 17.1408 16.3072 17.6508 15.68 17.9703C15.2755 18.1764 14.8449 18.2586 14.3765 18.2968C13.9255 18.3337 13.3719 18.3337 12.7011 18.3337H7.29894C6.62812 18.3337 6.07448 18.3337 5.62348 18.2968C5.15507 18.2586 4.72448 18.1764 4.32003 17.9703C3.69283 17.6508 3.18289 17.1408 2.86331 16.5136C2.65724 16.1092 2.5751 15.6786 2.53683 15.2102C2.49998 14.7592 2.49999 14.2056 2.5 13.5348V12.2992C2.49999 11.6284 2.49998 11.0748 2.53683 10.6238C2.5751 10.1554 2.65724 9.7248 2.86331 9.32036C3.18289 8.69315 3.69283 8.18322 4.32003 7.86364C4.53845 7.75235 4.76449 7.6772 5 7.6256V6.66699ZM13.3333 6.66699V7.50168H6.66667V6.66699C6.66667 4.82604 8.15905 3.33366 10 3.33366C11.8409 3.33366 13.3333 4.82604 13.3333 6.66699ZM10.8333 12.0837C10.8333 11.6234 10.4602 11.2503 10 11.2503C9.53976 11.2503 9.16667 11.6234 9.16667 12.0837V13.7503C9.16667 14.2106 9.53976 14.5837 10 14.5837C10.4602 14.5837 10.8333 14.2106 10.8333 13.7503V12.0837Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-info{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M9.99992 0.833984C4.93731 0.833984 0.833252 4.93804 0.833252 10.0007C0.833252 15.0633 4.93731 19.1673 9.99992 19.1673C15.0625 19.1673 19.1666 15.0633 19.1666 10.0007C19.1666 4.93804 15.0625 0.833984 9.99992 0.833984ZM9.99992 5.83398C9.53968 5.83398 9.16658 6.20708 9.16658 6.66732C9.16658 7.12755 9.53968 7.50065 9.99992 7.50065H10.0083C10.4685 7.50065 10.8416 7.12755 10.8416 6.66732C10.8416 6.20708 10.4685 5.83398 10.0083 5.83398H9.99992ZM10.8333 10.0007C10.8333 9.54041 10.4602 9.16732 9.99992 9.16732C9.53968 9.16732 9.16658 9.54041 9.16658 10.0007V13.334C9.16658 13.7942 9.53968 14.1673 9.99992 14.1673C10.4602 14.1673 10.8333 13.7942 10.8333 13.334V10.0007Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-check{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.6666 5L7.49992 14.1667L3.33325 10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-x-circle{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M9.99992 0.833984C4.93731 0.833984 0.833252 4.93804 0.833252 10.0007C0.833252 15.0633 4.93731 19.1673 9.99992 19.1673C15.0625 19.1673 19.1666 15.0633 19.1666 10.0007C19.1666 4.93804 15.0625 0.833984 9.99992 0.833984ZM13.0892 6.9114C13.4146 7.23683 13.4146 7.76447 13.0892 8.08991L11.1784 10.0007L13.0892 11.9114C13.4146 12.2368 13.4146 12.7645 13.0892 13.0899C12.7637 13.4153 12.2361 13.4153 11.9107 13.0899L9.99992 11.1792L8.08917 13.0899C7.76374 13.4153 7.2361 13.4153 6.91066 13.0899C6.58523 12.7645 6.58523 12.2368 6.91066 11.9114L8.82141 10.0007L6.91066 8.08991C6.58523 7.76447 6.58523 7.23683 6.91066 6.9114C7.2361 6.58596 7.76374 6.58596 8.08917 6.9114L9.99992 8.82214L11.9107 6.9114C12.2361 6.58596 12.7637 6.58596 13.0892 6.9114Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-warning{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.6771 1.38986C10.246 1.19817 9.75387 1.19817 9.32277 1.38986C8.98983 1.5379 8.77355 1.79867 8.62305 2.01115C8.47508 2.22006 8.31666 2.49374 8.14243 2.79474L1.25313 14.6944C1.07821 14.9965 0.919248 15.271 0.811464 15.504C0.701923 15.7408 0.583086 16.0591 0.62096 16.4224C0.669969 16.8924 0.916253 17.3196 1.29852 17.5975C1.59393 17.8123 1.92892 17.869 2.18872 17.8928C2.44435 17.9163 2.76156 17.9162 3.11063 17.9162H16.8892C17.2383 17.9162 17.5555 17.9163 17.8111 17.8928C18.0709 17.869 18.4059 17.8123 18.7014 17.5975C19.0836 17.3196 19.3299 16.8924 19.3789 16.4224C19.4168 16.0591 19.2979 15.7408 19.1884 15.504C19.0806 15.2711 18.9217 14.9966 18.7468 14.6945L11.8574 2.79471C11.6832 2.49373 11.5248 2.22005 11.3768 2.01115C11.2263 1.79867 11.01 1.5379 10.6771 1.38986ZM10.8333 7.49955C10.8333 7.03932 10.4602 6.66622 9.99996 6.66622C9.53972 6.66622 9.16663 7.03932 9.16663 7.49955V10.8329C9.16663 11.2931 9.53972 11.6662 9.99996 11.6662C10.4602 11.6662 10.8333 11.2931 10.8333 10.8329V7.49955ZM9.99996 13.3329C9.53972 13.3329 9.16663 13.706 9.16663 14.1662C9.16663 14.6265 9.53972 14.9996 9.99996 14.9996H10.0083C10.4685 14.9996 10.8416 14.6265 10.8416 14.1662C10.8416 13.706 10.4685 13.3329 10.0083 13.3329H9.99996Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-play-circle{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M18.3334 10.0003C18.3334 14.6027 14.6025 18.3337 10.0001 18.3337C5.39771 18.3337 1.66675 14.6027 1.66675 10.0003C1.66675 5.39795 5.39771 1.66699 10.0001 1.66699C14.6025 1.66699 18.3334 5.39795 18.3334 10.0003ZM8.94392 13.09L12.8777 10.5611C13.1681 10.3745 13.3132 10.2812 13.3634 10.1625C13.4072 10.0588 13.4072 9.94183 13.3634 9.83815C13.3132 9.71949 13.1681 9.62617 12.8777 9.43954L8.94392 6.91065C8.60935 6.69557 8.44207 6.58803 8.30373 6.59791C8.18318 6.60652 8.0723 6.66705 7.99987 6.76381C7.91675 6.87483 7.91675 7.0737 7.91675 7.47144V12.5292C7.91675 12.927 7.91675 13.1258 7.99987 13.2368C8.0723 13.3336 8.18318 13.3941 8.30373 13.4027C8.44207 13.4126 8.60935 13.3051 8.94392 13.09Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-eye{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.0003 4.16699C5.74617 4.16699 2.95461 7.92103 2.01677 9.40601C1.90328 9.58571 1.84654 9.67556 1.81477 9.81415C1.79091 9.91824 1.79091 10.0824 1.81477 10.1865C1.84654 10.3251 1.90328 10.4149 2.01677 10.5946C2.95461 12.0796 5.74617 15.8337 10.0003 15.8337C14.2545 15.8337 17.0461 12.0796 17.9839 10.5946C18.0974 10.4149 18.1541 10.3251 18.1859 10.1865C18.2098 10.0824 18.2098 9.91824 18.1859 9.81415C18.1541 9.67556 18.0974 9.58571 17.9839 9.40601C17.0461 7.92103 14.2545 4.16699 10.0003 4.16699ZM12.5003 10.0003C12.5003 11.381 11.381 12.5003 10.0003 12.5003C8.61962 12.5003 7.50034 11.381 7.50034 10.0003C7.50034 8.61961 8.61962 7.50033 10.0003 7.50033C11.381 7.50033 12.5003 8.61961 12.5003 10.0003Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-eye-slash{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M8.95245 4.2436C9.29113 4.19353 9.64051 4.16667 10.0003 4.16667C14.2545 4.16667 17.0461 7.9207 17.9839 9.40569C18.0974 9.58542 18.1542 9.67528 18.1859 9.81389C18.2098 9.91799 18.2098 10.0822 18.1859 10.1863C18.1541 10.3249 18.097 10.4154 17.9827 10.5963C17.7328 10.9918 17.3518 11.5476 16.8471 12.1504M5.6036 5.59586C3.80187 6.81808 2.57871 8.51615 2.01759 9.4044C1.90357 9.58489 1.84656 9.67514 1.81478 9.81373C1.79091 9.91783 1.7909 10.082 1.81476 10.1861C1.84652 10.3247 1.90328 10.4146 2.01678 10.5943C2.95462 12.0793 5.74618 15.8333 10.0003 15.8333C11.7157 15.8333 13.1932 15.223 14.4073 14.3972M2.50035 2.5L17.5003 17.5M8.23258 8.23223C7.78017 8.68464 7.50035 9.30964 7.50035 10C7.50035 11.3807 8.61963 12.5 10.0003 12.5C10.6907 12.5 11.3157 12.2202 11.7681 11.7678' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M1.66675 8.33333C1.66675 8.33333 3.33757 6.05685 4.69494 4.69854C6.05232 3.34022 7.92808 2.5 10.0001 2.5C14.1422 2.5 17.5001 5.85786 17.5001 10C17.5001 14.1421 14.1422 17.5 10.0001 17.5C6.58084 17.5 3.69601 15.2119 2.79322 12.0833M6.66675 8.33333H1.66675V3.33333' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 </style>
 
 <!-- ===================== app page (stays mounted behind the drawer) ===================== -->
@@ -4891,14 +4941,15 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
           <span class="v5catlbl" id="v5-catStLbl">Is this state-mandated?</span>
           <div class="v5catopts">
             <label class="opt"><input type="radio" name="v5cat_st" value="yes"><span class="lbl">Yes</span></label>
+            <!-- the state whose law the category follows; asked under Yes -->
+            <div class="nestopt" id="v5-catStateFld" hidden>
+              <span class="v5selclr">
+                <select class="sel" id="v5-catState" aria-label="State" aria-describedby="v5-catStateErr"><option value="" selected disabled hidden>Select</option></select>
+                <button type="button" class="v5selclrbtn" id="v5-catStateClr" aria-label="Remove" data-tip="Remove" hidden><i class="ph-fill ph-x-circle" aria-hidden="true"></i></button>
+              </span>
+              <p class="v5catdlgerr" id="v5-catStateErr" hidden></p>
+            </div>
             <label class="opt"><input type="radio" name="v5cat_st" value="no" checked><span class="lbl">No</span></label>
-          </div>
-        </div>
-        <div class="v5catfld" id="v5-catStateFld" hidden>
-          <label class="v5catlbl" for="v5-catState">State</label>
-          <div>
-            <select class="sel" id="v5-catState" aria-describedby="v5-catStateErr"><option value="">Select state</option></select>
-            <p class="v5catdlgerr" id="v5-catStateErr" hidden></p>
           </div>
         </div>
         <!-- every policy in the category is paid (or not), shows on pay statements (or not), and is in use (or not) as the category says -->
@@ -12430,7 +12481,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
             /* how often, as one answer; all at once (mode) and the interval (timing) are kept from it, out of view.
                Its options, as all the dropdowns in this sentence, are lower case: they are read as part of it */
             pick('freq',freq,[
-              ['once','once a year'],
+              ['once','all at once'],
               ['payperiod','every pay period'],
               ['monthly','every month'],
               ['quarterly','every 3 months'],
@@ -13202,7 +13253,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       var f=el.getAttribute('data-f'), to;
       if(only&&only.indexOf(f)<0) return;
       /* Tenure › Table: each tier has its own limit and earning method */
-      if((f==='earn'||f==='limited')&&window.__tierOwn5&&window.__tierOwn5()) return;
+      if((f==='earn'||f==='limited')&&window.__tierOwn5&&window.__tierOwn5(dst.dataset.tier)) return;
       if(el.type==='radio'){
         to=dst.querySelector('[data-f="'+f+'"][value="'+el.value+'"]');
         if(to) to.checked=el.checked;
@@ -13506,10 +13557,10 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* Accruals › How much leave can users take?: Unlimited, or an earning method (which makes it limited).
      One answer for every tier, stored in each tier's hidden limit row; Unlimited is shown checked while it is "0" */
   function limitedShow(){
-    var on=get(panelOf('t1'),'limited')==='1', own=window.__tierOwn5&&window.__tierOwn5();
+    var on=get(panelOf('t1'),'limited')==='1', own=window.__tiered5&&window.__tiered5();
     TIERS.forEach(function(t){
       var u=panelOf(t.id).querySelector('[data-unlimited]'); if(!u) return;
-      /* Tenure › Table: each tier has its own limit */
+      /* with a tenure, each tier has its own limit */
       if(own) on=get(panelOf(t.id),'limited')==='1';
       if(!on) u.checked=true; else if(u.checked) u.checked=false;
     });
@@ -13524,9 +13575,9 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   }
   document.getElementById('v5-panels').addEventListener('change',function(e){
     var t=e.target; if(!t.checked) return;
-    var own=window.__tierOwn5&&window.__tierOwn5(), pn=t.closest('[data-tier]');
+    var own=window.__tiered5&&window.__tiered5(), pn=t.closest('[data-tier]');
     if(own&&pn){
-      /* Tenure › Table: the answer is this tier's alone */
+      /* with a tenure, the answer is this tier's alone */
       if(window.__markTier5) window.__markTier5(pn.dataset.tier);
       var isU=t.hasAttribute('data-unlimited');
       if(isU||(t.getAttribute('data-f')==='earn'&&get(pn,'limited')!=='1')){
@@ -13534,6 +13585,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         if(r){ r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
         limitedShow();
       }
+      if(window.__cascade5) window.__cascade5();
       return;
     }
     if(t.hasAttribute('data-unlimited')) setLimited('0');
@@ -13693,6 +13745,15 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       spin.appendChild(b);
     });
     wrap.appendChild(spin);
+    /* where CSS can't size a field to its value, the wrapper is sized here: 80px at least, text plus both paddings */
+    var sizes=!(window.CSS&&CSS.supports&&CSS.supports('field-sizing','content')), cv=null;
+    function fit(){
+      if(!sizes) return;
+      cv=cv||document.createElement('canvas').getContext('2d'); if(!cv) return;
+      cv.font=getComputedStyle(input).font;
+      wrap.style.width=Math.max(80,Math.ceil(cv.measureText(input.value||'').width)+12+36+2)+'px';
+    }
+    input.__fit=fit; input.addEventListener('input',fit); input.addEventListener('change',fit); fit();
     /* at the minimum or maximum, the button that would pass it is disabled */
     function limits(){
       var v=parseFloat(input.value), min=input.min===''?null:parseFloat(input.min), max=input.max===''?null:parseFloat(input.max);
@@ -13704,6 +13765,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
 
   document.querySelectorAll('#v5-panels input.num[type=number]').forEach(enhance);
   window.__enhanceNum5=enhance;
+  window.__fitNum5=function(i){ if(i.__fit) i.__fit(); };
 })();
 
 /* ---- on-demand settings can be taken back off again ---- */
@@ -14081,7 +14143,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       /* the earning method shows as soon as it is chosen; the amount joins it once entered */
       add('accruals','Employees get '+(set(panel,'fixedAmount')?'<b>'+qty(get(panel,'fixedAmount'),u)+'</b> a year':'a <b>fixed amount</b> each year')+', added '+
         (get(panel,'mode')==='once'
-          ? '<b>once a year</b>, at the <b>'+(get(panel,'onceAt')==='end'?'end':'start')+' of the accrual year</b>'
+          ? '<b>all at once</b>, at the <b>'+(get(panel,'onceAt')==='end'?'end':'start')+' of the accrual year</b>'
           : '<b>every '+(EVERY[get(panel,'timing')]||'pay period')+'</b>'+
             /* where in each period */
             (get(panel,'addAt')==='anniversary'?' on each employee\u2019s <b>work anniversary date</b>':', on the <b>'+(get(panel,'addAt')==='end'?'last':'first')+' day of the period</b>'))+'.');
@@ -14552,7 +14614,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
         return '<tr data-code="'+e.code+'"><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+esc(initials(e.name))+'</span>'+
           '<span class="v5empid"><span class="v5empname">'+esc(e.name)+'</span><span class="v5empcode">'+e.code+'</span></span></span></td>'+
           '<td>'+e.acc+'</td><td class="num">'+(Math.round(e.bal*100)/100)+'</td>'+
-          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
+          '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(e.name)+'" aria-haspopup="menu" aria-expanded="false"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
       }).join('');
       /* no users: the table keeps its headers and says so under them; a search with no match hides it */
       rows.closest('table').hidden=!list.length&&!!all.length;
@@ -14778,7 +14840,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
      (mode and timing are worked out from the accrual cycle, freq, so they go with it) */
   var OWN=['every','fixedAmount','freq','mode','timing','onceAt','addAt','minWorked','minBal','maxBal','eolCarryMax','usage','minReq','reqStep','eolMinPay','eolMaxPay'];
   /* the form's own answers: how often (freq) and, once a year, when in the accrual year (onceAt) */
-  var FREQ=[['once','once a year'],['payperiod','every pay period'],['monthly','every month'],['quarterly','every 3 months'],['semiannual','every 6 months']];
+  var FREQ=[['once','all at once'],['payperiod','every pay period'],['monthly','every month'],['quarterly','every 3 months'],['semiannual','every 6 months']];
   var ONCE=[['start','start of the accrual year'],['end','end of the accrual year']];
   /* through the year: where in each period (the form's addAt) */
   var ADDAT=[['start','first day'],['end','last day'],['anniversary','anniversary date']];
@@ -14825,7 +14887,19 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     return 't1';
   }
   /* a tier the admin has not set follows the reference tier's type */
-  var typeSet={};
+  var typeSet={}, TKEYS=['limited=0#1','limited=1#1','earn=worked#1','earn=fixed#1'];
+  /* pre-filling only: a tier the admin sets passes its type down to the tiers below it that they haven't set themselves; the tiers above are left alone */
+  function cascade(){
+    var list=tiers(), k, prev, cur, a, b, changed;
+    for(k=1;k<list.length;k++){
+      if(typeSet[list[k].id]) continue;
+      prev=window.__editor5.snap(list[k-1].id); cur=window.__editor5.snap(list[k].id); changed=false;
+      TKEYS.forEach(function(key){ if(key in prev.f&&cur.f[key]!==prev.f[key]){ cur.f[key]=prev.f[key]; changed=true; } });
+      if(changed) window.__editor5.restore(list[k].id,cur);
+    }
+    fixUnl();
+  }
+  window.__cascade5=cascade;
   function fixUnl(){
     tiers().forEach(function(t){ var p=P(t.id), u=p.querySelector('[data-unlimited]'); if(u&&!limitedOn(p)) u.checked=true; });
   }
@@ -14867,7 +14941,8 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       var own=window.__editor5.snap(t.id), x=JSON.parse(JSON.stringify(o));
       /* a tier's own amount starts as the reference tier's, so no tier is left blank */
       OWN.forEach(function(f){ var k=f+'#1'; if(k in own.f&&own.f[k]!=='') x.f[k]=own.f[k]; });
-      if(typeSet[t.id]) ['limited=0#1','limited=1#1','earn=worked#1','earn=fixed#1'].forEach(function(k){ if(k in own.f) x.f[k]=own.f[k]; });
+      /* a tier's type is its own: tiers the admin hasn't set are pre-filled by cascade(), from the tier above */
+      TKEYS.forEach(function(k){ if(k in own.f) x.f[k]=own.f[k]; });
       /* its accrual cycle's face and menu stay its own too */
       if(own.c['freq#1']&&own.f['freq#1']!=='') x.c['freq#1']=own.c['freq#1'];
       ['onceAt#1','addAt#1'].forEach(function(k){ if(own.c[k]&&own.f[k]) x.c[k]=own.c[k]; });
@@ -14878,13 +14953,22 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
   /* the answers that are one for the policy are the reference tier's to change; the other tiers' are read-only */
   var SH='[data-f="unit"],[data-f="earn"],select.unitsel,.pickcombo[data-pick="reset"] .combo-btn,.mdcombo[data-md="resetMonth"] .mdbtn';
   function applyShared(){
-    var tb=on()&&tiered(), r=tb?ref():'t1';
+    var tn=tiered(), tb=on()&&tn, r=tb?ref():'t1', all=tiers(), types={};
+    all.forEach(function(t){ types[t.id]=typeOf(t.id); });
     document.querySelectorAll('#v5-panels > [role="tabpanel"]').forEach(function(p){
       var lock=p.dataset.tier!==r;
-      p.querySelectorAll(SH).forEach(function(e){ e.disabled=lock; });
+      p.querySelectorAll(SH).forEach(function(e){ e.disabled=lock&&!(tn&&e.getAttribute('data-f')==='earn'); });
+      if(!tn) return;
+      /* hours worked and a fixed amount can't be mixed across tiers; Unlimited can sit beside either */
+      var others=all.filter(function(t){ return t.id!==p.dataset.tier&&typeSet[t.id]; }).map(function(t){ return types[t.id]; });
+      var w=others.indexOf('worked')>-1, f=others.indexOf('fixed')>-1;
+      var rw=p.querySelector('[data-f="earn"][value="worked"]'), rf=p.querySelector('[data-f="earn"][value="fixed"]');
+      if(rw) rw.disabled=f; if(rf) rf.disabled=w;
     });
   }
-  window.__tierOwn5=function(){ return on()&&tiered(); };
+  window.__tiered5=function(){ return tiered(); };
+  /* a tier keeps its own limit and method in Table, and in Tabs once it has been set */
+  window.__tierOwn5=function(){ return tiered(); };
   window.__markTier5=function(id){ typeSet[id]=true; };
   window.__srcTier5=function(){ return on()&&tiered()?ref():'t1'; };
   function showRef(){
@@ -14935,11 +15019,12 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       if(inp.dataset.tf==='earnType'){ inp.value=typeOf(inp.dataset.tier); return; }
       var e=el(P(inp.dataset.tier),inp.dataset.tf); inp.value=e?e.value:'';
       if(inp.dataset.tf==='onceAt'||inp.dataset.tf==='addAt') inp.value=inp.value||'start';
+      if(window.__fitNum5) window.__fitNum5(inp);
     });
-    /* hours worked and a fixed amount can't be mixed (either can sit beside Unlimited), and an unlimited tier has no other settings */
+    /* hours worked and a fixed amount can't be mixed (either can sit beside Unlimited), counting only tiers the admin has set (a pre-filled one follows the tier above); an unlimited tier has no other settings */
     var types={}; list.forEach(function(t){ types[t.id]=typeOf(t.id); });
     box.querySelectorAll('select[data-tf="earnType"]').forEach(function(sl){
-      var others=list.filter(function(t){ return t.id!==sl.dataset.tier; }).map(function(t){ return types[t.id]; });
+      var others=list.filter(function(t){ return t.id!==sl.dataset.tier&&typeSet[t.id]; }).map(function(t){ return types[t.id]; });
       var hasW=others.indexOf('worked')>-1, hasF=others.indexOf('fixed')>-1;
       [].forEach.call(sl.options,function(o){ o.disabled=o.value===''||(o.value==='fixed'&&hasW)||(o.value==='worked'&&hasF); });
     });
@@ -14993,7 +15078,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
       typeSet[id]=true;
       o.f['limited=0#1']=!lim; o.f['limited=1#1']=lim;
       o.f['earn=worked#1']=v==='worked'; o.f['earn=fixed#1']=v==='fixed';
-      window.__editor5.restore(id,o); fixUnl();
+      window.__editor5.restore(id,o); fixUnl(); cascade();
       window.__afterSync5(P(ref()));
       return;
     }
@@ -15017,7 +15102,7 @@ body[data-v="5"] #v5-drawer #v5-panels .rmbtn:hover:not(:disabled){background:#F
     window.__afterSync5(P(on()&&tiered()?ref():'t1'));
   }
   document.addEventListener('v5look',relayout);
-  store.addEventListener('change',function(){ window.__afterSync5(P(on()&&tiered()?ref():'t1')); });
+  store.addEventListener('change',function(){ if(tiered()) cascade(); window.__afterSync5(P(on()&&tiered()?ref():'t1')); });
   relayout();
 })();
 </script>
@@ -15174,7 +15259,7 @@ window.__hasErr5=function(sec){
     btn.querySelector('.txt').innerHTML=opts.map(function(o){
       return '<span'+(o.selected?'':' class="ghost" aria-hidden="true"')+'>'+esc(o.textContent)+'</span>';
     }).join('');
-    c.querySelector('.menu-list').innerHTML=opts.map(function(o){
+    c.querySelector('.menu-list').innerHTML=opts.filter(function(o){ return !o.hidden; }).map(function(o){
       return '<button type="button" class="menu-item" role="option" data-value="'+esc(o.value)+'" aria-selected="'+o.selected+'">'+
         /* an option's secondary text (data-desc) is its second line; the face shows only the first */
         '<span class="label">'+esc(o.textContent)+(o.dataset.desc?'<span class="od">'+esc(o.dataset.desc)+'</span>':'')+'</span></button>';
@@ -15187,7 +15272,7 @@ window.__hasErr5=function(sec){
   function closeAll(except){ combos.forEach(function(c){ if(c!==except) close(c); }); }
   function refresh(){ combos.forEach(paint); }
 
-  document.querySelectorAll('#v5-drawer select.sel, #v5-addModal select.sel, #v5-vacDrawer select.sel').forEach(build);
+  document.querySelectorAll('#v5-drawer select.sel, #v5-addModal select.sel, #v5-vacDrawer select.sel, #v5-catScrim select.sel').forEach(build);
   refresh();
   /* selects added later (a Vacation Payout override row) get the same dropdown; removed ones are let go */
   window.__selcomboAdd5=function(root){
@@ -15707,7 +15792,7 @@ window.__hasErr5=function(sec){
     });
     return g;
   }
-  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function item(act,label,icon,cls,dis){
     return '<button type="button" role="menuitem" data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(dis?' disabled title="'+dis+'"':'')+'>'+icon+label+'</button>';
   }
@@ -15734,7 +15819,7 @@ window.__hasErr5=function(sec){
     return '<div class="v5polrow" role="row" data-i="'+i+'"><span class="nm" role="cell" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+
       '<span role="cell">'+fx+'</span><span class="n" role="cell">'+p.emp+'</span>'+
       '<span class="act" role="cell"><button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(p.name)+'">'+
-      '<svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 17.5V12.5M13.3333 15H18.3333M10 12.5H6.66667C5.11353 12.5 4.33696 12.5 3.72439 12.7537C2.90763 13.092 2.25871 13.741 1.9204 14.5577C1.66667 15.1703 1.66667 15.9469 1.66667 17.5M12.9167 2.7423C14.1383 3.23679 15 4.43443 15 5.83333C15 7.23224 14.1383 8.42988 12.9167 8.92437M11.25 5.83333C11.25 7.67428 9.75762 9.16667 7.91667 9.16667C6.07572 9.16667 4.58333 7.67428 4.58333 5.83333C4.58333 3.99238 6.07572 2.5 7.91667 2.5C9.75762 2.5 11.25 3.99238 11.25 5.83333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
+      '<svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8334 17.5V12.5M13.3334 15H18.3334M10.0001 12.5H6.66675C5.11361 12.5 4.33704 12.5 3.72447 12.7537C2.90771 13.092 2.2588 13.741 1.92048 14.5577C1.66675 15.1703 1.66675 15.9469 1.66675 17.5M12.9167 2.7423C14.1383 3.23679 15.0001 4.43443 15.0001 5.83333C15.0001 7.23224 14.1383 8.42988 12.9167 8.92437M11.2501 5.83333C11.2501 7.67428 9.7577 9.16667 7.91675 9.16667C6.0758 9.16667 4.58341 7.67428 4.58341 5.83333C4.58341 3.99238 6.0758 2.5 7.91675 2.5C9.7577 2.5 11.2501 3.99238 11.2501 5.83333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
       /* a policy assigned to users can't be deleted until they're moved off it */
       kebab(p.name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',p.emp?'Assigned to users, so it can\u2019t be deleted. Move them off it first.':''))+'</span></div>';
   }
@@ -15870,7 +15955,7 @@ window.__hasErr5=function(sec){
     var name=row.firstElementChild.textContent, cell=row.lastElementChild;
     cell.classList.add('act');
     cell.innerHTML='<span class="v5polkebab"><button type="button" data-tip="More Options" aria-haspopup="menu" aria-expanded="false" aria-label="More options for '+esc(name)+'">'+
-      '<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
+      '<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
       '<span class="v5polmenu" role="menu" hidden><button type="button" role="menuitem" data-act="edit"><i class="ph ph-pencil-simple ic20" aria-hidden="true"></i>Edit</button>'+
       '<button type="button" role="menuitem" class="del" data-act="delete"><i class="ph ph-trash ic20" aria-hidden="true"></i>Delete</button></span></span>';
     cell.addEventListener('click',function(e){
@@ -15939,7 +16024,7 @@ window.__hasErr5=function(sec){
     var el=document.createElement('div'); el.className='toast'; el.textContent=t;
     document.body.appendChild(el); setTimeout(function(){ el.remove(); },3000);
   }
-  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var KEBAB='<svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var I={edit:'<i class="ph ph-pencil-simple ic20" aria-hidden="true"></i>',
     del:'<i class="ph ph-trash ic20" aria-hidden="true"></i>'};
   function item(act,label,icon,cls,dis){
@@ -15950,7 +16035,7 @@ window.__hasErr5=function(sec){
       '<span class="v5polmenu" role="menu" hidden>'+items+'</span></span>';
   }
   function assign(name){
-    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 17.5V12.5M13.3333 15H18.3333M10 12.5H6.66667C5.11353 12.5 4.33696 12.5 3.72439 12.7537C2.90763 13.092 2.25871 13.741 1.9204 14.5577C1.66667 15.1703 1.66667 15.9469 1.66667 17.5M12.9167 2.7423C14.1383 3.23679 15 4.43443 15 5.83333C15 7.23224 14.1383 8.42988 12.9167 8.92437M11.25 5.83333C11.25 7.67428 9.75762 9.16667 7.91667 9.16667C6.07572 9.16667 4.58333 7.67428 4.58333 5.83333C4.58333 3.99238 6.07572 2.5 7.91667 2.5C9.75762 2.5 11.25 3.99238 11.25 5.83333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    return '<button type="button" class="v5polassign" data-tip="Assign Users" aria-label="Assign users to '+esc(name)+'"><svg class="assignic" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8334 17.5V12.5M13.3334 15H18.3334M10.0001 12.5H6.66675C5.11361 12.5 4.33704 12.5 3.72447 12.7537C2.90771 13.092 2.2588 13.741 1.92048 14.5577C1.66675 15.1703 1.66675 15.9469 1.66675 17.5M12.9167 2.7423C14.1383 3.23679 15.0001 4.43443 15.0001 5.83333C15.0001 7.23224 14.1383 8.42988 12.9167 8.92437M11.2501 5.83333C11.2501 7.67428 9.7577 9.16667 7.91675 9.16667C6.0758 9.16667 4.58341 7.67428 4.58341 5.83333C4.58341 3.99238 6.0758 2.5 7.91675 2.5C9.7577 2.5 11.2501 3.99238 11.2501 5.83333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   }
   function editDel(name,lock){ return kebab(name,item('edit','Edit',I.edit)+item('delete','Delete',I.del,'del',lock)); }
 
@@ -16068,7 +16153,7 @@ window.__hasErr5=function(sec){
       return '<tr><td class="nm"><span class="v5empwho"><span class="v5empav" aria-hidden="true">'+initials(p[0])+'</span>'+
         '<span class="v5empid"><span class="v5empname">'+esc(p[0])+'</span><span class="v5empcode">E20'+(11+i)+'</span></span></span></td>'+
         '<td>'+p[1]+'</td><td>\u2014</td><td>Active</td>'+
-        '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8333 10C10.8333 10.4602 10.4602 10.8333 10 10.8333C9.53976 10.8333 9.16667 10.4602 9.16667 10C9.16667 9.53976 9.53976 9.16667 10 9.16667C10.4602 9.16667 10.8333 9.53976 10.8333 10ZM10.8333 4.16667C10.8333 4.6269 10.4602 5 10 5C9.53976 5 9.16667 4.6269 9.16667 4.16667C9.16667 3.70643 9.53976 3.33333 10 3.33333C10.4602 3.33333 10.8333 3.70643 10.8333 4.16667ZM10.8333 15.8333C10.8333 16.2936 10.4602 16.6667 10 16.6667C9.53976 16.6667 9.16667 16.2936 9.16667 15.8333C9.16667 15.3731 9.53976 15 10 15C10.4602 15 10.8333 15.3731 10.8333 15.8333Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
+        '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
     }).join('');
     document.getElementById('v5-vacAppEmptyTxt').textContent=v?'Add users to apply this payout to them.':'Users are assigned once the payout is created.';
     document.getElementById('v5-vacAppEmpty').hidden=!!list.length;
@@ -16323,7 +16408,11 @@ window.__hasErr5=function(sec){
     stateErr.textContent=msg; stateErr.hidden=!msg;
     if(msg) state.setAttribute('aria-invalid','true'); else state.removeAttribute('aria-invalid');
   }
-  state.addEventListener('change',function(){ if(!stateErr.hidden) sayState(''); });
+  /* the × shows once a state is chosen; it takes the field back to its placeholder and keeps focus on it */
+  var stateClr=document.getElementById('v5-catStateClr');
+  function syncClr(){ stateClr.hidden=!state.value; }
+  state.addEventListener('change',function(){ if(!stateErr.hidden) sayState(''); syncClr(); });
+  stateClr.addEventListener('click',function(){ state.value=''; syncClr(); (state.closest('.selcombo')?state.closest('.selcombo').querySelector('.combo-btn'):state).focus(); });
   function say(msg){
     err.textContent=msg; err.hidden=!msg;
     if(msg) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');
@@ -16356,7 +16445,7 @@ window.__hasErr5=function(sec){
     var m=window.__catMeta5.get(edit||'');
     sayState('');
     box.querySelector('[name="v5cat_st"][value="'+(edit&&m.state?'yes':'no')+'"]').checked=true;
-    state.value=edit&&m.state?m.state:'';
+    state.value=edit&&m.state?m.state:''; syncClr();
     inp.value=edit?(m.base||edit):''; say('');
     box.querySelector('[name="v5cat_paid"][value="'+(edit?m.paid:'paid')+'"]').checked=true;
     box.querySelector('[name="v5cat_ptype"]').value=edit&&m.paid==='paid'?m.type:'sick';
@@ -16381,12 +16470,13 @@ window.__hasErr5=function(sec){
   /* Save & New: saves, then opens a blank one */
   function submitIt(next){
     var base=inp.value.trim().replace(/\s+/g,' '), name=base, st=isSt();
-    if(!base){ say('Enter a category name'); inp.focus(); return; }
-    if(st){
-      if(!state.value){ sayState('Select a state'); state.focus(); return; }
-      name=base+'('+state.value+')';
-    }
-    if(taken(name)){ if(st){ sayState('“'+name+'” already exists'); state.focus(); } else{ say('“'+name+'” already exists'); inp.focus(); } return; }
+    /* the name and, when state-mandated, the state are both required: each missing one is flagged, and nothing is saved */
+    var noName=!base, noState=st&&!state.value;
+    if(noName) say('Enter a category name');
+    if(noState) sayState('Select a state');
+    if(noName||noState){ (noName?inp:(state.closest('.selcombo')?state.closest('.selcombo').querySelector('.combo-btn'):state)).focus(); return; }
+    if(st) name=base+'('+state.value+')';
+    if(taken(name)){ if(st){ sayState('“'+name+'” already exists'); (state.closest('.selcombo')?state.closest('.selcombo').querySelector('.combo-btn'):state).focus(); } else{ say('“'+name+'” already exists'); inp.focus(); } return; }
     var a=at;
     var paid=box.querySelector('[name="v5cat_paid"]:checked').value;
     var meta={paid:paid,type:box.querySelector('[name="'+(paid==='paid'?'v5cat_ptype':'v5cat_utype')+'"]').value,
