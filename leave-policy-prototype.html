@@ -3003,7 +3003,7 @@ body[data-v="4"] .v4upleave p{padding:0 24px 20px;font-size:14px;color:#475467}
 @media (max-width:560px){body[data-v="4"] .v4file{flex-wrap:wrap}}
 
 /* ---- V5 Upload: policies read from documents, reviewed and created one by one on a full page ---- */
-body:not([data-v="5"]) #v5-upload,body:not([data-v="5"]) #v5-upLeaveScrim,body:not([data-v="5"]) #v5-viewScrim,body:not([data-v="5"]) #v5-tenScrim,body:not([data-v="5"]) #v5-tenDrawer,body:not([data-v="5"]) #v5-vacScrim,body:not([data-v="5"]) #v5-vacDrawer{display:none!important}
+body:not([data-v="5"]) #v5-upload,body:not([data-v="5"]) #v5-upLeaveScrim,body:not([data-v="5"]) #v5-exitScrim,body:not([data-v="5"]) #v5-viewScrim,body:not([data-v="5"]) #v5-tenScrim,body:not([data-v="5"]) #v5-tenDrawer,body:not([data-v="5"]) #v5-vacScrim,body:not([data-v="5"]) #v5-vacDrawer{display:none!important}
 /* under the Leave Category list: Add Category and Upload, as blue text buttons */
 body[data-v="5"] .v5catacts{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:0}
 /* Add Category dialog (Figma 778:34295): title over caption, the name field, Cancel and Add Category */
@@ -3375,6 +3375,9 @@ body[data-v="5"] .v5done-bg{position:absolute;left:-120px;top:-120px;pointer-eve
 body[data-v="5"] .v5done-hd{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px 24px 16px}
 body[data-v="5"] .v5done-ic{display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;border:8px solid #ECFDF3;border-radius:28px;background:#DCFAE6;color:#079455}
 body[data-v="5"] .v5done-ic svg{display:block;flex:none}
+/* Exit's confirm: the same dialog, its icon a gray x */
+body[data-v="5"] #v5-exitScrim{z-index:60}
+body[data-v="5"] .v5done-ic.v5exit-ic{border-color:#F9FAFB;background:#F2F4F7;color:#667085}
 body[data-v="5"] .v5done-txt{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 body[data-v="5"] .v5done-txt h2{margin:0;font-size:18px;line-height:28px;font-weight:600;color:#101828}
 body[data-v="5"] .v5done-txt p{margin:0;font-size:14px;line-height:20px;font-weight:400;color:#475467}
@@ -5754,6 +5757,28 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     <div class="v5done-ft">
       <button type="button" class="v5done-btn" id="v5-doneAssign">Assign Users</button>
       <button type="button" class="v5done-btn pri" id="v5-doneOk">Done</button>
+    </div>
+  </div>
+</div>
+<!-- V1: Exit while creating a leave or vacation policy asks first (the success dialog's frame, a gray x for its icon).
+     Exit Without Saving leaves; Save & Exit creates the policy, as Create Policy does, and goes back to Settings -->
+<div class="empmodal-scrim" id="v5-exitScrim" hidden>
+  <div class="v5done" role="alertdialog" aria-modal="true" aria-labelledby="v5-exitTitle" aria-describedby="v5-exitText">
+    <svg class="v5done-bg" width="336" height="336" viewBox="0 0 336 336" fill="none" aria-hidden="true">
+      <g stroke="#EAECF0"><circle cx="168" cy="168" r="47.5"/><circle cx="168" cy="168" r="71.5"/><circle cx="168" cy="168" r="95.5"/>
+      <circle cx="168" cy="168" r="119.5"/><circle cx="168" cy="168" r="143.5"/><circle cx="168" cy="168" r="167.5"/></g>
+    </svg>
+    <div class="v5done-hd">
+      <span class="v5done-ic v5exit-ic" aria-hidden="true"><i class="ph ph-x ic24" aria-hidden="true"></i></span>
+      <div class="v5done-txt">
+        <h2 id="v5-exitTitle">Are you sure you want to exit?</h2>
+        <p id="v5-exitText">You can save this <span id="v5-exitWhat">leave policy</span> now and it will show up under <b id="v5-exitList">Leave Policies</b> in <b>Time Off</b> settings.</p>
+      </div>
+    </div>
+    <button type="button" class="v5done-x" id="v5-exitX" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+    <div class="v5done-ft">
+      <button type="button" class="v5done-btn" id="v5-exitDiscard">Exit Without Saving</button>
+      <button type="button" class="v5done-btn pri" id="v5-exitSave">Save &amp; Exit</button>
     </div>
   </div>
 </div>
@@ -17036,6 +17061,14 @@ window.__hasErr5=function(sec){
   var dScrim=document.getElementById('v5-doneScrim'), dBox=dScrim.querySelector('.v5done'), dAt=null;
   window.__doneDlg5=function(o){
     dAt=o;
+    /* Exit › Save & Exit: no dialog, straight back to Settings with a note of what was created */
+    if(window.__quietDone5){
+      if(o.onDone) o.onDone();
+      document.querySelectorAll('.toast').forEach(function(x){ x.remove(); });
+      var t=document.createElement('div'); t.className='toast'; t.textContent='\u201c'+o.name+'\u201d created';
+      document.body.appendChild(t); setTimeout(function(){ t.remove(); },3000);
+      return;
+    }
     document.getElementById('v5-doneTitle').textContent=o.title;
     document.getElementById('v5-doneName').textContent=o.name;
     document.getElementById('v5-doneAssign').textContent=o.assign||'Assign Users';
@@ -17653,5 +17686,62 @@ window.__hasErr5=function(sec){
   ['scroll','wheel','input','mousedown'].forEach(function(t){ document.addEventListener(t,hide,true); });
   window.addEventListener('resize',hide);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+})();
+</script>
+<script>
+/* V1 (data-v="5") — Exit while creating a new leave policy or a new vacation policy asks first.
+   Editing keeps Exit as it was. Exit Without Saving does what Exit did; Save & Exit runs Create Policy:
+   if it passes, the policy is created and the page closes to Settings (no success dialog), otherwise the required fields show */
+(function(){
+  "use strict";
+  var scrim=document.getElementById('v5-exitScrim'), box=scrim.querySelector('.v5done');
+  var leaveExit=document.getElementById('v5-cancelBtn'), vacExit=document.getElementById('v5-vacExit');
+  var at=null, pass=false;
+  function creating(btn){
+    if(btn===leaveExit) return !!window.__edit5&&window.__edit5.mode()==='new';
+    return document.getElementById('v5-vacPageTitle').dataset.empty==='New Vacation Policy';
+  }
+  function open(btn){
+    at=btn;
+    var vac=btn===vacExit;
+    document.getElementById('v5-exitWhat').textContent=vac?'vacation policy':'leave policy';
+    document.getElementById('v5-exitList').textContent=vac?'Vacation Policies':'Leave Policies';
+    scrim.hidden=false;
+    document.getElementById('v5-exitSave').focus();
+  }
+  function close(refocus){
+    scrim.hidden=true;
+    if(refocus&&at&&document.contains(at)) at.focus();
+  }
+  /* ahead of Exit's own handlers: hold the click until the admin answers */
+  document.addEventListener('click',function(e){
+    if(document.body.dataset.v!=='5'||pass) return;
+    var b=e.target.closest&&e.target.closest('#v5-cancelBtn,#v5-vacExit');
+    if(!b||!creating(b)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    open(b);
+  },true);
+  document.getElementById('v5-exitDiscard').addEventListener('click',function(){
+    close(false);
+    pass=true; try{ at.click(); } finally{ pass=false; }
+  });
+  document.getElementById('v5-exitSave').addEventListener('click',function(){
+    close(false);
+    var vac=at===vacExit;
+    /* the success dialog is skipped: Save & Exit goes straight back to Settings */
+    window.__quietDone5=true;
+    try{ document.getElementById(vac?'v5-vacPageSave':'v5-saveBtn').click(); } finally{ window.__quietDone5=false; }
+  });
+  document.getElementById('v5-exitX').addEventListener('click',function(){ close(true); });
+  scrim.addEventListener('click',function(e){ if(e.target===scrim) close(true); });
+  document.addEventListener('keydown',function(e){
+    if(scrim.hidden) return;
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(true); return; }
+    if(e.key!=='Tab') return;
+    var f=[].slice.call(box.querySelectorAll('button')), a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
+    else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
+    else if(!box.contains(document.activeElement)){ e.preventDefault(); a.focus(); }
+  },true);
 })();
 </script>
