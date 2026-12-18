@@ -2494,19 +2494,21 @@ body[data-v="5"] #v5-panels .section > .addwrap{padding-top:16px;border-top:1px 
 /* the menu opens below its button, or above it when the viewport has no room below (set as it opens) */
 body[data-v="5"] #v5-panels .addwrap .addmenu.up{top:auto;bottom:calc(100% + 2px)}
 @media (max-width:560px){body[data-v="5"] #v5-panels .section{padding:20px}}
-/* tier tabs, when the policy has tenure: V1's chips, one per tier, under Policy Details */
-body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;overflow:visible}
-body[data-v="5"] .editor__main > .tabs .tierslabel{font-size:14px;font-weight:400;color:#667085;white-space:nowrap;margin-right:4px}
-body[data-v="5"] .editor__main > .tabs .tab{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #D0D5DD;border-radius:99px;
-  background:#fff;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#344054}
-body[data-v="5"] .editor__main > .tabs .tab:hover{background:#F9FAFB;color:#101828}
-body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]{background:var(--blue-soft);border-color:#2970FF;color:#2970FF}
-body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]::after{display:none}
-body[data-v="5"] .editor__main > .tabs .tab:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(41,112,255,.16)}
+/* tier tabs, when the policy has tenure: underline tabs, one per tier, under Policy Details — 14px semibold,
+   #344054, the selected one #101828 with a 2px blue line on the light gray rule that runs under them all */
+body[data-v="5"] .editor__main > .tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:24px;margin:0;padding:0;border:0;background:none;overflow:visible;
+  box-shadow:inset 0 -2px 0 #F2F4F7}
+body[data-v="5"] .editor__main > .tabs .tierslabel{align-self:center;font-size:14px;font-weight:400;color:#667085;white-space:nowrap;margin-right:-8px}
+body[data-v="5"] .editor__main > .tabs .tab{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 4px;border:0;border-radius:0;
+  background:none;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:#344054}
+body[data-v="5"] .editor__main > .tabs .tab:hover{background:none;color:#101828}
+body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]{background:none;color:#101828}
+body[data-v="5"] .editor__main > .tabs .tab[aria-selected="true"]::after{content:"";display:block;position:absolute;left:0;right:0;top:auto;bottom:0;height:2px;background:#2970FF;border-radius:0}
+body[data-v="5"] .editor__main > .tabs .tab:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(41,112,255,.32);border-radius:4px}
 body[data-v="5"].no-tiers5 .editor__main > .tabs{display:none}
-/* White layout: the tier tabs sit on the divider under them, its line running on from the last tab —
-   the section below is drawn up by the tabs' half height and the 40px gap plus half its 2px rule, 57px */
-body[data-v="5"].v5flat .editor__main > .tabs{position:relative;z-index:1;width:fit-content;max-width:100%;background:#fff;margin-bottom:-57px}
+/* White layout: the tabs stand on the divider under them — the section below is drawn up by the 40px gap
+   and its 2px rule, so that rule is the tabs' own line and the selected tab's blue line covers it */
+body[data-v="5"].v5flat .editor__main > .tabs{position:relative;z-index:1;width:auto;max-width:100%;background:none;box-shadow:none;margin-bottom:-42px}
 body[data-v="5"] .editor__main > .tabs .tab[hidden]{display:none}
 
 /* Policy Details fields (were the Policy Settings panel): name, category, tenure, pay */
@@ -4003,6 +4005,11 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-play-circle{--fig:url("data:image/svg+xml,
 body[data-v="5"] :is(.ph,.ph-fill).ph-eye{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.0003 4.16699C5.74617 4.16699 2.95461 7.92103 2.01677 9.40601C1.90328 9.58571 1.84654 9.67556 1.81477 9.81415C1.79091 9.91824 1.79091 10.0824 1.81477 10.1865C1.84654 10.3251 1.90328 10.4149 2.01677 10.5946C2.95461 12.0796 5.74617 15.8337 10.0003 15.8337C14.2545 15.8337 17.0461 12.0796 17.9839 10.5946C18.0974 10.4149 18.1541 10.3251 18.1859 10.1865C18.2098 10.0824 18.2098 9.91824 18.1859 9.81415C18.1541 9.67556 18.0974 9.58571 17.9839 9.40601C17.0461 7.92103 14.2545 4.16699 10.0003 4.16699ZM12.5003 10.0003C12.5003 11.381 11.381 12.5003 10.0003 12.5003C8.61962 12.5003 7.50034 11.381 7.50034 10.0003C7.50034 8.61961 8.61962 7.50033 10.0003 7.50033C11.381 7.50033 12.5003 8.61961 12.5003 10.0003Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-eye-slash{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M8.95245 4.2436C9.29113 4.19353 9.64051 4.16667 10.0003 4.16667C14.2545 4.16667 17.0461 7.9207 17.9839 9.40569C18.0974 9.58542 18.1542 9.67528 18.1859 9.81389C18.2098 9.91799 18.2098 10.0822 18.1859 10.1863C18.1541 10.3249 18.097 10.4154 17.9827 10.5963C17.7328 10.9918 17.3518 11.5476 16.8471 12.1504M5.6036 5.59586C3.80187 6.81808 2.57871 8.51615 2.01759 9.4044C1.90357 9.58489 1.84656 9.67514 1.81478 9.81373C1.79091 9.91783 1.7909 10.082 1.81476 10.1861C1.84652 10.3247 1.90328 10.4146 2.01678 10.5943C2.95462 12.0793 5.74618 15.8333 10.0003 15.8333C11.7157 15.8333 13.1932 15.223 14.4073 14.3972M2.50035 2.5L17.5003 17.5M8.23258 8.23223C7.78017 8.68464 7.50035 9.30964 7.50035 10C7.50035 11.3807 8.61963 12.5 10.0003 12.5C10.6907 12.5 11.3157 12.2202 11.7681 11.7678' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M1.66675 8.33333C1.66675 8.33333 3.33757 6.05685 4.69494 4.69854C6.05232 3.34022 7.92808 2.5 10.0001 2.5C14.1422 2.5 17.5001 5.85786 17.5001 10C17.5001 14.1421 14.1422 17.5 10.0001 17.5C6.58084 17.5 3.69601 15.2119 2.79322 12.0833M6.66675 8.33333H1.66675V3.33333' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+/* V1 (data-v="5") — accrual cycle without Scenarios › Pick the day in each period: "at anniversary date" as text */
+body[data-v="5"]:not(.v5addat) #v5-drawer .accstart > .pickcombo[data-pick="addAt"]{display:none!important}
+body[data-v="5"]:not(.v5addat) #v5-drawer .v5tat[data-at="spread"] > :not(:first-child):not(.v5atfixed){display:none!important}
+body[data-v="5"].v5addat #v5-drawer .v5atfixed{display:none!important}
+body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 </style>
 
 <!-- ===================== app page (stays mounted behind the drawer) ===================== -->
@@ -4088,6 +4095,11 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-probOpt" aria-checked="false"><b>Probation Period</b></button>
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-eligOpt" aria-checked="false"><b>Who is eligible?</b></button>
     </div>
+    <div class="scsec" id="v5-addAtSec" data-for="5" role="group" aria-labelledby="scAddAt">
+      <h3 id="scAddAt">Accruals</h3>
+      <button type="button" class="scopt sccheck" role="checkbox" id="v5-addAtOpt" aria-checked="false"><b>Pick the day in each period</b></button>
+      <button type="button" class="scopt sccheck" role="checkbox" id="v5-prorOpt" aria-checked="false"><b>Prorate leave for new hires</b></button>
+    </div>
   </div>
   <div class="scfoot"><button type="button" class="screset">Reset demo</button></div>
 </div>
@@ -4101,6 +4113,8 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     document.querySelectorAll('#scPanel .scopt').forEach(function(b){
       /* Tenure (Tabs or Table) is open */
       if(b.closest('#v5-tenMode')) return;
+      /* Accrual cycle's day picker is open too */
+      if(b.closest('#v5-addAtSec')) return;
       if(b.getAttribute('aria-checked')==='true'&&b.getAttribute('role')==='radio') return;
       b.disabled=true; b.setAttribute('aria-disabled','true'); b.title='Locked';
     });
@@ -4147,6 +4161,35 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
   }
   opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
   var saved=null; try{saved=localStorage.getItem('lp-v5prob');}catch(e){}
+  apply(saved==='1');
+})();
+/* V1's accrual cycle: off, a month or more apart reads "at anniversary date" (the only day for now) with its note;
+   ticked, the day is a dropdown — first day, last day or anniversary date */
+(function(){
+  "use strict";
+  var opt=document.getElementById('v5-addAtOpt');
+  function apply(on){
+    document.body.classList.toggle('v5addat',on);
+    opt.setAttribute('aria-checked',on?'true':'false');
+    try{localStorage.setItem('lp-v5addat',on?'1':'0');}catch(e){}
+    document.dispatchEvent(new Event('v5look'));
+  }
+  opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
+  var saved=null; try{saved=localStorage.getItem('lp-v5addat');}catch(e){}
+  apply(saved==='1');
+})();
+/* V1's Prorate leave for new hires is off (not asked) unless ticked */
+(function(){
+  "use strict";
+  var opt=document.getElementById('v5-prorOpt');
+  function apply(on){
+    document.body.classList.toggle('v5prorate',on);
+    opt.setAttribute('aria-checked',on?'true':'false');
+    try{localStorage.setItem('lp-v5prorate',on?'1':'0');}catch(e){}
+    document.dispatchEvent(new Event('v5look'));
+  }
+  opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
+  var saved=null; try{saved=localStorage.getItem('lp-v5prorate');}catch(e){}
   apply(saved==='1');
 })();
 /* V1's Who is eligible? is off unless ticked; either way the users section is called Assignment */
@@ -12271,21 +12314,21 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     t1:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
         per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
         usageOn:0,usage:'',maxBalOn:1,maxBal:80,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
-        reset:'custom',resetMonth:'12',resetDay:'31',carryOn:0,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
+        reset:'custom',resetMonth:'1',resetDay:'1',carryOn:0,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'none',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
-        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
+        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t2:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
         per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
         usageOn:1,usage:60,maxBalOn:1,maxBal:120,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
-        reset:'custom',resetMonth:'12',resetDay:'31',carryOn:1,carryMode:'max',carryMax:40,carryMaxUnit:'hours',carryExp:'months',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
+        reset:'custom',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'max',carryMax:40,carryMaxUnit:'hours',carryExp:'months',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'annual',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
-        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'',eolCarry:'max',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:1,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
+        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'max',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:1,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t3:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
         per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:1,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
         usageOn:0,usage:'',maxBalOn:1,maxBal:160,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
-        reset:'anniversary',resetMonth:'12',resetDay:'31',carryOn:1,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
+        reset:'anniversary',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'carry',payout:'request',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
-        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''}
+        eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''}
   };
   /* the fourth and fifth tiers start as the third does */
   DEFAULTS.t4=JSON.parse(JSON.stringify(DEFAULTS.t3)); DEFAULTS.t5=JSON.parse(JSON.stringify(DEFAULTS.t3));
@@ -12498,7 +12541,8 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
               pick('addAt',d.addAt||'start',[
                 ['start','first day'],
                 ['end','last day'],
-                ['anniversary','anniversary date']])+'</span>'+
+                ['anniversary','anniversary date']])+
+              '<span class="unit v5atfixed">anniversary date</span></span>'+
           '</div>'+
           /* a month or more apart, the leave is added on each user's start date, or on a date the admin sets */
           '<div class="cbrow" data-when="dated">'+
@@ -12626,6 +12670,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     /* carrying over and paying out are alternatives, so they are one question, not two */
     H+=row('What happens to unused leave at year end?<span class="req" aria-hidden="true">*</span>','',
       '<div class="opts">'+
+        opt('eolOutcome','discard','Discard','')+
         opt('eolOutcome','carry','Carry over','')+
         '<div class="indent" data-when="eolCarryCfg">'+
           opt('eolCarry','all','All unused leave','')+
@@ -12792,6 +12837,9 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
   function words(u){return u==='days'?'days':'hours';}
   function unitWord(u,n){var w=u==='days'?'day':'hour';return n===1?w:w+'s';}
 
+  document.addEventListener('v5look',function(){
+    TIERS.forEach(function(t){ var p=document.getElementById('v5-panel-'+t.id); if(p) sync(p); });
+  });
   function sync(panel){
     var limited=isOn(panel,'limited'), earn=get(panel,'earn');
 
@@ -12839,8 +12887,9 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     var anniv=get(panel,'reset')==='anniversary';
     /* only new hires are prorated, and they start in the first tier, so later tiers do not ask */
     var firstTier=panel.dataset.tier==='t1';
-    panel.querySelectorAll('.setting[data-q="prorate"]').forEach(function(r){ r.hidden=!ready||!fixed||anniv||!firstTier; });
-    if(anniv&&prOpener&&panel.contains(prOpener)) closeForecast();
+    var askProrate=document.body.classList.contains('v5prorate');
+    panel.querySelectorAll('.setting[data-q="prorate"]').forEach(function(r){ r.hidden=!ready||!fixed||anniv||!firstTier||!askProrate; });
+    if((anniv||!askProrate)&&prOpener&&panel.contains(prOpener)) closeForecast();
     show(panel,'worked',worked);
     /* which hours count follows the amount, as the rest of Accruals does (the method's own fields stay with it) */
     panel.querySelectorAll('.setting[data-q="countHours"]').forEach(function(r){ r.hidden=!(worked&&ready); });
@@ -12855,10 +12904,15 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     if(modeIn) modeIn.value=freq==='once'?'once':'spread';
     if(timingIn&&freq!=='once') timingIn.value=freq;
     show(panel,'startsOn',worked||fixed);
-    show(panel,'spreadAt',fixed&&freq!=='once');
+    var pickDay=document.body.classList.contains('v5addat');
+    if(panel.dataset.pickDay!==String(pickDay)){
+      if(panel.dataset.pickDay!==undefined||!pickDay) setPick(panel,'addAt',pickDay?'start':'anniversary');
+      panel.dataset.pickDay=String(pickDay);
+    }
+    show(panel,'spreadAt',fixed&&/^(monthly|quarterly|semiannual)$/.test(freq));
     show(panel,'onceAt',fixed&&freq==='once');
     /* on the work anniversary (Cards): the amount note goes on to ask about the 29th–31st */
-    var anniv=fixed&&freq!=='once'&&get(panel,'addAt')==='anniversary';
+    var anniv=fixed&&/^(monthly|quarterly|semiannual)$/.test(freq)&&get(panel,'addAt')==='anniversary';
     show(panel,'annivAt',anniv);
     /* with the question in it, the note runs the full width */
     var fnote=panel.querySelector('[data-sub="frequency"]'); if(fnote) fnote.closest('.notebanner').classList.toggle('annivnote',anniv);
@@ -12987,7 +13041,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
                    semiannual:{n:2,each:'every 6 months'+JOIN}};
       var c=CADENCE[timing];
       /* where in each period it is added, in place of the start date or a date of the admin's */
-      if(c){
+      if(c&&timing!=='payperiod'){
         var PER={payperiod:'pay period',monthly:'month',quarterly:'3-month period',semiannual:'6-month period'}[timing], at=get(panel,'addAt')||'start';
         c={n:c.n,each:at==='anniversary'?'on each employee\u2019s work anniversary date, every '+{payperiod:'pay period',monthly:'month',quarterly:'3 months',semiannual:'6 months'}[timing]:'on the '+(at==='end'?'last':'first')+' day of each '+PER};
       }
@@ -14146,8 +14200,8 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
           ? '<b>all at once</b>, at the <b>'+(get(panel,'onceAt')==='end'?'end':'start')+' of the accrual year</b>'
           : '<b>every '+(EVERY[get(panel,'timing')]||'pay period')+'</b>'+
             /* where in each period */
-            (get(panel,'addAt')==='anniversary'?' on each employee\u2019s <b>work anniversary date</b>':', on the <b>'+(get(panel,'addAt')==='end'?'last':'first')+' day of the period</b>'))+'.');
-      if(panel.id==='v5-panel-t1') add('accruals',on(panel,'prorate')&&get(panel,'reset')!=='anniversary'
+            (get(panel,'timing')==='payperiod'?'':get(panel,'addAt')==='anniversary'?' on each employee\u2019s <b>work anniversary date</b>':', on the <b>'+(get(panel,'addAt')==='end'?'last':'first')+' day of the period</b>'))+'.');
+      if(panel.id==='v5-panel-t1'&&document.body.classList.contains('v5prorate')) add('accruals',on(panel,'prorate')&&get(panel,'reset')!=='anniversary'
         ? 'New employees get a prorated amount in their first year, counted <b>by '+(get(panel,'prorateBasis')==='month'?'month':'day')+'</b>.'
         : 'New employees get the <b>full amount</b> in their first year.');
     }else{
@@ -14223,6 +14277,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     /* ---- accrual year ---- */
     var eolOut=get(panel,'eolOutcome');
     if(!eolOut) todo('end-of-accrual-year','Choose what happens to unused leave at year end.');
+    else if(eolOut==='discard') add('end-of-accrual-year','Unused leave is <b>discarded</b> when the accrual year ends.');
     else if(eolOut==='payout') add('end-of-accrual-year','Unused leave is <b>paid out</b> when the accrual year ends.');
     else{
       /* when carried-over leave expires is folded into the carry-over sentence */
@@ -14849,6 +14904,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
   var CYCLE=FREQ;
   function cycleText(panel){
     var f=val(panel,'freq'), o=FREQ.filter(function(y){ return y[0]===f; })[0]; if(!o) return f;
+    if(f==='payperiod') return o[1].toLowerCase();
     if(f==='once') return o[1].toLowerCase()+', at the '+(val(panel,'onceAt')==='end'?'end':'start')+' of the accrual year';
     var a=val(panel,'addAt');
     return o[1].toLowerCase()+(a==='anniversary'?', on the work anniversary date':', on the '+(a==='end'?'last':'first')+' day of the period');
@@ -15003,7 +15059,8 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
               ? sel(x.f,x.opts,x.h)+
                 /* when in the cycle: its own field, after "at the" (once a year) or "at" (every other cycle) */
                 (x.at||[]).map(function(a){
-                  return '<span class="v5tat" data-at="'+a.when+'"><span>'+a.pre+'</span>'+sel(a.f,a.opts,x.h+', '+a.pre)+'</span>';
+                  return '<span class="v5tat" data-at="'+a.when+'"><span>'+a.pre+'</span>'+sel(a.f,a.opts,x.h+', '+a.pre)+
+                    (a.f==='addAt'?'<span class="v5atfixed">anniversary date</span>':'')+'</span>';
                 }).join('')
               /* the minimum balance may go below zero, as in the form: that is how far users can borrow */
               : '<input class="num" type="number"'+(x.f==='minBal'?' data-neg':' min="0"')+' step="0.25" data-tier="'+t.id+'" data-tf="'+x.f+'" aria-label="'+x.h+', '+t.label+'">'+
@@ -15038,7 +15095,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
     /* each tier shows the "when" that goes with its cycle */
     box.querySelectorAll('[data-at]').forEach(function(a){
       var f=a.closest('.v5tcell').querySelector('select[data-tf="freq"]');
-      a.hidden=(f.value==='once')!==(a.dataset.at==='once');
+      a.hidden=(f.value==='once')!==(a.dataset.at==='once')||(f.value==='payperiod'&&a.dataset.at==='spread');
     });
   }
   /* the summary's last line: how many tiers, and from which tenure config — not each tier's values */
