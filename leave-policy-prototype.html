@@ -2815,11 +2815,11 @@ body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:hove
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):is(:focus,:focus-visible){outline:none;border-color:#D0D5DD;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px rgba(152,162,179,.14)}
 body[data-v="5"] #v5-drawer .v5emppg .combo > .pickfield:not(:disabled):focus:not(:focus-visible):not([aria-expanded="true"]){box-shadow:0 1px 2px rgba(16,24,40,.05)}
 /* empty: under the table's headers, centred, 40px all round — what's missing, then what to do */
-body[data-v="5"] .v5tablebox .dmempty{display:flex;flex-direction:column;align-items:center;gap:2px;padding:40px;border-top:0;background:none;text-align:center}
+body[data-v="5"] :is(.v5tablebox,#v5-vacOvr) .dmempty{display:flex;flex-direction:column;align-items:center;gap:2px;padding:40px;border-top:0;background:none;text-align:center}
 /* the empty state sits straight on the card, without the table's frame */
 body[data-v="5"] .v5tablebox .dmempty[hidden]{display:none}
-body[data-v="5"] .v5tablebox .dmempty h2{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#344054}
-body[data-v="5"] .v5tablebox .dmempty p{margin:0;font-size:14px;font-weight:400;line-height:20px;color:#667085}
+body[data-v="5"] :is(.v5tablebox,#v5-vacOvr) .dmempty h2{margin:0;font-size:14px;font-weight:500;line-height:20px;color:#344054}
+body[data-v="5"] :is(.v5tablebox,#v5-vacOvr) .dmempty p{margin:0;font-size:14px;font-weight:400;line-height:20px;color:#667085}
 body[data-v="5"] .v5add{gap:8px;padding:0 16px;border-color:#D0D5DD;border-radius:8px;font-size:16px;font-weight:600;color:#344054}
 body[data-v="5"] .v5add .ph{font-size:20px}
 
@@ -3036,8 +3036,8 @@ body[data-v="5"] .v5catact{display:inline-flex;align-items:center;gap:8px;paddin
 body[data-v="5"] .v5catact:hover{background:var(--blue-soft)}
 body[data-v="5"] .v5catact img{display:block}
 /* Add Tenure: a side drawer laid out as V4's (title + close, gray body, Cancel / Save footer), over Settings and the editor */
-body[data-v="5"] #v5-tenScrim{z-index:40}
-body[data-v="5"] #v5-tenDrawer{z-index:41;width:640px;max-width:calc(100% - 56px);background:#F2F4F7}
+body[data-v="5"] #v5-tenScrim{z-index:42}
+body[data-v="5"] #v5-tenDrawer{z-index:43;width:640px;max-width:calc(100% - 56px);background:#F2F4F7}
 body[data-v="5"] #v5-tenDrawer .dhead{padding:20px 24px}
 body[data-v="5"] #v5-tenDrawer .dhead h1{margin:0;font-size:24px;font-weight:600;line-height:1.2;color:#101828}
 body[data-v="5"] #v5-tenDrawer .dbody{display:block;max-width:none;margin:0;padding:24px}
@@ -3139,9 +3139,6 @@ body[data-v="5"] .v5vactiers > .setting-title{font-weight:500;color:#344054}
 body[data-v="5"] .v5vactiers > .dash{text-align:center;color:#667085}
 body[data-v="5"] .v5vactiers .v5inp[readonly]{background:#F9FAFB;color:#667085}
 body[data-v="5"] .v5vacamt{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#344054}
-body[data-v="5"] #v5-vacDrawer .v5vacamt .numwrap{width:96px}
-body[data-v="5"] #v5-vacDrawer .v5vacamt input.num{height:40px}
-body[data-v="5"] #v5-vacOvr .v5vacamt input.num{height:36px}
 /* the tiers' note: the editor's blue note, the drawer's full width */
 body[data-v="5"] #v5-vacDrawer .notebanner{display:grid;width:auto}
 body[data-v="5"] #v5-vacDrawer .notebanner[hidden]{display:none}
@@ -4090,7 +4087,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <button type="button" class="scopt" role="radio" data-look="flat" aria-checked="true"><b>White</b></button>
     </div>
     <div class="scsec" id="v5-vacMode" data-for="5" role="radiogroup" aria-labelledby="scVac">
-      <h3 id="scVac">Vacation Payout</h3>
+      <h3 id="scVac">Vacation Policy</h3>
       <button type="button" class="scopt" role="radio" data-vac="page" aria-checked="true"><b>Full page</b></button>
       <button type="button" class="scopt" role="radio" data-vac="drawer" aria-checked="false"><b>Drawer</b></button>
     </div>
@@ -4881,13 +4878,13 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <!-- Canada: vacation pay configurations, then the one company-wide rule for requests over the balance -->
       <section class="v5set" aria-labelledby="v5-vacHd">
         <div class="v5setintro">
-          <h2 id="v5-vacHd">Vacation Payouts</h2>
-          <p>Define vacation payout policies and how the amount is getting accrued.</p>
+          <h2 id="v5-vacHd">Vacation Policies</h2>
+          <p>Define vacation policies and how the amount is getting accrued.</p>
         </div>
         <div class="v5setmain v5polmain">
         <div class="v5poltbl" id="v5-vacTbl" role="table" aria-labelledby="v5-vacHd"></div>
         <div class="v5catacts">
-          <button type="button" class="v5catact" id="v5-addVacBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Vacation Payout</button>
+          <button type="button" class="v5catact" id="v5-addVacBtn"><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Vacation Policy</button>
         </div>
         </div>
       </section>
@@ -5083,7 +5080,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 <aside class="drawer" id="v5-vacDrawer" role="dialog" aria-modal="true" aria-labelledby="v5-vacTitle" hidden>
   <header class="dheader">
     <div class="dhead">
-      <h1 id="v5-vacTitle">Vacation Payout Configuration</h1>
+      <h1 id="v5-vacTitle">Vacation Policy Configuration</h1>
       <button type="button" class="v5tenx" id="v5-vacX" aria-label="Close"><i class="ph ph-x ic24" aria-hidden="true"></i></button>
     </div>
   </header>
@@ -5091,13 +5088,13 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
   <div class="editor__header v5vacbar" hidden>
     <button type="button" class="v5exit" id="v5-vacExit"><i class="ph ph-x ic20" aria-hidden="true"></i><span>Exit</span></button>
     <span class="v5rule" aria-hidden="true"></span>
-    <h1 id="v5-vacPageTitle">New Vacation Payout</h1>
+    <h1 id="v5-vacPageTitle">New Vacation Policy</h1>
     <span class="msg" aria-hidden="true"></span>
     <button type="button" class="btn primary v5create" id="v5-vacPageSave">Save</button>
   </div>
   <div class="dbody">
     <!-- Full page: one step per section, as the leave policy editor's -->
-    <nav class="editor__nav v5vacsteps" id="v5-vacSteps" aria-label="Vacation payout sections" hidden>
+    <nav class="editor__nav v5vacsteps" id="v5-vacSteps" aria-label="Vacation policy sections" hidden>
       <button type="button" class="v5step on" data-goto="v5-vacDetHd"><span class="v5lab">Configuration Details</span></button>
       <button type="button" class="v5step" data-goto="v5-vacTenHd"><span class="v5lab">Tenure</span></button>
       <button type="button" class="v5step" data-goto="v5-vacOvrHd"><span class="v5lab">Overrides</span></button>
@@ -5108,8 +5105,8 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <div class="v5fields">
         <div class="v5pair">
           <div class="setting">
-            <div class="setting-label"><label class="setting-title" for="v5-vacName">Payout Name <span class="req" aria-hidden="true">*</span></label></div>
-            <input class="v5inp" type="text" id="v5-vacName" placeholder="Enter payout name" autocomplete="off" maxlength="60" aria-describedby="v5-vacErr">
+            <div class="setting-label"><label class="setting-title" for="v5-vacName">Policy Name <span class="req" aria-hidden="true">*</span></label></div>
+            <input class="v5inp" type="text" id="v5-vacName" placeholder="Enter policy name" autocomplete="off" maxlength="60" aria-describedby="v5-vacErr">
             <p class="v5catdlgerr" id="v5-vacErr" hidden></p>
           </div>
           <div class="setting">
@@ -5130,7 +5127,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         <div class="setting-label"><label class="setting-title" for="v5-vacTenure">Tenure <span class="req" aria-hidden="true">*</span></label>
           <span class="v5desc" id="v5-vacTenureDesc">Set a different vacation pay rate for each tier based on length of service.</span></div>
         <div class="v5vacctl">
-          <select class="sel" id="v5-vacTenure" aria-describedby="v5-vacTenureDesc"><option>None</option><option>TC 01</option><option>TC 02</option><option>TC 03</option><option>TC 04</option></select>
+          <select class="sel" id="v5-vacTenure" aria-describedby="v5-vacTenureDesc" data-addten><option>None</option><option>TC 01</option><option>TC 02</option><option>TC 03</option><option>TC 04</option></select>
         </div>
       </div>
       <!-- with a tenure, as in the leave policy editor: the tier table across the section's full width, a column per tier -->
@@ -5155,7 +5152,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
            once it exists, search on the left, Add on the right, and the users it applies to -->
       <div class="setting">
         <div class="setting-label"><label class="setting-title" id="v5-vacAppLbl">Assigned users<i class="ph-fill ph-lock v5assignlock" role="img" aria-label="Locked"></i></label>
-          <span class="v5desc" id="v5-vacAppDesc">Users who have this payout today.</span></div>
+          <span class="v5desc" id="v5-vacAppDesc">Users who have this policy today.</span></div>
         <div class="v5assignedctl">
           <div class="v5emptools" id="v5-vacAppTools" hidden>
             <label class="empsearch">
@@ -12711,10 +12708,11 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
              under the maximum, inside the same indent */
           amount('eolCarryMax','0.25',[['days','Days'],['hours','Hours'],['pct','Percentage']],'eolCarryMax','')
             .replace(/<\/div>$/,
-              '<label class="cbline"><input type="checkbox" id="'+i('eolPayRest')+'" data-f="eolPayRest"'+ck(d.eolPayRest)+'>'+
+              '<label class="cbline" data-kinds="std"><input type="checkbox" id="'+i('eolPayRest')+'" data-f="eolPayRest"'+ck(d.eolPayRest)+'>'+
                 '<span class="lbl">Payout remaining balance</span></label></div>')+
         '</div>'+
-        opt('eolOutcome','payout','Pay out','')+
+        /* unpaid leave has nothing to pay out */
+        opt('eolOutcome','payout','Pay out','').replace('<label class="opt"','<label class="opt" data-kinds="std"')+
         '<p class="err" hidden>Select an option.</p>'+
       '</div>',' data-when="limited" data-q="eolOutcome"');
 
@@ -12886,6 +12884,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     var kind=curKind(), simple=kind!=='std';
     var limited=isOn(panel,'limited'), earn=simple?'':get(panel,'earn');
     show(panel,'slimOn',limited);
+    /* an unpaid category pays nothing out at year end: a payout answer falls back to Discard */
+    if(kind==='unpaid'){
+      var po=panel.querySelector('[data-f="eolOutcome"][value="payout"]');
+      if(po&&po.checked){ var dc=panel.querySelector('[data-f="eolOutcome"][value="discard"]'); if(dc) dc.checked=true; }
+      var pr=panel.querySelector('[data-f="eolPayRest"]'); if(pr) pr.checked=false;
+    }
 
     /* the unit question is the master: every other unit picker follows it, and the
        units written into the accrual sentences are set from it */
@@ -15360,7 +15364,10 @@ window.__hasErr5=function(sec){
     c.insertAdjacentHTML('beforeend',
       '<button type="button" class="pickfield combo-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="'+esc(sel.getAttribute('aria-label')||'')+'">'+
         '<span class="txt"></span>'+CHEV+'</button>'+
-      '<div class="menu" hidden><div class="menu-list" role="listbox"></div></div>');
+      '<div class="menu" hidden><div class="menu-list" role="listbox"></div>'+
+        /* a tenure dropdown ends in Add Tenure, as the leave policy's does */
+        (sel.hasAttribute('data-addten')?'<div class="v5menufoot"><button type="button" data-add-tenure><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Tenure</button></div>':'')+
+      '</div>');
     combos.push(c);
   }
   /* the face shows the chosen option; every option sits under it, unseen, so the field is as
@@ -15398,6 +15405,19 @@ window.__hasErr5=function(sec){
   };
 
   document.addEventListener('click',function(e){
+    /* Add Tenure opens the tenure configuration; the new one is picked once saved */
+    var addT=e.target.closest('.selcombo [data-add-tenure]');
+    if(addT){
+      var ca=addT.closest('.selcombo'), st=ca.querySelector('select');
+      close(ca);
+      window.__tenDrw5.open(ca.querySelector('.combo-btn'),function(n){
+        if(![].some.call(st.options,function(o){ return o.value===n; })){ var o=document.createElement('option'); o.textContent=n; st.appendChild(o); }
+        st.value=n;
+        st.dispatchEvent(new Event('change',{bubbles:true}));
+        paint(ca);
+      });
+      return;
+    }
     var btn=e.target.closest('.selcombo .combo-btn');
     if(btn){
       var c=btn.closest('.selcombo'), menu=c.querySelector('.menu');
@@ -16173,7 +16193,7 @@ window.__hasErr5=function(sec){
   ];
   function vDraw(){
     closeMenu(false);
-    var html='<div class="v5polrow hd" role="row"><span role="columnheader">Vacation Payout</span><span role="columnheader">Tenure</span>'+
+    var html='<div class="v5polrow hd" role="row"><span role="columnheader">Vacation Policy</span><span role="columnheader">Tenure</span>'+
       '<span role="columnheader">Method</span><span role="columnheader">Overrides</span><span role="columnheader">Status</span>'+
       '<span role="columnheader"><span class="sr">Actions</span></span></div>';
     VAC.forEach(function(v,i){
@@ -16184,7 +16204,7 @@ window.__hasErr5=function(sec){
         ' aria-label="'+esc(v.name)+' enabled"><span class="v5track" aria-hidden="true"></span></label></span>'+
         '<span class="act" role="cell">'+assign(v.name)+editDel(v.name,v.used?'Applied to users, so it can’t be deleted':'')+'</span></div>';
     });
-    if(!VAC.length) html+='<div class="v5polempty" role="row"><span role="cell">No vacation payout configurations yet.</span></div>';
+    if(!VAC.length) html+='<div class="v5polempty" role="row"><span role="cell">No vacation policies yet.</span></div>';
     vTbl.innerHTML=html;
   }
   vTbl.addEventListener('change',function(e){
@@ -16198,13 +16218,23 @@ window.__hasErr5=function(sec){
     var v=VAC[+row.dataset.v];
     if(t.closest('.v5polassign')){ toast('Apply “'+v.name+'” to users'); return; }
     /* anywhere on the row outside its switch and buttons opens the configuration */
-    if(!t.closest('.act,.v5vacsw')){ closeMenu(false); vOpen(v,row.querySelector('.v5polkebab > button')); return; }
+    if(!t.closest('.act,.v5vacsw')){ closeMenu(false); vView(v,row); return; }
     var a=t.closest('[data-act]'); if(!a||a.disabled) return;
     closeMenu(false);
     if(a.dataset.act==='edit'){ vOpen(v,row.querySelector('.v5polkebab > button')); return; }
     VAC.splice(+row.dataset.v,1); vDraw(); toast('“'+v.name+'” deleted');
   });
   document.getElementById('v5-addVacBtn').addEventListener('click',function(e){ vOpen(null,e.currentTarget); });
+  /* a row opens its summary, as a leave policy's does; Edit goes on to the editor */
+  function vView(v,row){
+    vFill(v,row);
+    if(window.__vacSummary5) window.__vacSummary5();
+    window.__viewDlg5({title:v.name,sub:v.method+' \u00b7 '+(v.tenure==='None'?'No tenure':v.tenure),
+      /* the name is the dialog's title, so its "Called …" line is left out */
+      body:document.getElementById('v5-vacSumBody').innerHTML.replace(/<span class="sumline">(?:(?!<span class="sumline">).)*?Called <b>.*?<\/span><\/span>/,''),trigger:row,
+      onEdit:function(){ vOpen(v,row.querySelector('.v5polkebab > button')); },
+      onAssign:function(){ toast('Apply \u201c'+v.name+'\u201d to users'); }});
+  }
 
   /* ---- Vacation Payout Configuration drawer: details, the rate per tenure tier, overrides by earning type, who it applies to ---- */
   /* each tenure configuration's tiers, in years; null is no upper limit */
@@ -16220,9 +16250,11 @@ window.__hasErr5=function(sec){
       vOvr=document.getElementById('v5-vacOvr'), vApp=document.getElementById('v5-vacApplies'), vAt=null;
   function yrs(n){ return n===null?'No limit':String(n); }
   /* a percentage: the editor's number field (stepper on hover), its unit after it */
-  function pct(v,label,id){
-    return '<span class="v5vacamt"><input class="num" type="number" min="0" max="100" step="0.01" data-rate'+(id?' id="'+id+'"':'')+
-      ' value="'+esc(v)+'" placeholder="Enter value" aria-label="'+label+'"><span class="unit">%</span></span>';
+  function pct(v,label,id,bare){
+    var f='<input class="num" type="number" min="0" max="100" step="0.01" data-rate'+(id?' id="'+id+'"':'')+
+      ' value="'+esc(v)+'" aria-label="'+label+'">';
+    /* bare: straight into a tier table cell, field then unit, as the leave policy's tier table has them */
+    return bare?f+'<span>%</span>':'<span class="v5vacamt">'+f+'<span class="unit">%</span></span>';
   }
   function nums(root){ if(window.__enhanceNum5) root.querySelectorAll('input.num').forEach(window.__enhanceNum5); }
   function rateInputs(){ return vDrw.querySelectorAll('#v5-vacTiers [data-rate], #v5-vacTierTbl [data-rate]'); }
@@ -16240,12 +16272,12 @@ window.__hasErr5=function(sec){
       return;
     }
     /* a tenure: the leave policy editor's tier table — a column per tier, the setting named in the first column */
-    var t=TIERS[vTen.value], spans=t.map(function(r){ return r[1]===null?r[0]+'+ years':r[0]+'\u2013'+r[1]+' years'; });
+    var t=TIERS[vTen.value], spans=t.map(function(r){ return r[2]||(r[1]===null?r[0]+'+ years':r[0]+'\u2013'+r[1]+' years'); });
     var h='<table style="min-width:'+(200+240*t.length)+'px"><thead><tr><th scope="col"><span class="sr">Setting</span></th>'+
       spans.map(function(sp){ return '<th scope="col">'+sp+'</th>'; }).join('')+'</tr></thead><tbody>'+
       '<tr><th scope="row">Amount % of eligible earnings</th>'+
       t.map(function(r,i){
-        return '<td><div class="v5tcell">'+pct(rates&&rates[i]!=null?rates[i]:DEF_RATES[Math.min(i,DEF_RATES.length-1)],spans[i]+', amount percent')+'</div></td>';
+        return '<td><div class="v5tcell">'+pct(rates&&rates[i]!=null?rates[i]:DEF_RATES[Math.min(i,DEF_RATES.length-1)],spans[i]+', amount percent',null,true)+'</div></td>';
       }).join('')+'</tr>';
     tbl.innerHTML=h+'</tbody></table>'; nums(tbl);
   }
@@ -16260,7 +16292,7 @@ window.__hasErr5=function(sec){
       '<option'+(o.method==='Pay as you go'?' selected':'')+'>Pay as you go</option></select></span>'+
       '<span class="act" role="cell"><button type="button" class="v5tendel" data-tip="Remove" aria-label="Remove override"><i class="ph ph-trash ic20" aria-hidden="true"></i></button></span></div>';
   }
-  function ovrEmpty(){ if(!vOvr.querySelector('.v5polrow:not(.hd)')) vOvr.innerHTML=OVR_HD+'<div class="v5polempty" role="row"><span role="cell">No overrides added.</span></div>'; }
+  function ovrEmpty(){ if(!vOvr.querySelector('.v5polrow:not(.hd)')) vOvr.innerHTML=OVR_HD+'<div class="dmempty v5polempty" role="row"><h2 role="cell">No overrides added yet</h2><p>Add an override to pay a different rate or method for an earning type.</p></div>'; }
   /* Assignment, as in the leave policy: a new payout is locked (no tools, an empty state saying why);
      a saved one lists its users, with a search and Add above them */
   var appSearch=document.getElementById('v5-vacAppSearch'), appClear=document.getElementById('v5-vacAppClear');
@@ -16276,20 +16308,21 @@ window.__hasErr5=function(sec){
         '<td>'+p[1]+'</td><td>\u2014</td><td>Active</td>'+
         '<td class="act"><button type="button" class="empmore" data-tip="More Options" aria-label="More options for '+esc(p[0])+'"><svg class="kebab" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8334 9.99967C10.8334 10.4599 10.4603 10.833 10.0001 10.833C9.53984 10.833 9.16675 10.4599 9.16675 9.99967C9.16675 9.53944 9.53984 9.16634 10.0001 9.16634C10.4603 9.16634 10.8334 9.53944 10.8334 9.99967ZM10.8334 4.16634C10.8334 4.62658 10.4603 4.99967 10.0001 4.99967C9.53984 4.99967 9.16675 4.62658 9.16675 4.16634C9.16675 3.7061 9.53984 3.33301 10.0001 3.33301C10.4603 3.33301 10.8334 3.7061 10.8334 4.16634ZM10.8334 15.833C10.8334 16.2932 10.4603 16.6663 10.0001 16.6663C9.53984 16.6663 9.16675 16.2932 9.16675 15.833C9.16675 15.3728 9.53984 14.9997 10.0001 14.9997C10.4603 14.9997 10.8334 15.3728 10.8334 15.833Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>';
     }).join('');
-    document.getElementById('v5-vacAppEmptyTxt').textContent=v?'Add users to apply this payout to them.':'Users are assigned once the payout is created.';
+    document.getElementById('v5-vacAppEmptyTxt').textContent=v?'Add users to apply this policy to them.':'Users are assigned once the policy is created.';
     document.getElementById('v5-vacAppEmpty').hidden=!!list.length;
     document.getElementById('v5-vacAppNoMatch').hidden=true;
   }
   function vSay(msg){ vErr.textContent=msg||''; vErr.hidden=!msg; if(msg) vName.setAttribute('aria-invalid','true'); else vName.removeAttribute('aria-invalid'); }
-  function vOpen(v,trigger){
+  /* the editor's fields, filled in from a configuration (or blank), without showing it */
+  function vFill(v,trigger){
     closeMenu(false);
     vAt={v:v,trigger:trigger,locked:document.body.classList.contains('locked')};
-    document.getElementById('v5-vacTitle').textContent=v?'Edit Vacation Payout':'Add Vacation Payout';
+    document.getElementById('v5-vacTitle').textContent=v?'Edit Vacation Policy':'Add Vacation Policy';
     /* full page, as the leave policy editor: the configuration's name, New / Edit Vacation Payout only while it's blank */
     var pt=document.getElementById('v5-vacPageTitle');
-    pt.dataset.empty=v?'Edit Vacation Payout':'New Vacation Payout';
+    pt.dataset.empty=v?'Edit Vacation Policy':'New Vacation Policy';
     pt.textContent=(v?v.name:'')||pt.dataset.empty;
-    document.getElementById('v5-vacPageSave').textContent=v?'Save Changes':'Create Payout';
+    document.getElementById('v5-vacPageSave').textContent=v?'Save Changes':'Create Policy';
     vDrw.querySelectorAll('.v5vacsteps .v5step').forEach(function(b,i){ b.classList.toggle('on',i===0); });
     vName.value=v?v.name:''; vMethod.value=v?v.method:'Accrue & hold'; vNotes.value=v&&v.notes||'';
     vTen.value=v?v.tenure:'TC 03'; vSay('');
@@ -16302,6 +16335,9 @@ window.__hasErr5=function(sec){
     /* the page's dropdowns: new override rows are wrapped, every face shows what was just filled in */
     if(window.__selcomboAdd5) window.__selcomboAdd5(vDrw);
     nums(vOvr);
+  }
+  function vOpen(v,trigger){
+    vFill(v,trigger);
     vScrim.hidden=false; vDrw.hidden=false; document.body.classList.add('locked');
     if(window.__vacSummary5) window.__vacSummary5();
     requestAnimationFrame(function(){ vScrim.classList.add('show'); vDrw.classList.add('open'); });
@@ -16314,7 +16350,18 @@ window.__hasErr5=function(sec){
     setTimeout(function(){ vScrim.hidden=true; vDrw.hidden=true; },240);
     if(vAt.trigger&&document.contains(vAt.trigger)) vAt.trigger.focus();
   }
-  vTen.addEventListener('change',function(){ drawTiers(null); });
+  vTen.addEventListener('change',function(){
+    /* a tenure just added (Add Tenure) has its brackets in months; the table reads them in years */
+    if(!TIERS[vTen.value]&&window.__tenure5){
+      /* whole years read as years; otherwise the brackets keep their months */
+      var st=window.__tenure5.starts(vTen.value)||[0], yrs=st.every(function(m){ return m%12===0; });
+      TIERS[vTen.value]=st.map(function(m,k){
+        var nx=k<st.length-1?st[k+1]:null;
+        return yrs?[m/12,nx===null?null:nx/12]:[m,nx===null?null:nx-1,nx===null?m+'+ months':m+'\u2013'+(nx-1)+' months'];
+      });
+    }
+    drawTiers(null);
+  });
   vName.addEventListener('input',function(){
     if(!vErr.hidden) vSay('');
     var pt=document.getElementById('v5-vacPageTitle'); pt.textContent=vName.value.trim()||pt.dataset.empty;
@@ -16346,7 +16393,7 @@ window.__hasErr5=function(sec){
   });
   document.getElementById('v5-vacSave').addEventListener('click',function(){
     var name=vName.value.trim().replace(/\s+/g,' ');
-    if(!name){ vSay('Enter a payout name'); vName.focus(); return; }
+    if(!name){ vSay('Enter a policy name'); vName.focus(); return; }
     if(VAC.some(function(x){ return x!==vAt.v&&x.name.toLowerCase()===name.toLowerCase(); })){ vSay('“'+name+'” already exists'); vName.focus(); return; }
     var ovrs=[].map.call(vOvr.querySelectorAll('.v5polrow:not(.hd)'),function(r){
       var sl=r.querySelectorAll('select'); return {type:sl[0].value,pct:r.querySelector('input.num').value.trim(),method:sl[1].value};
@@ -16360,7 +16407,7 @@ window.__hasErr5=function(sec){
     /* a new payout: the same success dialog as a new leave policy, over its page.
        Done goes back to Settings; Assign Users opens it again, saved, at Applies, and applies it */
     vDraw();
-    window.__doneDlg5({title:'Vacation payout created',name:name,
+    window.__doneDlg5({title:'Vacation policy created',name:name,
       onDone:vClose,
       onAssign:function(){
         vOpen(d,null);
@@ -16404,7 +16451,8 @@ window.__hasErr5=function(sec){
     }else{
       var parts=TIERS[vTen.value].map(function(r,i){
         if(!rates[i]) return '';
-        return '<b>'+esc(rates[i])+'%</b> '+(r[1]===null?'from '+r[0]+' years on':'for '+r[0]+'–'+r[1]+' years');
+        var u=r[2]?' months':' years';
+        return '<b>'+esc(rates[i])+'%</b> '+(r[1]===null?'from '+r[0]+u+' on':'for '+r[0]+'–'+r[1]+u);
       }).filter(Boolean);
       if(parts.length) line('Rates follow <b>'+esc(vTen.value)+'</b>: '+parts.join(', ')+'.');
     }
@@ -16873,16 +16921,25 @@ window.__hasErr5=function(sec){
     vScrim.hidden=true; document.body.classList.remove('locked');
     if(back&&vAt&&vAt.trigger) vAt.trigger.focus();
   }
+  /* the same dialog for anything else with a summary (a vacation policy): its title, subtitle, lines, and what Edit and Assign do */
+  window.__viewDlg5=function(o){
+    vTitle.textContent=o.title; vSub.textContent=o.sub||'';
+    vBody.innerHTML=o.body||'<span class="sumline"><span></span><span>Nothing set up yet.</span></span>';
+    vAt={other:o,trigger:o.trigger};
+    vScrim.hidden=false; document.body.classList.add('locked');
+    vAssign.focus();
+  };
   document.getElementById('v5-viewX').addEventListener('click',function(){ unview(true); });
   /* Assign does what the row's Assign Employees button does */
   vAssign.addEventListener('click',function(){
     var a=vAt; unview(true);
+    if(a.other){ if(a.other.onAssign) a.other.onAssign(); return; }
     document.querySelectorAll('.toast').forEach(function(x){ x.remove(); });
     var t=document.createElement('div'); t.className='toast'; t.textContent='Assign users to “'+a.p.name+'”';
     document.body.appendChild(t); setTimeout(function(){ t.remove(); },3000);
   });
   vScrim.addEventListener('click',function(e){ if(e.target===vScrim) unview(true); });
-  vEdit.addEventListener('click',function(){ var a=vAt; unview(false); openEdit(a.p,a.cat,a.trigger,a.done); });
+  vEdit.addEventListener('click',function(){ var a=vAt; unview(false); if(a.other){ a.other.onEdit(); return; } openEdit(a.p,a.cat,a.trigger,a.done); });
   /* modal: Escape closes it, Tab stays inside it */
   document.addEventListener('keydown',function(e){
     if(vScrim.hidden) return;
