@@ -3463,8 +3463,8 @@ body[data-v="5"] .v5grp [data-tip][aria-expanded="true"]::after{display:none}
 body[data-v="5"] .v5grptbl > :last-child{border-radius:0 0 11px 11px}
 body[data-v="5"] .v5grptbl > :first-child{border-top:0;border-radius:11px 11px 0 0}
 /* an open category's policies: their own rounded table, inset as the category row's content is —
-   44px in (in line with its name), 12px from the right (in line with its More Options) */
-body[data-v="5"] .v5grptbl > .v5grpbody{padding:0 12px 0 44px;background:#fff}
+   28px in, 12px from the right (in line with its More Options) */
+body[data-v="5"] .v5grptbl > .v5grpbody{padding:0 12px 0 28px;background:#fff}
 body[data-v="5"] .v5grpinner{border:1px solid #EAECF0;border-radius:12px;background:#fff}
 body[data-v="5"] .v5grpinner > :first-child{border-top:0}
 body[data-v="5"] .v5grpinner > :last-child{border-radius:0 0 11px 11px}
@@ -14344,13 +14344,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 
   /* ---- pay: paid or unpaid, the pay statement and enabled are the category's (Add Category / Edit), not the policy's ---- */
   var CAT_META={'Sick Leave':{paid:'paid',type:'sick',stmt:true,enabled:true},
-    'Leave of Absence (LOA)':{paid:'unpaid',type:'loa',stmt:true,enabled:true},
+    'Paid Leave of Absence (LOA)':{paid:'paid',type:'loa',stmt:true,enabled:true},
+    'Unpaid Leave of Absence (LOA)':{paid:'unpaid',type:'loa',stmt:true,enabled:true},
     'Family and Medical Leave Act (FMLA)':{paid:'unpaid',type:'fmla',stmt:true,enabled:true},
     'Bereavement':{paid:'paid',type:'other',stmt:true,enabled:true},
     'Sick Leave(AZ)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'AZ',base:'Sick Leave'},
-    'Sick Leave(CO)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'CO',base:'Sick Leave'},
-    'Sick Leave(AR)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'AR',base:'Sick Leave'},
-    'Sick Leave(CA)':{paid:'paid',type:'sick',stmt:true,enabled:false,state:'CA',base:'Sick Leave'}};
+    'Sick Leave(CO)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'CO',base:'Sick Leave'}};
   window.__catMeta5={
     /* type: the kind of leave, Sick Leave / LOA / FMLA / Other; Sick Leave is paid only */
     get:function(n){ var m=CAT_META[n]; return m?{paid:m.paid,type:m.type||(m.paid==='unpaid'?'loa':'sick'),stmt:m.stmt,enabled:m.enabled,state:m.state||'',base:m.base||''}:{paid:'paid',type:'sick',stmt:true,enabled:true}; },
@@ -14533,7 +14532,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 
   /* leave category: chosen in Policy Settings while the policy is new, then fixed */
   (function(){
-    var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)','Sick Leave(AR)','Sick Leave(CA)'];
+    var CATS=['Sick Leave','Family and Medical Leave Act (FMLA)','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
     var combo=document.getElementById('v5-catCombo'), btn=document.getElementById('v5-leaveCategory'),
         menu=document.getElementById('v5-catMenu'), list=menu.querySelector('.menu-list'), txt=btn.querySelector('.txt');
     function label(){ btn.setAttribute('aria-label','Category: '+txt.textContent+(btn.disabled?'':'. Change category')); }
@@ -15416,7 +15415,7 @@ window.__hasErr5=function(sec){
   var FOUND=[
     {name:'Sick Leave – Hourly Staff',cat:'Sick Leave',tenure:'None',page:4,
      limited:'1',unit:'hours',earn:'worked',every:'30',maxBal:'48',check:['carry']},
-    {name:'Leave of Absence – Full-time',cat:'Leave of Absence (LOA)',tenure:'Union – WATG Config',page:7,
+    {name:'Leave of Absence – Full-time',cat:'Paid Leave of Absence (LOA)',tenure:'Union – WATG Config',page:7,
      limited:'1',unit:'hours',earn:'fixed',fixedAmount:'80',maxBal:'',check:[]},
     {name:'Bereavement Leave',cat:'Bereavement',tenure:'None',page:11,
      limited:'1',unit:'days',earn:'fixed',fixedAmount:'3',maxBal:'3',check:['reset']}
@@ -15812,7 +15811,7 @@ window.__hasErr5=function(sec){
 (function(){
   "use strict";
   var app=document.getElementById('v5-app'), tbl=document.getElementById('v5-polTbl'), q=document.getElementById('v5-catSearch');
-  var CATS=['Sick Leave','Leave of Absence (LOA)','Family and Medical Leave Act (FMLA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)','Sick Leave(AR)','Sick Leave(CA)'];
+  var CATS=['Sick Leave','Family and Medical Leave Act (FMLA)','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
   /* every policy belongs to a category */
   /* f: what the table shows of each — limited, how it's earned, its unit, and when the accrual year renews */
   var JAN1={reset:'custom',resetMonth:'1',resetDay:'1'}, ANNIV={reset:'anniversary'};
@@ -15821,14 +15820,14 @@ window.__hasErr5=function(sec){
     {name:'Sick Leave – Hourly',emp:18,cat:'Sick Leave',f:F('1','worked','hours',JAN1)},
     {name:'Sick Leave – Salaried',emp:22,cat:'Sick Leave',f:F('1','fixed','hours',JAN1)},
     {name:'Sick Leave – Legacy Hourly',emp:0,cat:'Sick Leave',f:F('1','worked','hours',ANNIV)},
-    {name:'Personal Leave of Absence',emp:0,cat:'Leave of Absence (LOA)',f:F('0')},{name:'Military Leave',emp:3,cat:'Leave of Absence (LOA)',f:F('0')},
+    {name:'Jury Duty',emp:6,cat:'Paid Leave of Absence (LOA)',f:F('0')},{name:'Paid Parental Leave',emp:2,cat:'Paid Leave of Absence (LOA)',f:F('1','fixed','hours',ANNIV)},
+    {name:'Personal Leave of Absence',emp:0,cat:'Unpaid Leave of Absence (LOA)',f:F('0')},{name:'Military Leave',emp:3,cat:'Unpaid Leave of Absence (LOA)',f:F('0')},
     {name:'FMLA – Employee Medical',emp:4,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
     {name:'FMLA – Family Care',emp:2,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
     {name:'Bereavement – Immediate Family',emp:5,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
     {name:'Bereavement – Extended Family',emp:2,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
     {name:'Arizona Earned Paid Sick Time',emp:0,cat:'Sick Leave(AZ)',f:F('1','worked','hours',JAN1)},
-    {name:'Colorado Healthy Families and Workplaces',emp:3,cat:'Sick Leave(CO)',f:F('1','worked','hours',JAN1)},
-    {name:'California Paid Sick Leave',emp:0,cat:'Sick Leave(CA)',f:F('1','worked','hours',JAN1)}
+    {name:'Colorado Healthy Families and Workplaces',emp:3,cat:'Sick Leave(CO)',f:F('1','worked','hours',JAN1)}
   ];
   var opened={}, openMenu=null, showOn=true, seg=document.getElementById('v5-catSeg');
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -16696,7 +16695,8 @@ window.__hasErr5=function(sec){
   /* a policy that was never opened here: its answers as they were first set up, by category */
   var SETUP={
     'Sick Leave':{limited:'1',unit:'hours',earn:'worked',every:'30',maxBal:'48'},
-    'Leave of Absence (LOA)':{limited:'0'},
+    'Paid Leave of Absence (LOA)':{limited:'0'},
+    'Unpaid Leave of Absence (LOA)':{limited:'0'},
     'Family and Medical Leave Act (FMLA)':{limited:'1',unit:'hours',earn:'fixed',fixedAmount:'480'},
     'Bereavement':{limited:'1',unit:'days',earn:'fixed',fixedAmount:'3',maxBal:'3'}
   };
