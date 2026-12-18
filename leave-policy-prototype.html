@@ -2588,6 +2588,15 @@ body[data-v="5"] #v5-panels .accstart[hidden]{display:none}
 body[data-v="5"] #v5-panels .cbrow[data-when="dated"]{display:none}
 /* Probation Period is shown only when ticked in Scenarios */
 body[data-v="5"]:not(.v5prob) #probation-period{display:none!important}
+/* V1: each kind of category asks only its own settings (data-kinds lists the kinds a row or card belongs to) */
+body[data-v="5"] #v5-drawer .editor__main:not([data-kind]) [data-kinds]:not([data-kinds~="std"]),
+body[data-v="5"] #v5-drawer .editor__main[data-kind="std"] [data-kinds]:not([data-kinds~="std"]),
+body[data-v="5"] #v5-drawer .editor__main[data-kind="unpaid"] [data-kinds]:not([data-kinds~="unpaid"]),
+body[data-v="5"] #v5-drawer .editor__main[data-kind="bereave"] [data-kinds]:not([data-kinds~="bereave"]),
+body[data-v="5"] #v5-drawer .editor__main[data-kind="loa"] [data-kinds]:not([data-kinds~="loa"]),
+body[data-v="5"] #v5-drawer .editor__main[data-kind="unpaid"] #probation-period,
+body[data-v="5"] #v5-drawer .editor__main[data-kind="bereave"] #probation-period,
+body[data-v="5"] #v5-drawer .editor__main[data-kind="loa"] #probation-period{display:none!important}
 /* so is Who is eligible?; Assigned users stays */
 body[data-v="5"]:not(.v5elig) #v5-elig > .v5fieldopt{display:none!important}
 /* ---- Tenure › Table: its own section with a table of the per-tier settings, and no tier tabs ---- */
@@ -3997,7 +4006,7 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-sparkle{--fig:url("data:image/svg+xml,%3Cs
 body[data-v="5"] :is(.ph,.ph-fill).ph-pencil-simple{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M14.9999 8.33326L11.6666 4.99993M2.08325 17.9166L4.90356 17.6032C5.24813 17.5649 5.42042 17.5458 5.58146 17.4937C5.72433 17.4474 5.86029 17.3821 5.98566 17.2994C6.12696 17.2062 6.24954 17.0836 6.49469 16.8385L17.4999 5.83326C18.4204 4.91279 18.4204 3.4204 17.4999 2.49993C16.5795 1.57945 15.0871 1.57945 14.1666 2.49992L3.16136 13.5052C2.91621 13.7503 2.79363 13.8729 2.70045 14.0142C2.61778 14.1396 2.55243 14.2755 2.50618 14.4184C2.45405 14.5794 2.43491 14.7517 2.39662 15.0963L2.08325 17.9166Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-magnifying-glass{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-lock{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 6.66699C5 3.90557 7.23858 1.66699 10 1.66699C12.7614 1.66699 15 3.90557 15 6.66699V7.6256C15.2355 7.6772 15.4615 7.75235 15.68 7.86364C16.3072 8.18322 16.8171 8.69315 17.1367 9.32036C17.3428 9.7248 17.4249 10.1554 17.4632 10.6238C17.5 11.0748 17.5 11.6284 17.5 12.2992V13.5348C17.5 14.2056 17.5 14.7592 17.4632 15.2102C17.4249 15.6786 17.3428 16.1092 17.1367 16.5136C16.8171 17.1408 16.3072 17.6508 15.68 17.9703C15.2755 18.1764 14.8449 18.2586 14.3765 18.2968C13.9255 18.3337 13.3719 18.3337 12.7011 18.3337H7.29894C6.62812 18.3337 6.07448 18.3337 5.62348 18.2968C5.15507 18.2586 4.72448 18.1764 4.32003 17.9703C3.69283 17.6508 3.18289 17.1408 2.86331 16.5136C2.65724 16.1092 2.5751 15.6786 2.53683 15.2102C2.49998 14.7592 2.49999 14.2056 2.5 13.5348V12.2992C2.49999 11.6284 2.49998 11.0748 2.53683 10.6238C2.5751 10.1554 2.65724 9.7248 2.86331 9.32036C3.18289 8.69315 3.69283 8.18322 4.32003 7.86364C4.53845 7.75235 4.76449 7.6772 5 7.6256V6.66699ZM13.3333 6.66699V7.50168H6.66667V6.66699C6.66667 4.82604 8.15905 3.33366 10 3.33366C11.8409 3.33366 13.3333 4.82604 13.3333 6.66699ZM10.8333 12.0837C10.8333 11.6234 10.4602 11.2503 10 11.2503C9.53976 11.2503 9.16667 11.6234 9.16667 12.0837V13.7503C9.16667 14.2106 9.53976 14.5837 10 14.5837C10.4602 14.5837 10.8333 14.2106 10.8333 13.7503V12.0837Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
-body[data-v="5"] :is(.ph,.ph-fill).ph-info{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M9.99992 0.833984C4.93731 0.833984 0.833252 4.93804 0.833252 10.0007C0.833252 15.0633 4.93731 19.1673 9.99992 19.1673C15.0625 19.1673 19.1666 15.0633 19.1666 10.0007C19.1666 4.93804 15.0625 0.833984 9.99992 0.833984ZM9.99992 5.83398C9.53968 5.83398 9.16658 6.20708 9.16658 6.66732C9.16658 7.12755 9.53968 7.50065 9.99992 7.50065H10.0083C10.4685 7.50065 10.8416 7.12755 10.8416 6.66732C10.8416 6.20708 10.4685 5.83398 10.0083 5.83398H9.99992ZM10.8333 10.0007C10.8333 9.54041 10.4602 9.16732 9.99992 9.16732C9.53968 9.16732 9.16658 9.54041 9.16658 10.0007V13.334C9.16658 13.7942 9.53968 14.1673 9.99992 14.1673C10.4602 14.1673 10.8333 13.7942 10.8333 13.334V10.0007Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
+body[data-v="5"] :is(.ph,.ph-fill).ph-info{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z' fill='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-check{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.6666 5L7.49992 14.1667L3.33325 10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-x-circle{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M9.99992 0.833984C4.93731 0.833984 0.833252 4.93804 0.833252 10.0007C0.833252 15.0633 4.93731 19.1673 9.99992 19.1673C15.0625 19.1673 19.1666 15.0633 19.1666 10.0007C19.1666 4.93804 15.0625 0.833984 9.99992 0.833984ZM13.0892 6.9114C13.4146 7.23683 13.4146 7.76447 13.0892 8.08991L11.1784 10.0007L13.0892 11.9114C13.4146 12.2368 13.4146 12.7645 13.0892 13.0899C12.7637 13.4153 12.2361 13.4153 11.9107 13.0899L9.99992 11.1792L8.08917 13.0899C7.76374 13.4153 7.2361 13.4153 6.91066 13.0899C6.58523 12.7645 6.58523 12.2368 6.91066 11.9114L8.82141 10.0007L6.91066 8.08991C6.58523 7.76447 6.58523 7.23683 6.91066 6.9114C7.2361 6.58596 7.76374 6.58596 8.08917 6.9114L9.99992 8.82214L11.9107 6.9114C12.2361 6.58596 12.7637 6.58596 13.0892 6.9114Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-warning{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.6771 1.38986C10.246 1.19817 9.75387 1.19817 9.32277 1.38986C8.98983 1.5379 8.77355 1.79867 8.62305 2.01115C8.47508 2.22006 8.31666 2.49374 8.14243 2.79474L1.25313 14.6944C1.07821 14.9965 0.919248 15.271 0.811464 15.504C0.701923 15.7408 0.583086 16.0591 0.62096 16.4224C0.669969 16.8924 0.916253 17.3196 1.29852 17.5975C1.59393 17.8123 1.92892 17.869 2.18872 17.8928C2.44435 17.9163 2.76156 17.9162 3.11063 17.9162H16.8892C17.2383 17.9162 17.5555 17.9163 17.8111 17.8928C18.0709 17.869 18.4059 17.8123 18.7014 17.5975C19.0836 17.3196 19.3299 16.8924 19.3789 16.4224C19.4168 16.0591 19.2979 15.7408 19.1884 15.504C19.0806 15.2711 18.9217 14.9966 18.7468 14.6945L11.8574 2.79471C11.6832 2.49373 11.5248 2.22005 11.3768 2.01115C11.2263 1.79867 11.01 1.5379 10.6771 1.38986ZM10.8333 7.49955C10.8333 7.03932 10.4602 6.66622 9.99996 6.66622C9.53972 6.66622 9.16663 7.03932 9.16663 7.49955V10.8329C9.16663 11.2931 9.53972 11.6662 9.99996 11.6662C10.4602 11.6662 10.8333 11.2931 10.8333 10.8329V7.49955ZM9.99996 13.3329C9.53972 13.3329 9.16663 13.706 9.16663 14.1662C9.16663 14.6265 9.53972 14.9996 9.99996 14.9996H10.0083C10.4685 14.9996 10.8416 14.6265 10.8416 14.1662C10.8416 13.706 10.4685 13.3329 10.0083 13.3329H9.99996Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")}
@@ -5248,6 +5257,14 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
                 <button type="button" class="menu-item" role="option" data-value="Union – UGS – Config" aria-selected="false"><span class="label"><b>Union – UGS – Config</b></span></button>
               </div>
               <div class="v5menufoot"><button type="button" data-add-tenure><i class="ph ph-plus ic20" aria-hidden="true"></i>Add Tenure</button></div></div>
+            </div>
+          </div>
+          <!-- Bereavement categories only: who can request the leave. Admins always can, so their box is fixed on -->
+          <div class="setting v5fieldopt" role="group" aria-labelledby="v5-askLbl" aria-describedby="v5-askDesc" data-kinds="bereave">
+            <div class="setting-label"><label class="setting-title" id="v5-askLbl">Ability to request</label><span class="v5desc" id="v5-askDesc">Choose whether workers can request bereavement leave too. Admins always can.</span></div>
+            <div class="opts">
+              <label class="cbline"><input type="checkbox" id="v5-askAdmin" checked disabled><span class="lbl">Admin</span></label>
+              <label class="cbline"><input type="checkbox" id="v5-askWorker" checked><span class="lbl">Worker</span></label>
             </div>
           </div>
           </div>
@@ -12567,7 +12584,22 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
                 '</div></div></div>'+
         '</div>'+
       '</div>'+
-      '',' data-q="earn"');
+      '',' data-q="earn" data-kinds="std"');
+
+    /* Unpaid, Bereavement and LOA categories: no earning method, just Unlimited or Limited to an amount a year.
+       It answers the same hidden limit row as the question above */
+    H+=row('How much leave can users take?<span class="req" aria-hidden="true">*</span>','',
+      '<div class="opts">'+
+        '<label class="opt"><input type="radio" name="'+n('slim')+'" value="0" data-slim'+(d.limited==='1'?'':' checked')+'><span class="lbl">Unlimited</span></label>'+
+        '<label class="opt"><input type="radio" name="'+n('slim')+'" value="1" data-slim'+(d.limited==='1'?' checked':'')+'><span class="lbl">Limited</span></label>'+
+        '<div class="indent" data-when="slimOn">'+
+          '<div class="cbrow">'+
+            '<input class="num" type="number" min="0" step="0.25" id="'+i('limitAmt')+'" data-f="limitAmt" data-req value="'+(d.limitAmt||'')+'" aria-label="Leave allowed per year">'+
+            '<span class="unit"><span data-unitword="limitAmt"></span> per year</span>'+
+          '</div>'+
+          '<p class="err" hidden>Enter an amount greater than 0.</p>'+
+        '</div>'+
+      '</div>',' data-q="slim" data-kinds="unpaid bereave loa"');
 
     /* holding accruals until probation ends is the category's setting (Add Category › Probation Period), not the policy's */
 
@@ -12583,7 +12615,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
             monthDay('resetMonth','resetDay','Reset date')+
           '</span>'+
         '</div>'+
-      '</div>',' data-when="earning"');
+      '</div>',' data-when="earning" data-kinds="std unpaid"');
 
     /* added on demand; it sits above which hours count, as both are about hours worked */
     H+=row('Minimum Hours Worked','Is there a minimum number of hours users must work in a pay period to earn leave for it?',
@@ -12591,7 +12623,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       /* only hourly users log time, so the minimum can only hold them back */
       '<div class="notebanner" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
         '<span>This minimum applies only to hourly users. Salaried users don\u2019t log hours, so they earn leave without it.</span></div>',
-      ' data-add="minWorked" hidden');
+      ' data-add="minWorked" data-kinds="std" hidden');
 
     /* which hours count as worked is its own decision, so it gets its own setting */
     H+=row('Which hours count toward earning leave?','Count the following hours toward the earning:',
@@ -12609,7 +12641,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         '</div>'+
         '<label class="opt"><input type="checkbox" id="'+i('countHoliday')+'" data-f="countHoliday"'+ck(d.countHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countPto')+'" data-f="countPto"'+ck(d.countPto)+'><span class="lbl">Paid time off</span></label>'+
-      '</div>',' data-when="worked" data-q="countHours"');
+      '</div>',' data-when="worked" data-q="countHours" data-kinds="std"');
 
     /* proration: only meaningful for a fixed annual amount, so it rides with it */
     H+=row('Prorate leave for new hires','Adjust the annual leave allocation based on when a user starts.',
@@ -12633,7 +12665,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
             '</button>'+
           '</div>'+
         '</div>'+
-      '</div>',' data-when="fixed" data-q="prorate"');
+      '</div>',' data-when="fixed" data-q="prorate" data-kinds="std"');
 
     /* how the last pay period accrues when an employee leaves; only leave added throughout the year accrues by pay period */
     H+=row('Termination period<span class="req" aria-hidden="true">*</span>','How does leave accrue for the pay period in which a user is terminated?',
@@ -12642,29 +12674,29 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
           ['prorated','Prorated','Accrue up to the user\u2019s last working day.'],
           ['full','Full pay period','Accrue for the entire pay period in which the user is terminated.'],
           ['none','Don\'t accrue','No accrual for the pay period in which the user is terminated.']])+
-      '</div>',' data-when="recurring"');
+      '</div>',' data-when="recurring" data-kinds="std"');
 
     /* settings most policies never need: nothing is shown until the admin adds it */
     H+=row('Minimum Balance','The lowest balance allowed. Use a negative number to let users borrow leave.',
       addedAmount('minBalOn','minBal','0.25','#','','Minimum balance'),
-      ' data-add="minBal" hidden');
+      ' data-add="minBal" data-kinds="std unpaid" hidden');
 
     /* nothing here can be added until an earning method is chosen */
     H+=row('Maximum Accrual','The most leave users can accrue. Earning pauses once the balance reaches it.',
       addedAmount('maxBalOn','maxBal','0.25','#','','Maximum accrual'),
-      ' data-add="maxBal" hidden');
+      ' data-add="maxBal" data-kinds="std" hidden');
 
-    H+='<div class="addwrap" data-needs="earn">'+
+    H+='<div class="addwrap" data-needs="earn" data-kinds="std unpaid">'+
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
           '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
         '<div class="addmenu" role="menu" hidden>'+
-          '<button type="button" role="menuitem" data-addopt="minWorked">Minimum Hours Worked</button>'+
+          '<button type="button" role="menuitem" data-addopt="minWorked" data-kinds="std">Minimum Hours Worked</button>'+
           '<button type="button" role="menuitem" data-addopt="minBal">Minimum Balance</button>'+
-          '<button type="button" role="menuitem" data-addopt="maxBal">Maximum Accrual</button>'+
+          '<button type="button" role="menuitem" data-addopt="maxBal" data-kinds="std">Maximum Accrual</button>'+
         '</div></div>';
 
     /* ---------- the accrual year: when it renews, and what happens to unused leave at its end ---------- */
-    H+='<div class="grouphead" data-lock="earning">End of accrual year</div>';
+    H+='<div class="grouphead" data-lock="earning" data-kinds="std unpaid">End of accrual year</div>';
 
 
     /* carrying over and paying out are alternatives, so they are one question, not two */
@@ -12710,7 +12742,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       '</div>',' data-when="eolCarryCfg"');
 
     /* ---------- what employees can ask for: leave and payouts, the caps on each added on demand ---------- */
-    H+='<div class="grouphead" data-lock="earning">Requests</div>';
+    H+='<div class="grouphead" data-lock="earning" data-kinds="std">Requests</div>';
 
     /* how payroll pays a request: from the leave balance, or apart from it (as V1 asks it) */
     H+=row('When leave is requested','How payroll handles the vacation pay balance draw.',
@@ -12765,6 +12797,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
           '<button type="button" role="menuitem" data-addopt="eolMaxPay">Maximum Payout</button>'+
         '</div></div>';
 
+    /* ---------- LOA categories only: whether benefits carry on while the user is away ---------- */
+    H+='<div class="grouphead" data-kinds="loa">Benefits</div>';
+    H+=row('Employee benefits','Keep users enrolled in their benefits while they are on leave.',
+      '<div class="opts"><label class="cbline"><input type="checkbox" id="'+i('contBenefits')+'" data-f="contBenefits"'+ck(d.contBenefits)+'>'+
+        '<span class="lbl">Continue benefits during LOA</span></label></div>');
+
     return sectionize(H,p);
   }
 
@@ -12783,8 +12821,9 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         body=body.replace(/^(<div class="grouphead"[^>]*>[^<]*)/,'$1<i class="ph-fill ph-lock v5lockic" role="img" aria-label="Locked"></i>');
       /* each section is named by its heading; a tier after the first adds its id, so every id stays unique */
       var sec=title.toLowerCase().replace(/[^a-z]+/g,'-');
+      var kinds=head?head[1].match(/data-kinds="[^"]*"/):null;
       out+='<section class="section" id="'+sec+(tier&&tier!=='t1'?'-'+tier:'')+'" data-sec="'+sec+'"'+
-           (when?' '+when[0]:'')+'>'+body+'</section>';
+           (when?' '+when[0]:'')+(kinds?' '+kinds[0]:'')+'>'+body+'</section>';
     }
     return out;
   }
@@ -12840,8 +12879,13 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
   document.addEventListener('v5look',function(){
     TIERS.forEach(function(t){ var p=document.getElementById('v5-panel-'+t.id); if(p) sync(p); });
   });
+  /* the kind of category the policy is in: std (Sick Leave and the like), unpaid, bereave or loa; set on the editor by the category picked */
+  function curKind(){ var m=document.querySelector('#v5-drawer .editor__main'); return (m&&m.getAttribute('data-kind'))||'std'; }
+  function kindOk(el){ var k=el.getAttribute('data-kinds'); return !k||k.split(' ').indexOf(curKind())>-1; }
   function sync(panel){
-    var limited=isOn(panel,'limited'), earn=get(panel,'earn');
+    var kind=curKind(), simple=kind!=='std';
+    var limited=isOn(panel,'limited'), earn=simple?'':get(panel,'earn');
+    show(panel,'slimOn',limited);
 
     /* the unit question is the master: every other unit picker follows it, and the
        units written into the accrual sentences are set from it */
@@ -12870,8 +12914,9 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     /* an earning method is only answered once its amount is in: hours worked per hour earned, or the amount per year */
     var amtF=worked?'every':fixed?'fixedAmount':'', ready=!!amtF&&parseFloat(get(panel,amtF))>0;
     /* once shown, the rest stays: clearing the amount afterwards doesn't take the settings away again */
+    if(simple) ready=limited&&parseFloat(get(panel,'limitAmt'))>0;
     if(ready) panel.dataset.amtSeen='1';
-    else ready=limited&&!!earn&&panel.dataset.amtSeen==='1';
+    else ready=limited&&(simple||!!earn)&&panel.dataset.amtSeen==='1';
     show(panel,'limited',limited);
     /* Accruals always holds the limit question; with no limit, that question is all it shows */
     /* settings added to Accruals wait on the earning amount */
@@ -12993,7 +13038,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     var relevant={shiftOnly:limited,minWorked:worked||spread,usage:limited,minBal:limited,maxBal:worked,minReq:limited,reqStep:limited,
                   maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolReq,eolMaxPay:eolReq};
     panel.querySelectorAll('[data-add]').forEach(function(r){
-      var key=r.getAttribute('data-add'), ok=!!relevant[key];
+      var key=r.getAttribute('data-add'), kOk=kindOk(r), ok=!!relevant[key]&&kOk;
       if(!ok) r.removeAttribute('data-added');
       r.hidden=!(ok&&r.hasAttribute('data-added'));
       /* Restrict to shift hours is on while its row is in the form */
@@ -13003,14 +13048,14 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       if(flag) flag.value=r.hidden?'0':'1';
       var choice=panel.querySelector('[data-addopt="'+key+'"]');
       if(choice){
-        choice.hidden=r.hasAttribute('data-added');
+        choice.hidden=r.hasAttribute('data-added')||!kOk;
         choice.disabled=!ok;
         if(ok) choice.removeAttribute('data-tip');
         else choice.setAttribute('data-tip',WHY[key]||'');
       }
     });
     /* a card's Add button goes away once its own menu has nothing left to offer */
-    var NEEDS={payout:payoutOn,earn:limited&&!!get(panel,'earn')};
+    var NEEDS={payout:payoutOn,earn:simple?ready:limited&&!!earn};
     panel.querySelectorAll('.addwrap').forEach(function(wrap){
       var left=Array.prototype.some.call(wrap.querySelectorAll('[data-addopt]'),function(c){return !c.hidden;});
       var needs=wrap.getAttribute('data-needs');
@@ -13265,6 +13310,8 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     var n=el;
     while(n&&n!==root){
       if(n.hidden||n.classList.contains('unlhide')) return false;
+      /* a row the category does not use is off the page */
+      if(n.hasAttribute('data-kinds')&&!kindOk(n)) return false;
       n=n.parentElement;
     }
     return true;
@@ -13462,7 +13509,8 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
   window.__nameCheck5=nameCheck;
   document.getElementById('v5-saveBtn').addEventListener('click',function(){
     var bad=null,badTier=null;
-    TIERS.forEach(function(t){var f=validate(panelOf(t.id)); if(f&&!bad){bad=f;badTier=t;}});
+    /* a tier the tenure does not use is not checked */
+    TIERS.forEach(function(t){ if(document.getElementById('v5-tab-'+t.id).hidden) return; var f=validate(panelOf(t.id)); if(f&&!bad){bad=f;badTier=t;}});
     /* the name is at the top of the page, so it is the one focused */
     var nameBad=nameCheck(); if(nameBad){ bad=nameBad; badTier=null; }
     /* the summary flags blank required answers only once a save has been refused */
@@ -13560,7 +13608,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
     /* what the policies table shows of a policy: its limit, how it's earned, its unit and when it renews */
     facts:function(){
       var p=panelOf(window.__srcTier5?window.__srcTier5():'t1');
-      return {limited:isOn(p,'limited')?'1':'0',earn:get(p,'earn'),unit:get(p,'unit'),
+      return {limited:isOn(p,'limited')?'1':'0',earn:curKind()==='std'?get(p,'earn'):'',limitAmt:get(p,'limitAmt'),unit:get(p,'unit'),
         reset:get(p,'reset'),resetMonth:get(p,'resetMonth'),resetDay:get(p,'resetDay')};
     },
     snap:function(id){ return snapPanel(panelOf(id)); },
@@ -13617,6 +13665,8 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       /* with a tenure, each tier has its own limit */
       if(own) on=get(panelOf(t.id),'limited')==='1';
       if(!on) u.checked=true; else if(u.checked) u.checked=false;
+      /* the Unlimited / Limited question Unpaid, Bereavement and LOA categories ask */
+      var sl=panelOf(t.id).querySelector('[data-slim][value="'+(on?'1':'0')+'"]'); if(sl) sl.checked=true;
     });
   }
   function setLimited(v){
@@ -13630,6 +13680,16 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
   document.getElementById('v5-panels').addEventListener('change',function(e){
     var t=e.target; if(!t.checked) return;
     var own=window.__tiered5&&window.__tiered5(), pn=t.closest('[data-tier]');
+    if(t.hasAttribute('data-slim')){
+      if(own&&pn){
+        if(window.__markTier5) window.__markTier5(pn.dataset.tier);
+        var lr=pn.querySelector('[data-f="limited"][value="'+t.value+'"]');
+        if(lr){ lr.checked=true; lr.dispatchEvent(new Event('change',{bubbles:true})); }
+        limitedShow();
+        if(window.__cascade5) window.__cascade5();
+      }else setLimited(t.value);
+      return;
+    }
     if(own&&pn){
       /* with a tenure, the answer is this tier's alone */
       if(window.__markTier5) window.__markTier5(pn.dataset.tier);
@@ -14346,7 +14406,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
   var CAT_META={'Sick Leave':{paid:'paid',type:'sick',stmt:true,enabled:true},
     'Paid Leave of Absence (LOA)':{paid:'paid',type:'loa',stmt:true,enabled:true},
     'Unpaid Leave of Absence (LOA)':{paid:'unpaid',type:'loa',stmt:true,enabled:true},
-    'Family and Medical Leave Act (FMLA)':{paid:'unpaid',type:'fmla',stmt:true,enabled:true},
+    'Unpaid Leave':{paid:'unpaid',type:'other',stmt:true,enabled:true},
     'Bereavement':{paid:'paid',type:'other',stmt:true,enabled:true},
     'Sick Leave(AZ)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'AZ',base:'Sick Leave'},
     'Sick Leave(CO)':{paid:'paid',type:'sick',stmt:true,enabled:true,state:'CO',base:'Sick Leave'}};
@@ -14532,7 +14592,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 
   /* leave category: chosen in Policy Settings while the policy is new, then fixed */
   (function(){
-    var CATS=['Sick Leave','Family and Medical Leave Act (FMLA)','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
+    var CATS=['Sick Leave','Unpaid Leave','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
     var combo=document.getElementById('v5-catCombo'), btn=document.getElementById('v5-leaveCategory'),
         menu=document.getElementById('v5-catMenu'), list=menu.querySelector('.menu-list'), txt=btn.querySelector('.txt');
     function label(){ btn.setAttribute('aria-label','Category: '+txt.textContent+(btn.disabled?'':'. Change category')); }
@@ -15237,7 +15297,7 @@ window.__hasErr5=function(sec){
   new MutationObserver(function(){
     if(queued) return; queued=true;
     requestAnimationFrame(function(){ queued=false; paint(); });
-  }).observe(drawer.querySelector('.editor__main'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-invalid']});
+  }).observe(drawer.querySelector('.editor__main'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-invalid','data-kind']});
 
   nav.addEventListener('click',function(e){
     var b=e.target.closest('.v5step'); if(!b) return;
@@ -15416,9 +15476,9 @@ window.__hasErr5=function(sec){
     {name:'Sick Leave – Hourly Staff',cat:'Sick Leave',tenure:'None',page:4,
      limited:'1',unit:'hours',earn:'worked',every:'30',maxBal:'48',check:['carry']},
     {name:'Leave of Absence – Full-time',cat:'Paid Leave of Absence (LOA)',tenure:'Union – WATG Config',page:7,
-     limited:'1',unit:'hours',earn:'fixed',fixedAmount:'80',maxBal:'',check:[]},
+     limited:'1',unit:'days',limitAmt:'10',check:[]},
     {name:'Bereavement Leave',cat:'Bereavement',tenure:'None',page:11,
-     limited:'1',unit:'days',earn:'fixed',fixedAmount:'3',maxBal:'3',check:['reset']}
+     limited:'1',unit:'days',limitAmt:'3',check:[]}
   ];
 
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -15469,6 +15529,7 @@ window.__hasErr5=function(sec){
       ed.set('unit',p.unit); ed.set('earn',p.earn);
       if(p.every) ed.set('every',p.every);
       if(p.fixedAmount) ed.set('fixedAmount',p.fixedAmount);
+      if(p.limitAmt) ed.set('limitAmt',p.limitAmt);
       /* Additional Settings are optional: one is added only when the document states it */
       if(p.maxBal){ ed.addRow('maxBal'); ed.set('maxBal',p.maxBal); }
       if(p.reset) ed.set('reset',p.reset);
@@ -15811,7 +15872,7 @@ window.__hasErr5=function(sec){
 (function(){
   "use strict";
   var app=document.getElementById('v5-app'), tbl=document.getElementById('v5-polTbl'), q=document.getElementById('v5-catSearch');
-  var CATS=['Sick Leave','Family and Medical Leave Act (FMLA)','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
+  var CATS=['Sick Leave','Unpaid Leave','Paid Leave of Absence (LOA)','Unpaid Leave of Absence (LOA)','Bereavement','Sick Leave(AZ)','Sick Leave(CO)'];
   /* every policy belongs to a category */
   /* f: what the table shows of each — limited, how it's earned, its unit, and when the accrual year renews */
   var JAN1={reset:'custom',resetMonth:'1',resetDay:'1'}, ANNIV={reset:'anniversary'};
@@ -15820,12 +15881,12 @@ window.__hasErr5=function(sec){
     {name:'Sick Leave – Hourly',emp:18,cat:'Sick Leave',f:F('1','worked','hours',JAN1)},
     {name:'Sick Leave – Salaried',emp:22,cat:'Sick Leave',f:F('1','fixed','hours',JAN1)},
     {name:'Sick Leave – Legacy Hourly',emp:0,cat:'Sick Leave',f:F('1','worked','hours',ANNIV)},
-    {name:'Jury Duty',emp:6,cat:'Paid Leave of Absence (LOA)',f:F('0')},{name:'Paid Parental Leave',emp:2,cat:'Paid Leave of Absence (LOA)',f:F('1','fixed','hours',ANNIV)},
-    {name:'Personal Leave of Absence',emp:0,cat:'Unpaid Leave of Absence (LOA)',f:F('0')},{name:'Military Leave',emp:3,cat:'Unpaid Leave of Absence (LOA)',f:F('0')},
-    {name:'FMLA – Employee Medical',emp:4,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
-    {name:'FMLA – Family Care',emp:2,cat:'Family and Medical Leave Act (FMLA)',f:F('1','fixed','hours',ANNIV)},
-    {name:'Bereavement – Immediate Family',emp:5,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
-    {name:'Bereavement – Extended Family',emp:2,cat:'Bereavement',f:F('1','fixed','days',JAN1)},
+    {name:'Jury Duty',emp:6,cat:'Paid Leave of Absence (LOA)',f:{limited:'0',unit:'days'}},{name:'Paid Parental Leave',emp:2,cat:'Paid Leave of Absence (LOA)',f:{limited:'1',unit:'days',limitAmt:'60'}},
+    {name:'Personal Leave of Absence',emp:0,cat:'Unpaid Leave of Absence (LOA)',f:{limited:'1',unit:'days',limitAmt:'30'}},{name:'Military Leave',emp:3,cat:'Unpaid Leave of Absence (LOA)',f:{limited:'0',unit:'days'}},
+    {name:'Unpaid Time Off',emp:4,cat:'Unpaid Leave',f:{limited:'1',unit:'hours',limitAmt:'40',reset:'custom',resetMonth:'1',resetDay:'1'}},
+    {name:'Unpaid Personal Days',emp:2,cat:'Unpaid Leave',f:{limited:'1',unit:'days',limitAmt:'5',reset:'anniversary'}},
+    {name:'Bereavement – Immediate Family',emp:5,cat:'Bereavement',f:{limited:'1',unit:'days',limitAmt:'5'}},
+    {name:'Bereavement – Extended Family',emp:2,cat:'Bereavement',f:{limited:'1',unit:'days',limitAmt:'3'}},
     {name:'Arizona Earned Paid Sick Time',emp:0,cat:'Sick Leave(AZ)',f:F('1','worked','hours',JAN1)},
     {name:'Colorado Healthy Families and Workplaces',emp:3,cat:'Sick Leave(CO)',f:F('1','worked','hours',JAN1)}
   ];
@@ -15868,7 +15929,11 @@ window.__hasErr5=function(sec){
   function facts(p){
     var f=p.f||{};
     if(f.limited!=='1') return 'Unlimited';
-    return f.earn==='worked'?'Based on hours worked':f.earn==='fixed'?'Fixed per year':'<span class="v5polna">—</span>';
+    if(f.earn==='worked') return 'Based on hours worked';
+    if(f.earn==='fixed') return 'Fixed per year';
+    /* Unpaid, Bereavement and LOA: a set amount a year */
+    if(parseFloat(f.limitAmt)>0){ var a=parseFloat(f.limitAmt); return a+' '+(f.unit==='days'?(a===1?'day':'days'):(a===1?'hour':'hours'))+' per year'; }
+    return '<span class="v5polna">—</span>';
   }
   function polRow(i){
     var p=POLS[i], fx=facts(p);
@@ -16695,10 +16760,10 @@ window.__hasErr5=function(sec){
   /* a policy that was never opened here: its answers as they were first set up, by category */
   var SETUP={
     'Sick Leave':{limited:'1',unit:'hours',earn:'worked',every:'30',maxBal:'48'},
-    'Paid Leave of Absence (LOA)':{limited:'0'},
-    'Unpaid Leave of Absence (LOA)':{limited:'0'},
-    'Family and Medical Leave Act (FMLA)':{limited:'1',unit:'hours',earn:'fixed',fixedAmount:'480'},
-    'Bereavement':{limited:'1',unit:'days',earn:'fixed',fixedAmount:'3',maxBal:'3'}
+    'Paid Leave of Absence (LOA)':{limited:'0',unit:'days'},
+    'Unpaid Leave of Absence (LOA)':{limited:'0',unit:'days'},
+    'Unpaid Leave':{limited:'1',unit:'hours',limitAmt:'40'},
+    'Bereavement':{limited:'1',unit:'days',limitAmt:'3'}
   };
   function empFor(n){
     var all=window.__emp5.codes; return all.slice(0,Math.min(n,all.length));
@@ -16886,6 +16951,39 @@ window.__hasErr5=function(sec){
     window.__editor5[k]=function(){ var out=was.apply(this,arguments); unitShow(); return out; };
   });
   unitShow();
+})();
+</script>
+<script>
+/* V1 (data-v="5") — the policy's category decides what it asks. Sick Leave and the like ask everything; an unpaid
+   category asks a limit, its renewal, minimum balance and unused leave; Bereavement asks who can request it and a
+   limit; a Leave of Absence asks a limit and whether benefits continue. Bereavement and LOA are always in days */
+(function(){
+  "use strict";
+  var main=document.querySelector('#v5-drawer .editor__main'), txt=document.querySelector('#v5-leaveCategory .txt'),
+      unitPick=document.getElementById('v5-unitPick');
+  function kindOf(cat){
+    var m=window.__catMeta5?window.__catMeta5.get(cat):{paid:'paid',type:'sick'};
+    if(m.type==='loa') return 'loa';
+    if(/bereavement/i.test(cat)) return 'bereave';
+    if(m.paid==='unpaid') return 'unpaid';
+    return 'std';
+  }
+  function apply(){
+    var k=kindOf(txt.textContent.trim());
+    main.setAttribute('data-kind',k);
+    var daysOnly=k==='bereave'||k==='loa', hrs=unitPick.querySelector('[value="hours"]'), days=unitPick.querySelector('[value="days"]');
+    hrs.disabled=daysOnly;
+    hrs.closest('label').setAttribute('aria-disabled',String(daysOnly));
+    if(daysOnly&&!days.checked){ days.checked=true; days.dispatchEvent(new Event('change',{bubbles:true})); }
+    document.dispatchEvent(new Event('v5look'));
+  }
+  new MutationObserver(apply).observe(txt,{childList:true,characterData:true,subtree:true});
+  /* a policy's saved answers carry its unit, so the category's rule is laid over them again */
+  ['load','set'].forEach(function(k){
+    var was=window.__editor5[k];
+    window.__editor5[k]=function(){ var out=was.apply(this,arguments); if(k==='load') apply(); return out; };
+  });
+  apply();
 })();
 </script>
 <script>
