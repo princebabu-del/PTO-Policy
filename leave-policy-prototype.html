@@ -12601,7 +12601,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         /* Paid LOA only: the share of pay the leave is paid at, limited or not */
         '<div class="cbrow v5paidpct" data-kinds="loa" data-paidonly>'+
           '<span class="unit">Paid percentage</span>'+
-          '<input class="num" type="number" min="0" max="100" step="1" id="'+i('paidPct')+'" data-f="paidPct" value="'+(d.paidPct||'100')+'" aria-label="Paid percentage">'+
+          '<input class="num" type="number" min="0" max="100" step="1" id="'+i('paidPct')+'" data-f="paidPct" value="'+(d.paidPct||'100')+'" aria-label="Paid percentage" disabled>'+
           '<span class="unit">%</span>'+
         '</div>'+
       '</div>',' data-q="slim" data-kinds="unpaid bereave loa"');
