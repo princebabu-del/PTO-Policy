@@ -5774,7 +5774,7 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
       <span class="v5done-ic v5exit-ic" aria-hidden="true"><i class="ph ph-x ic24" aria-hidden="true"></i></span>
       <div class="v5done-txt">
         <h2 id="v5-exitTitle">Are you sure you want to exit?</h2>
-        <p id="v5-exitText">You can save this <span id="v5-exitWhat">leave policy</span> now and it will show up under <b id="v5-exitList">Leave Policies</b> in <b>Time Off</b> settings.</p>
+        <p id="v5-exitText">You can save this <span id="v5-exitWhat">leave policy</span> now and it will show up under <b id="v5-exitList">Sick Leave</b> in <b id="v5-exitIn">Leave Policies</b> settings.</p>
       </div>
     </div>
     <button type="button" class="v5done-x" id="v5-exitX" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
@@ -17707,7 +17707,9 @@ window.__hasErr5=function(sec){
     at=btn;
     var vac=btn===vacExit;
     document.getElementById('v5-exitWhat').textContent=vac?'vacation policy':'leave policy';
-    document.getElementById('v5-exitList').textContent=vac?'Vacation Policies':'Leave Policies';
+    /* a leave policy shows up under its category in Leave Policies; a vacation policy in Vacation Policies, under Time Off */
+    document.getElementById('v5-exitList').textContent=vac?'Vacation Policies':document.querySelector('#v5-leaveCategory .txt').textContent.trim();
+    document.getElementById('v5-exitIn').textContent=vac?'Time Off':'Leave Policies';
     scrim.hidden=false;
     document.getElementById('v5-exitSave').focus();
   }
