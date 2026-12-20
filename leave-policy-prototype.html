@@ -2428,10 +2428,10 @@ body[data-v="5"] #v5-drawer .editor__body{flex:1;min-width:0;display:grid;grid-t
 /* Figma 737:23140: 4px between steps, 8 × 12 padding, the current one on white */
 /* the body's 24px top padding sets the columns down; the steps and the summary stick at top:0, which already keeps
    them inside that padding (a sticky offset is measured from inside the scrolling body's padding, so 24px here would double it) */
-body[data-v="5"] .editor__nav{position:sticky;top:0;padding-top:0;display:flex;flex-direction:column;gap:4px}
+body[data-v="5"] .editor__nav{position:sticky;top:0;padding-top:0;display:flex;flex-direction:column;gap:0}
 /* the right column (aside.editor__aside): the summary and caution; each page places and pins it */
 body[data-v="5"] .editor__aside{min-width:0;align-self:start}
-body[data-v="5"] .v5step{display:flex;align-items:center;gap:8px;width:100%;height:32px;box-sizing:border-box;padding:0 12px;border:0;border-radius:8px;
+body[data-v="5"] .v5step{display:flex;align-items:center;gap:8px;width:100%;height:40px;box-sizing:border-box;padding:0 12px;border:0;border-radius:8px;
   background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.07px;color:#344054}
 body[data-v="5"] .v5lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-v="5"] .v5step:hover{background:rgba(255,255,255,.6)}
