@@ -12949,7 +12949,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
           '<span class="lbl">Pay out unused leave at year end</span></label>'+
         '<p class="help" data-when="eolPayRest">Only the leave above the carryover maximum is paid out.</p>'+
       '</div>',' data-when="limited" data-kinds="std"');
-    H+=row('Payout requests','Users can ask for a cash payout during the accrual year. Payouts are made at the base pay rate and processed in the next payroll cycle.',
+    H+=row('Payout requests','Paid at the base pay rate in the next payroll cycle.',
       '<div class="opts">'+
         '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
           '<span class="lbl">Allow upon user\u2019s request</span></label>'+
@@ -13001,7 +13001,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
 
     /* a payout the employee asks for happens during the year (V5 asks it under Carryover & payout) */
     if(!ALT){
-    H+=row('Payout requests','Users can ask for a cash payout during the accrual year. Payouts are made at the base pay rate and processed in the next payroll cycle.',
+    H+=row('Payout requests','Paid at the base pay rate in the next payroll cycle.',
       '<div class="opts">'+
         '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
           '<span class="lbl">Allow upon user\u2019s request</span></label>'+
