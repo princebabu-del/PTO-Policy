@@ -2757,7 +2757,7 @@ body[data-v="5"] :is(#v5-details,#v5-prob,#v5-elig,#v5-tenure) .opt .lbl,body[da
 body[data-v="5"] #v5-drawer .editor__body > .editor__aside{grid-column:3;position:sticky;top:0;margin:0;padding-top:0;
   max-height:calc(100vh - 104px);overflow-y:auto}
 /* employees: the table, then Add */
-body[data-v="5"] .v5tablebox{border:1px solid #EAECF0;border-radius:12px;overflow:hidden;background:var(--card)}
+body[data-v="5"] .v5tablebox{border:1px solid #EAECF0;border-radius:8px;overflow:hidden;background:var(--card)}
 body[data-v="5"] .v5tablebox .emptable th,body[data-v="5"] .v5tablebox .emptable td{padding:12px 16px}
 body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .emptable td.act{padding:0 8px 0 0;width:40px}
 body[data-v="5"] .v5tablebox .emptable tr:last-child td{border-bottom:0}
@@ -2772,7 +2772,18 @@ body[data-v="5"] .v5tablebox .emptable td{height:56px}
 body[data-v="5"] .v5tablebox .emptable th:not(:last-child){border-right:1px solid #EAECF0}
 body[data-v="5"] .v5tablebox .emptable td,body[data-v="5"] .v5tablebox .emptable td.nm,body[data-v="5"] .v5tablebox .emptable td.num{color:#344054}
 body[data-v="5"] .v5tablebox .emptable tbody tr:hover td{background:#F9FAFB}
-body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .emptable td.act{width:52px;padding:0 8px;text-align:center}
+/* sortable headers: the whole cell is the button; the arrow shows on the sorted column once a header is clicked (A–Z points down) */
+body[data-v="5"] .v5tablebox .emptable th.srt{padding:0}
+body[data-v="5"] .v5sort{display:flex;align-items:center;gap:4px;width:100%;height:40px;padding:0 16px;border:0;background:none;cursor:pointer;
+  font:inherit;color:inherit;text-align:left}
+body[data-v="5"] th.num .v5sort{justify-content:flex-end}
+body[data-v="5"] .v5sort span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-v="5"] .v5sort .ph{flex:none;font-size:14px;color:#344054}
+body[data-v="5"] .v5sort:hover,body[data-v="5"] .v5sort:has(.ph){color:#344054}
+/* a sortable header darkens on hover, so it reads as clickable */
+body[data-v="5"] .v5tablebox .emptable th.srt:hover{background:#F2F4F7}
+body[data-v="5"] .v5sort:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(41,112,255,.4)}
+body[data-v="5"] .v5tablebox .emptable th.act,body[data-v="5"] .v5tablebox .emptable td.act{width:56px;padding:0 8px;text-align:center}
 /* the columns are set by the header, not by what the rows hold, so an empty table (a new policy) has the widths the filled one does:
    Name 40%, the actions 52px, the columns between them share the rest */
 body[data-v="5"] .v5tablebox .emptable{table-layout:fixed}
@@ -3217,10 +3228,11 @@ body[data-v="5"] .v5uplisthd h2{font-size:16px;font-weight:600;color:#101828}
 body[data-v="5"] .v5upnone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px 0;text-align:center}
 body[data-v="5"] .v5upcenter.review > .v5upnone{display:none}
 /* the steps: three cards side by side, each a grey tile holding a small copy of its component as the UI shows it, then title and description */
-body[data-v="5"] .v5upsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;width:min(880px,100%)}
+/* each step is 320px wide; on a narrow screen they wrap rather than shrink */
+body[data-v="5"] .v5upsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,320px);justify-content:center;gap:24px;width:min(1008px,100%)}
 body[data-v="5"] .v5upsteps li{display:flex;flex-direction:column;gap:16px;min-width:0}
 body[data-v="5"] .v5upsteps .vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:176px;padding:20px;overflow:hidden;
-  border-radius:12px;background:#F2F4F7;color:#667085;font-size:10px;font-weight:500;line-height:1.3;letter-spacing:0;text-align:left;pointer-events:none}
+  border-radius:12px;background:#F9FAFB;color:#667085;font-size:10px;font-weight:500;line-height:1.3;letter-spacing:0;text-align:left;pointer-events:none}
 body[data-v="5"] .v5upsteps .vis > *{width:100%;max-width:200px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 body[data-v="5"] .v5upsteps .vis small{display:block;font-size:9px;font-weight:400;color:#667085}
 body[data-v="5"] .v5upsteps .mname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#101828}
@@ -3249,7 +3261,7 @@ body[data-v="5"] .v5upsteps .minp{display:flex;align-items:center;justify-conten
 body[data-v="5"] .v5upsteps .minp i{color:#667085}
 body[data-v="5"] .v5upsteps .mcreate{align-self:flex-end;padding:4px 8px;border-radius:5px;background:#2970FF;font-weight:600;color:#fff}
 body[data-v="5"] .v5upsteps .tx{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:-.28px;color:#667085;text-align:center}
-body[data-v="5"] .v5upsteps b{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.32px;color:#101828}
+body[data-v="5"] .v5upsteps b{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#101828}
 body[data-v="5"] .v5upill{position:relative;flex:none;width:220px;height:160px}
 body[data-v="5"] .v5upill img{display:block;position:absolute;max-width:none}
 body[data-v="5"] .v5upill .bgc{left:30px;top:0}
@@ -3270,7 +3282,7 @@ body[data-v="5"] .v5upill .paper img{left:-20px;top:0;width:108.396px;height:134
 body[data-v="5"] .v5upill .fi{position:absolute;left:82px;top:88px;width:56px;height:56px;border-radius:36px;background:#fff;backdrop-filter:blur(4px)}
 body[data-v="5"] .v5upill .fi img{left:14px;top:14px}
 body[data-v="5"] .v5upnonetx{display:flex;flex-direction:column;align-items:center;gap:8px}
-body[data-v="5"] .v5upnonetx h3{font-size:20px;font-weight:600;line-height:normal;color:#101828}
+body[data-v="5"] .v5upnonetx h3{font-size:16px;font-weight:600;line-height:normal;color:#101828}
 body[data-v="5"] .v5upnonetx p{max-width:560px;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:-.28px;color:#667085}
 body[data-v="5"] .v5upitems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 /* every policy is a card of its own; the one under review is outlined in blue */
@@ -3984,6 +3996,7 @@ body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin:0;padding:0;
   border:1px solid transparent;border-radius:8px;background:transparent;color:#475467;opacity:1;cursor:pointer;
   transition:background-color .12s,border-color .12s,color .12s}
+body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) .v5tablebox .emptable .empmore{width:40px;height:40px}
 body[data-v="5"] #v5-drawer #v5-panels .rmbtn{width:40px;height:40px}
 body[data-v="5"] :is(#v5-app,#v5-catScrim,#v5-tenDrawer,#v5-vacDrawer,#v5-drawer,#v5-upload,#v5-upLeaveScrim,#v5-viewScrim) :is(
   #v5-panels .rmbtn,.empmore,.v5polrow .act .v5polassign,.v5tenrow .act .v5polassign,.v5polrow .act .v5polkebab > button,.v5tenrow .act .v5polkebab > button,.v5grp .v5polkebab > button,
@@ -4159,6 +4172,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       <button type="button" class="scopt" role="radio" data-v="4" aria-checked="false"><b>V2 – Sidedrawer · tier tabs</b></button>
       <button type="button" class="scopt" role="radio" data-v="2" aria-checked="false"><b>V3 – Tenure based rule</b></button>
       <button type="button" class="scopt" role="radio" data-v="1" aria-checked="false"><b>V4 – Initial setup</b></button>
+      <button type="button" class="scopt" role="radio" data-v="5" data-alt="1" aria-checked="false"><b>V5 – Carryover &amp; payout</b></button>
     </div>
     <div class="scsec" id="v5-look" data-for="5" role="radiogroup" aria-labelledby="scLook">
       <h3 id="scLook">Layout</h3>
@@ -5405,11 +5419,11 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
               <input type="search" id="v5-empSearch" placeholder="Search" aria-label="Search assigned users by name or code" autocomplete="off">
               <button type="button" class="empclear" id="v5-empClear" aria-label="Clear search" hidden><i class="ph ph-x ic20" aria-hidden="true"></i></button>
             </label>
-            <button type="button" class="btn v5add" id="v5-empAdd"><i class="ph ph-plus" aria-hidden="true"></i>Add</button>
+            <button type="button" class="btn v5add" id="v5-empAdd"><i class="ph ph-plus" aria-hidden="true"></i>Assign</button>
           </div>
         <div class="v5tablebox">
           <table class="emptable" aria-labelledby="v5-assignedLbl">
-            <thead><tr><th scope="col">Name</th><th scope="col">Effective From</th><th scope="col" class="num">Balance (hrs)</th><th scope="col" class="act"><span class="sr">More options</span></th></tr></thead>
+            <thead><tr><th scope="col" class="srt" aria-sort="ascending"><button type="button" class="v5sort" data-k="name"><span>Name</span></button></th><th scope="col" class="srt" aria-sort="none"><button type="button" class="v5sort" data-k="acc"><span>Effective From</span></button></th><th scope="col" class="num srt" aria-sort="none"><button type="button" class="v5sort" data-k="bal"><span>Balance (hrs)</span></button></th><th scope="col" class="act"><span class="sr">More options</span></th></tr></thead>
             <tbody id="v5-empRows"></tbody>
           </table>
           <div class="dmempty" id="v5-empEmpty" hidden>
@@ -5465,7 +5479,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   <div class="empmodal-scrim" id="v5-addScrim" hidden>
     <div class="empmodal" id="v5-addModal" role="dialog" aria-modal="true" aria-labelledby="v5-addTitle">
       <div class="emhd">
-        <h2 id="v5-addTitle">Add User</h2>
+        <h2 id="v5-addTitle">Assign User</h2>
         <button type="button" class="emx" id="v5-addClose" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
       </div>
       <div class="emfilters">
@@ -5487,7 +5501,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       <div class="emft">
         <span class="emcount" id="v5-addCount" aria-live="polite">0 selected</span>
         <button type="button" class="btn" id="v5-addCancel">Cancel</button>
-        <button type="button" class="btn primary" id="v5-addConfirm" disabled>Add</button>
+        <button type="button" class="btn primary" id="v5-addConfirm" disabled>Assign</button>
       </div>
     </div>
   </div>
@@ -6742,6 +6756,11 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
 (function(){
   "use strict";
   var btns=document.querySelectorAll('#scPanel .scopt[data-v]');
+  /* V5 is V1's editor with its year-end card split into Carryover & payout: the same key 5, built
+     with window.__v1alt set, so switching between V1 and V5 reloads the page */
+  var ALT=false; try{ ALT=localStorage.getItem('lp-v1alt')==='1'; }catch(e){}
+  window.__v1alt=ALT;
+  if(ALT) document.body.dataset.alt='1';
   var panel=document.getElementById('scPanel'), fab=document.getElementById('scFab'), look=document.getElementById('v5-look');
   /* the page scrolls unless the version on screen has its editor (or its Build with AI page) open */
   function lock(){
@@ -6756,7 +6775,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     if(v==='1'&&window.__drawer&&!window.__drawer.isOpen()) window.__drawer.open();
     if(v==='2'&&window.__drawer2&&!window.__drawer2.isOpen()) window.__drawer2.open();
     lock();
-    btns.forEach(function(b){ b.setAttribute('aria-checked',b.dataset.v===v?'true':'false'); });
+    btns.forEach(function(b){ b.setAttribute('aria-checked',b.dataset.v===v&&(b.dataset.alt==='1')===ALT?'true':'false'); });
     look.classList.toggle('off',v!=='5');
     if(save){ try{localStorage.setItem('lp-version6',v);}catch(e){} }
   }
@@ -6768,7 +6787,14 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   fab.addEventListener('click',function(){ toggle(panel.hidden); });
   panel.querySelector('.scclose').addEventListener('click',function(){ toggle(false); });
   btns.forEach(function(b){b.addEventListener('click',function(){
-    if(b.getAttribute('aria-checked')!=='true') apply(b.dataset.v,true);
+    if(b.getAttribute('aria-checked')==='true') return;
+    var alt=b.dataset.alt==='1';
+    if(b.dataset.v==='5'&&alt!==ALT){
+      try{ if(alt) localStorage.setItem('lp-v1alt','1'); else localStorage.removeItem('lp-v1alt'); }catch(e){}
+      try{ sessionStorage.clear(); }catch(e){}
+      location.reload(); return;
+    }
+    apply(b.dataset.v,true);
   });});
   /* Reset demo forgets the saved version, layout and any editor left open, then reloads on V1 */
   function resetDemo(){
@@ -12488,6 +12514,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     return '<div class="setting"'+(attrs||'')+'><div class="setting-label"><label class="setting-title">'+label+'</label>'+(desc?'<span class="desc">'+desc+'</span>':'')+'</div><div class="ctl">'+ctl+'</div></div>';
   }
 
+  /* V5 is V1 with a Carryover & payout card in place of End of accrual year (set by the version switcher) */
+  var ALT=!!window.__v1alt;
   function panelHTML(t,d){
     /* the radio group names carry a version prefix: V2 builds panels for the same tier ids
        into the same document, and a shared name would steal V1's checked option */
@@ -12822,6 +12850,12 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
           ['none','Don\'t accrue','No accrual for the pay period in which the user is terminated.']])+
       '</div>',' data-when="recurring" data-kinds="std"');
 
+    /* accrual can wait out a user's probation; off unless ticked */
+    H+=row('Stop accrual during probation','',
+      '<div class="cbrow"><label class="cbline"><input type="checkbox" id="'+i('stopProb')+'" data-f="stopProb"'+ck(d.stopProb)+'>'+
+        '<span class="lbl">Enable</span></label></div>',
+      ' data-when="limited" data-kinds="std"');
+
     /* settings most policies never need: nothing is shown until the admin adds it */
     H+=row('Minimum Balance','The lowest balance allowed. Use a negative number to let users borrow leave.',
       addedAmount('minBalOn','minBal','0.25','#','','Minimum balance'),
@@ -12842,6 +12876,20 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
         '</div></div>';
 
     /* ---------- the accrual year: when it renews, and what happens to unused leave at its end ---------- */
+    if(ALT){
+    /* V5: carrying over and paying out are two separate boxes, and every payout setting lives in this card */
+    H+='<div class="grouphead" data-lock="earning" data-kinds="std unpaid">Carryover & payout</div>';
+    H+=row('Carryover','Unused leave an employee can move from one accrual year to the next.',
+      '<div class="opts">'+
+        '<label class="cbline"><input type="checkbox" id="'+i('eolCarryOn')+'" data-f="eolCarryOn"'+ck(d.eolCarryOn)+'>'+
+          '<span class="lbl">Unused leave carries forward to next year</span></label>'+
+        '<div class="indent" data-when="eolCarryCfg">'+
+          opt('eolCarry','all','All unused leave','')+
+          opt('eolCarry','max','A maximum amount','')+
+          amount('eolCarryMax','0.25',[['days','Days'],['hours','Hours'],['pct','Percentage']],'eolCarryMax','')+
+        '</div>'+
+      '</div>',' data-when="limited"');
+    }else{
     H+='<div class="grouphead" data-lock="earning" data-kinds="std unpaid">End of accrual year</div>';
 
 
@@ -12864,6 +12912,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
         opt('eolOutcome','payout','Pay out','').replace('<label class="opt"','<label class="opt" data-kinds="std"')+
         '<p class="err" hidden>Select an option.</p>'+
       '</div>',' data-when="limited" data-q="eolOutcome"');
+    }
 
     H+=row('Carryover expiration<span class="req" aria-hidden="true">*</span>','How long carried-over leave stays available. It is always used before newly accrued leave.',
       '<div class="opts">'+
@@ -12887,6 +12936,34 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
           ['reset','Reset to zero','The balance owed is forgiven and the new accrual year starts at zero.'],
           ['carry','Carry over negative balance','The balance owed moves into the new accrual year and is earned back.']])+
       '</div>',' data-when="eolCarryCfg"');
+
+    if(ALT){
+    /* unpaid leave has nothing to pay out */
+    H+=row('Payout','A cash payment to an employee for their unused leave.',
+      '<div class="opts">'+
+        '<label class="cbline"><input type="checkbox" id="'+i('eolPayOn')+'" data-f="eolPayOn"'+ck(d.eolPayOn)+'>'+
+          '<span class="lbl">Pay out unused leave at year end</span></label>'+
+        '<p class="help" data-when="eolPayRest">Only the leave above the carryover maximum is paid out.</p>'+
+      '</div>',' data-when="limited" data-kinds="std"');
+    H+=row('Payout requests','Users can ask for a cash payout during the accrual year.',
+      '<div class="opts">'+
+        '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
+          '<span class="lbl">Allow upon user\u2019s request</span></label>'+
+      '</div>',' data-when="limited" data-kinds="std"');
+    H+=row('Minimum payout','',
+      addedAmount('eolMinPayOn','eolMinPay','0.25','#','','Minimum payout'),
+      ' data-add="eolMinPay" data-kinds="std" hidden');
+    H+=row('Maximum payout','',
+      addedAmount('eolMaxPayOn','eolMaxPay','0.25','#','','Maximum payout'),
+      ' data-add="eolMaxPay" data-kinds="std" hidden');
+    H+='<div class="addwrap" data-kinds="std">'+
+        '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
+          '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
+        '<div class="addmenu" role="menu" hidden>'+
+          '<button type="button" role="menuitem" data-addopt="eolMinPay">Minimum Payout</button>'+
+          '<button type="button" role="menuitem" data-addopt="eolMaxPay">Maximum Payout</button>'+
+        '</div></div>';
+    }
 
     /* ---------- what employees can ask for: leave and payouts, the caps on each added on demand ---------- */
     H+='<div class="grouphead" data-lock="earning" data-kinds="std">Requests</div>';
@@ -12918,7 +12995,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       addedAmount('reqStepOn','reqStep','0.25','#','','Request increment'),
       ' data-add="reqStep" hidden');
 
-    /* a payout the employee asks for happens during the year */
+    /* a payout the employee asks for happens during the year (V5 asks it under Carryover & payout) */
+    if(!ALT){
     H+=row('Payout requests','Users can ask for a cash payout during the accrual year.',
       '<div class="opts">'+
         '<label class="cbline"><input type="checkbox" id="'+i('eolReq')+'" data-f="eolReq"'+ck(d.eolReq)+'>'+
@@ -12932,6 +13010,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     H+=row('Maximum payout','',
       addedAmount('eolMaxPayOn','eolMaxPay','0.25','#','','Maximum payout'),
       ' data-add="eolMaxPay" hidden');
+    }
 
     H+='<div class="addwrap">'+
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
@@ -12940,8 +13019,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
           '<button type="button" role="menuitem" data-addopt="usage">Annual Usage Cap</button>'+
           '<button type="button" role="menuitem" data-addopt="minReq">Minimum Request</button>'+
           '<button type="button" role="menuitem" data-addopt="reqStep">Request Increments</button>'+
-          '<button type="button" role="menuitem" data-addopt="eolMinPay">Minimum Payout</button>'+
-          '<button type="button" role="menuitem" data-addopt="eolMaxPay">Maximum Payout</button>'+
+          (ALT?'':'<button type="button" role="menuitem" data-addopt="eolMinPay">Minimum Payout</button>'+
+          '<button type="button" role="menuitem" data-addopt="eolMaxPay">Maximum Payout</button>')+
         '</div></div>';
 
     /* ---------- LOA categories only: whether benefits carry on while the user is away ---------- */
@@ -13038,6 +13117,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       var po=panel.querySelector('[data-f="eolOutcome"][value="payout"]');
       if(po&&po.checked){ var dc=panel.querySelector('[data-f="eolOutcome"][value="discard"]'); if(dc) dc.checked=true; }
       var pr=panel.querySelector('[data-f="eolPayRest"]'); if(pr) pr.checked=false;
+      var pa=panel.querySelector('[data-f="eolPayOn"]'); if(pa) pa.checked=false;
     }
 
     /* the unit question is the master: every other unit picker follows it, and the
@@ -13168,8 +13248,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
 
     /* the End of Accrual Year section, on its own fields */
     show(panel,'eolResetCustom',limited&&get(panel,'eolReset')==='custom');
-    var eolCarry=limited&&get(panel,'eolOutcome')==='carry';
+    var eolCarry=limited&&(ALT?isOn(panel,'eolCarryOn'):get(panel,'eolOutcome')==='carry');
     show(panel,'eolCarryCfg',eolCarry);
+    /* V5: with a carryover cap, the year-end payout takes only what is above it */
+    show(panel,'eolPayRest',eolCarry&&get(panel,'eolCarry')==='max'&&isOn(panel,'eolPayOn'));
     show(panel,'eolCarryMax',eolCarry&&get(panel,'eolCarry')==='max');
     var eolExp=get(panel,'eolExp');
     show(panel,'eolExpMonths',eolCarry&&eolExp==='months');
@@ -13177,19 +13259,21 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     /* a requested payout is a separate capability, so it follows nothing but its own box */
     var eolReq=limited&&isOn(panel,'eolReq');
     show(panel,'eolReq',eolReq);
+    /* V5: the payout limits apply to any payout, at year end or on request */
+    var eolPay=ALT?limited&&(eolReq||isOn(panel,'eolPayOn')):eolReq;
 
     /* on-demand settings: hidden until added from "Add Setting", and only where they apply */
     /* why a listed setting cannot be added yet */
     var WHY={minWorked:'Available when leave is earned based on hours worked, or added throughout the year.',
              maxBal:'Available when leave is earned based on hours worked.',
-             eolMinPay:'Available once employees are allowed to request a payout.',
-             eolMaxPay:'Available once employees are allowed to request a payout.'};
+             eolMinPay:ALT?'Available once leave is paid out.':'Available once employees are allowed to request a payout.',
+             eolMaxPay:ALT?'Available once leave is paid out.':'Available once employees are allowed to request a payout.'};
     /* spreading a fixed amount across the year raises the same question as earning by the hour,
        so the setting becomes available to add — it is not switched on for them */
     var spread=fixed&&mode==='spread';
     var payoutOn=limited&&get(panel,'payout')!=='none';
     var relevant={shiftOnly:limited,minWorked:worked||spread,usage:limited,minBal:limited,maxBal:worked,minReq:limited,reqStep:limited,
-                  maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolReq,eolMaxPay:eolReq};
+                  maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolPay,eolMaxPay:eolPay};
     panel.querySelectorAll('[data-add]').forEach(function(r){
       var key=r.getAttribute('data-add'), kOk=kindOk(r), ok=!!relevant[key]&&kOk;
       if(!ok) r.removeAttribute('data-added');
@@ -13258,10 +13342,9 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     var rs2=panel.querySelector('[data-sub="rate"]');
     if(rs2){
       var per=parseFloat(get(panel,'per'))||0, ev=parseFloat(get(panel,'every'))||0;
-      /* a biweekly pay period: 2,080 hours / 26 */
-      /* with days, the same pay period is 10 days worked */
-      var pp=unit==='days'?10:80;
-      rs2.innerHTML=(per&&ev)?('Someone working <b>'+pp+' '+words(unit)+'</b> in a pay period earns about <b>'+(Math.round(per*pp/ev*10)/10)+' '+words(unit)+'</b> of leave.'):'';
+      /* the example is always a 40-hour pay period; with days it is the same 40 hours as 5 eight-hour days */
+      var pp=unit==='days'?5:40;
+      rs2.innerHTML=(per&&ev)?('Someone working <b>40 hours</b> in a pay period earns about <b>'+(Math.round(per*pp/ev*10)/10)+' '+words(unit)+'</b> of leave.'):'';
       /* an empty banner is just a blue box, so it hides with its text */
       rs2.parentNode.hidden=!rs2.textContent;
     }
@@ -14349,9 +14432,11 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   var sumBody=document.getElementById('v5-sumBody');
   var TICK='<i class="ph ph-check sline-ic" aria-hidden="true"></i>';
   /* the sections whose answers are listed, in card order */
+  /* V5 names its year-end card Carryover & payout (and keeps every payout in it) */
+  var ALT=!!window.__v1alt, EOY=ALT?'carryover-payout':'end-of-accrual-year';
   var SECTIONS=[
     {key:'accruals',       label:'Accruals'},
-    {key:'end-of-accrual-year', label:'End of accrual year'},
+    {key:EOY, label:ALT?'Carryover & payout':'End of accrual year'},
     {key:'requests',       label:'Requests'}
   ];
 
@@ -14437,6 +14522,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     /* only the exception is said: by default leave starts on the policy date */
     if(!document.body.classList.contains('v5flat')&&on(panel,'accAfterProb'))
       add('accruals','Leave starts accruing <b>when probation ends</b>.');
+    if(on(panel,'stopProb'))
+      add('accruals','Leave <b>doesn\u2019t accrue</b> during probation.');
 
     /* tenure brackets after the first, each with its own amount */
     var fixedBr=earn==='fixed';
@@ -14453,10 +14540,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     });
 
     if(get(panel,'reset')==='anniversary')
-      add('end-of-accrual-year','The accrual year resets on <b>each employee’s work anniversary</b>.');
+      add(EOY,'The accrual year resets on <b>each employee’s work anniversary</b>.');
     else if(md('resetMonth','resetDay'))
-      add('end-of-accrual-year','The accrual year resets on <b>'+md('resetMonth','resetDay')+'</b>.');
-    else todo('end-of-accrual-year','Pick the date the accrual year resets.');
+      add(EOY,'The accrual year resets on <b>'+md('resetMonth','resetDay')+'</b>.');
+    else todo(EOY,'Pick the date the accrual year resets.');
     /* the termination period: how the last pay period accrues */
     var term=get(panel,'termAccrual')||'prorated';
     if(earn==='fixed'&&get(panel,'mode')==='spread') add('accruals',term==='none'
@@ -14494,10 +14581,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       add('requests','Leave can be requested only <b>within shift hours</b>.');
 
     /* ---- accrual year ---- */
-    var eolOut=get(panel,'eolOutcome');
-    if(!eolOut) todo('end-of-accrual-year','Choose what happens to unused leave at year end.');
-    else if(eolOut==='discard') add('end-of-accrual-year','Unused leave is <b>discarded</b> when the accrual year ends.');
-    else if(eolOut==='payout') add('end-of-accrual-year','Unused leave is <b>paid out</b> when the accrual year ends.');
+    var eolOut=ALT?(on(panel,'eolCarryOn')?'carry':on(panel,'eolPayOn')?'payout':'discard'):get(panel,'eolOutcome');
+    if(!eolOut) todo(EOY,'Choose what happens to unused leave at year end.');
+    else if(eolOut==='discard') add(EOY,'Unused leave is <b>discarded</b> when the accrual year ends.');
+    else if(eolOut==='payout') add(EOY,'Unused leave is <b>paid out</b> when the accrual year ends.');
     else{
       /* when carried-over leave expires is folded into the carry-over sentence */
       var exp=get(panel,'eolExp'),expTail=' and <b>never expires</b>.',expTodo='';
@@ -14513,22 +14600,31 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       if(get(panel,'eolCarry')==='max'){
         var mu=get(panel,'eolCarryMaxUnit')||u;
         if(set(panel,'eolCarryMax'))
-          add('end-of-accrual-year','Up to <b>'+(mu==='pct'?get(panel,'eolCarryMax')+'%':qty(get(panel,'eolCarryMax'),mu))+
+          add(EOY,'Up to <b>'+(mu==='pct'?get(panel,'eolCarryMax')+'%':qty(get(panel,'eolCarryMax'),mu))+
             '</b> of unused leave carries over'+expTail);
-        else todo('end-of-accrual-year','Enter the maximum amount that carries over.');
-        add('end-of-accrual-year',get(panel,'eolPayRest')
+        else todo(EOY,'Enter the maximum amount that carries over.');
+        add(EOY,(ALT?on(panel,'eolPayOn'):get(panel,'eolPayRest'))
           ? 'Anything above that is <b>paid out</b>.'
           : 'Anything above that is <b>forfeited</b>.');
-      }else add('end-of-accrual-year','<b>All unused leave</b> carries over to the next accrual year'+expTail);
-      if(expTodo) todo('end-of-accrual-year',expTodo);
+      }else add(EOY,'<b>All unused leave</b> carries over to the next accrual year'+expTail);
+      if(expTodo) todo(EOY,expTodo);
 
-      add('end-of-accrual-year',get(panel,'eolNeg')==='carry'
+      add(EOY,get(panel,'eolNeg')==='carry'
         ? 'Negative balances <b>carry over</b> into the new accrual year.'
         : 'Negative balances are <b>reset to zero</b>.');
     }
 
     /* asking for a payout is opt-in: its limits are only described once it is allowed */
-    if(on(panel,'eolReq')){
+    var PQ=ALT?EOY:'requests';
+    if(ALT&&(on(panel,'eolReq')||on(panel,'eolPayOn'))){
+      if(on(panel,'eolReq')) add(PQ,'Employees can <b>request a payout</b> during the accrual year.');
+      amt(PQ,'eolMinPayOn','eolMinPay',function(v){return 'Each payout must be at least <b>'+qty(v,u)+'</b>.';},
+        'Enter the minimum payout.');
+      amt(PQ,'eolMaxPayOn','eolMaxPay',function(v){return 'Each payout can be at most <b>'+qty(v,u)+'</b>.';},
+        'Enter the maximum payout.');
+      if(!on(panel,'eolReq')) add(PQ,'Payout requests are <b>not allowed</b>.');
+    }else if(ALT) add(PQ,'Payout requests are <b>not allowed</b>.');
+    else if(on(panel,'eolReq')){
       add('requests','Employees can <b>request a payout</b> during the accrual year.');
       amt('requests','eolMinPayOn','eolMinPay',function(v){return 'Each payout request must be at least <b>'+qty(v,u)+'</b>.';},
         'Enter the minimum payout.');
@@ -14538,7 +14634,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     return g;
   }
 
-  var LATER={'end-of-accrual-year':1,'requests':1};
+  var LATER={'requests':1}; LATER[EOY]=1;
 
   function render(panel){
     if(!panel) return;
@@ -14874,8 +14970,35 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       page=+b.dataset.pg; closeMenu(); renderTable();
       var f=pager.querySelector('.pgnum[data-pg="'+page+'"]'); if(f) f.focus();
     });
+    /* sorting: Name A–Z to start; a header click sorts by it, a second click reverses */
+    var sortBy={k:'name',dir:1}, sortShown=false, heads=rows.closest('table').querySelectorAll('.v5sort');
+    function sortVal(e){
+      if(sortBy.k==='bal') return e.bal;
+      if(sortBy.k==='acc'){ var d=e.acc.split('/'); return +(d[2]+d[0]+d[1]); }   /* MM/DD/YYYY */
+      return e.name;
+    }
+    function sortHead(){
+      heads.forEach(function(b){
+        var on=b.dataset.k===sortBy.k, up=sortBy.dir>0, i=b.querySelector('.ph');
+        b.parentElement.setAttribute('aria-sort',on?(up?'ascending':'descending'):'none');
+        b.setAttribute('aria-label','Sort by '+b.textContent);
+        if(i) i.remove();
+        if(on&&sortShown) b.insertAdjacentHTML('beforeend','<i class="ph '+(up?'ph-arrow-down':'ph-arrow-up')+'" aria-hidden="true"></i>');
+      });
+    }
+    heads.forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=b.dataset.k;
+        sortBy=sortBy.k===k?{k:k,dir:-sortBy.dir}:{k:k,dir:1}; sortShown=true;
+        page=1; closeMenu(); renderTable();
+      });
+    });
     function renderTable(){
-      var all=assigned.map(function(c){ return byCode[c]; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+      var all=assigned.map(function(c){ return byCode[c]; }).sort(function(a,b){
+        var x=sortVal(a), y=sortVal(b), c=typeof x==='string'?x.localeCompare(y):x-y;
+        return c*sortBy.dir||a.name.localeCompare(b.name);
+      });
+      sortHead();
       var q=empSearch.value.trim().toLowerCase();
       var list=all.filter(function(e){ return !q||e.name.toLowerCase().indexOf(q)>-1||e.code.toLowerCase().indexOf(q)>-1; });
       empClear.hidden=!empSearch.value;
@@ -14978,7 +15101,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       var n=Object.keys(picked).length;
       countEl.textContent=n+' selected';
       confirmBtn.disabled=!n;
-      confirmBtn.textContent=n?'Add '+n+(n===1?' user':' users'):'Add';
+      confirmBtn.textContent=n?'Assign '+n+(n===1?' user':' users'):'Assign';
     }
     addRows.addEventListener('click',function(e){
       var tr=e.target.closest('tr'); if(!tr||tr.classList.contains('done')) return;
@@ -15748,7 +15871,7 @@ window.__hasErr5=function(sec){
   });
   /* the settings the document left unsaid carry an error under their answers until the admin answers them */
   /* only required questions can be missing; Additional Settings left out of the document are simply not added */
-  var MISSING={carry:{label:'Carryover',f:'eolOutcome'},reset:{label:'Accrual year renewal',f:'reset'}};
+  var MISSING={carry:{label:'Carryover',f:window.__v1alt?'eolCarryOn':'eolOutcome'},reset:{label:'Accrual year renewal',f:'reset'}};
   function missingRow(key){
     var t1=document.getElementById('v5-panel-t1'), m=MISSING[key]; if(!m) return null;
     var el=t1.querySelector('[data-f="'+m.f+'"]'); return el&&el.closest('.setting');
