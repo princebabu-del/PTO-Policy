@@ -4085,6 +4085,16 @@ body[data-v="5"]:not(.v5addat) #v5-drawer .accstart > .pickcombo[data-pick="addA
 body[data-v="5"]:not(.v5addat) #v5-drawer .v5tat[data-at="spread"] > :not(:first-child):not(.v5atfixed){display:none!important}
 body[data-v="5"].v5addat #v5-drawer .v5atfixed{display:none!important}
 body[data-v="5"] .v5tat .v5atfixed{color:#101828}
+/* V1 (data-v="5") — every select dropdown: 40px options, stacked with no gap (an option with a description still grows) */
+body[data-v="5"] .menu:not(.mdmenu){--item-h:40px}
+body[data-v="5"] .menu:not(.mdmenu) .menu-list{gap:0!important;--ms-item-h:40px}
+body[data-v="5"] .menu:not(.mdmenu) .menu-item{padding-top:0!important;padding-bottom:0!important;margin:0!important}
+body[data-v="5"] .menu:not(.mdmenu) .menu-item .label{box-sizing:border-box!important;min-height:40px!important;padding-top:10px!important;padding-bottom:10px!important;line-height:20px!important}
+body[data-v="5"] .menu:not(.mdmenu) .menu-item .label:not(:has(.od)) b{line-height:20px!important}
+body[data-v="5"] .v5rulesel .v5rulechk{box-sizing:border-box;min-height:40px!important;padding-top:10px!important;padding-bottom:10px!important;margin:0!important}
+/* V1 (data-v="5") — Additional Options: the menu lines up with the button's left edge (the button sits 12px left of its row); 40px options, no gap */
+body[data-v="5"] #v5-drawer .addwrap > .addmenu{left:-12px}
+body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-top:10px;padding-bottom:10px;line-height:20px;margin:0}
 </style>
 
 <!-- ===================== app page (stays mounted behind the drawer) ===================== -->
@@ -12448,19 +12458,19 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
      Every tier starts unlimited: the admin sees one question until they say there is a limit. */
   var DEFAULTS={
     t1:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
+        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:0,usage:'',maxBalOn:1,maxBal:80,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'custom',resetMonth:'1',resetDay:'1',carryOn:0,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'none',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
         eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t2:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
+        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:1,usage:60,maxBalOn:1,maxBal:120,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'custom',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'max',carryMax:40,carryMaxUnit:'hours',carryExp:'months',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'annual',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
         eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'max',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:1,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t3:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:1,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',
+        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:1,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:0,usage:'',maxBalOn:1,maxBal:160,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'anniversary',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'carry',payout:'request',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
@@ -12742,14 +12752,6 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         '</div>'+
       '</div>',' data-when="earning" data-kinds="std unpaid"');
 
-    /* added on demand; it sits above which hours count, as both are about hours worked */
-    H+=row('Minimum Hours Worked','Is there a minimum number of hours users must work in a pay period to earn leave for it?',
-      addedAmount('minWorkedOn','minWorked','1','hours per pay period','','Minimum hours worked per pay period')+
-      /* only hourly users log time, so the minimum can only hold them back */
-      '<div class="notebanner" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
-        '<span>This minimum applies only to hourly users. Salaried users don\u2019t log hours, so they earn leave without it.</span></div>',
-      ' data-add="minWorked" data-kinds="std" hidden');
-
     /* which hours count as worked is its own decision, so it gets its own setting */
     H+=row('Which hours count toward earning leave?','Count the following hours toward the earning:',
       '<div class="opts">'+
@@ -12767,6 +12769,25 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
         '<label class="opt"><input type="checkbox" id="'+i('countHoliday')+'" data-f="countHoliday"'+ck(d.countHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countPto')+'" data-f="countPto"'+ck(d.countPto)+'><span class="lbl">Paid time off</span></label>'+
       '</div>',' data-when="worked" data-q="countHours" data-kinds="std"');
+
+    /* added on demand; it sits below which hours count, as both are about hours worked, and asks the same of its own minimum */
+    H+=row('Minimum Hours Worked','Is there a minimum number of hours users must work in a pay period to earn leave for it?',
+      addedAmount('minWorkedOn','minWorked','1','hours per pay period','','Minimum hours worked per pay period')+
+      /* which hours count toward the minimum: the same nested group, kept separately */
+      '<div class="opts minhrs">'+
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours (always included)</span></label>'+
+        '<div class="nestopt">'+
+          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('minOt')+'" data-f="minOt"'+ck(d.minOt)+'><span class="lbl">Overtime</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('minDot')+'" data-f="minDot"'+ck(d.minDot)+'><span class="lbl">Double overtime</span></label>'+
+        '</div>'+
+        '<label class="opt"><input type="checkbox" id="'+i('minHoliday')+'" data-f="minHoliday"'+ck(d.minHoliday)+'><span class="lbl">Paid holiday</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('minPto')+'" data-f="minPto"'+ck(d.minPto)+'><span class="lbl">Paid time off</span></label>'+
+      '</div>'+
+      /* only hourly users log time, so the minimum can only hold them back */
+      '<div class="notebanner" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
+        '<span>This minimum applies only to hourly users. Salaried users don\u2019t log hours, so they earn leave without it.</span></div>',
+      ' data-add="minWorked" data-kinds="std" hidden');
 
     /* proration: only meaningful for a fixed annual amount, so it rides with it */
     H+=row('Prorate leave for new hires','Adjust the annual leave allocation based on when a user starts.',
@@ -14444,6 +14465,12 @@ body[data-v="5"] .v5tat .v5atfixed{color:#101828}
 
     amt('accruals','minWorkedOn','minWorked',function(v){return 'Leave accrues only in pay periods with at least <b>'+v+' hours worked</b>.';},
       'Enter the minimum hours worked.');
+    /* what counts toward that minimum, said as the hours-worked line is */
+    if(on(panel,'minWorkedOn')&&set(panel,'minWorked')){
+      var minAll=['Clock-in hours'].concat([get(panel,'minOt')?'overtime':'',get(panel,'minDot')?'double overtime':'',
+        get(panel,'minHoliday')?'paid holiday':'',get(panel,'minPto')?'paid time off':''].filter(Boolean));
+      add('accruals','<b>'+(minAll.length>1?minAll.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+minAll[minAll.length-1]:minAll[0])+'</b> count toward the minimum.');
+    }
     /* the minimum balance may be zero or negative */
     if(on(panel,'minBalOn')){
       var mb=parseFloat(get(panel,'minBal'));
