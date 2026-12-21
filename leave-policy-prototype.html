@@ -4098,6 +4098,11 @@ body[data-v="5"]:not(.v5addat) #v5-drawer .accstart > .pickcombo[data-pick="addA
 body[data-v="5"]:not(.v5addat) #v5-drawer .v5tat[data-at="spread"] > :not(:first-child):not(.v5atfixed){display:none!important}
 body[data-v="5"].v5addat #v5-drawer .v5atfixed{display:none!important}
 body[data-v="5"] .v5tat .v5atfixed{color:#101828}
+/* text beside a field (new leave policy and new vacation policy) is regular, in primary text; a disabled field's text stays muted */
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) :is(.unit,.sentence,[data-unitworked],.v5vacamt),
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) .sentence .unit,
+body[data-v="5"] .v5tat .v5atfixed{font-weight:400;color:#101828}
+body[data-v="5"] :is(#v5-drawer,#v5-vacDrawer) .cbrow input.num:disabled ~ .unit{color:var(--muted)}
 /* V1 (data-v="5") — every select dropdown: 40px options, stacked with no gap (an option with a description still grows) */
 body[data-v="5"] .menu:not(.mdmenu){--item-h:40px}
 body[data-v="5"] .menu:not(.mdmenu) .menu-list{gap:0!important;--ms-item-h:40px}
