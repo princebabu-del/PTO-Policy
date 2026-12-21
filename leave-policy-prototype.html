@@ -4214,6 +4214,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       if(b.closest('#v5-tenMode')) return;
       /* Accrual cycle's day picker is open too */
       if(b.closest('#v5-addAtSec')) return;
+      /* V1 and V5 (Carryover & payout) can be switched between */
+      if(b.dataset.v==='5') return;
       if(b.getAttribute('aria-checked')==='true'&&b.getAttribute('role')==='radio') return;
       b.disabled=true; b.setAttribute('aria-disabled','true'); b.title='Locked';
     });
@@ -12851,9 +12853,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       '</div>',' data-when="recurring" data-kinds="std"');
 
     /* accrual can wait out a user's probation; off unless ticked */
-    H+=row('Stop accrual during probation','',
-      '<div class="cbrow"><label class="cbline"><input type="checkbox" id="'+i('stopProb')+'" data-f="stopProb"'+ck(d.stopProb)+'>'+
-        '<span class="lbl">Enable</span></label></div>',
+    H+=row('Probation period','How this policy treats a new user during their probation period.',
+      /* a checkbox, not a field: the name stays top-aligned with it */
+      '<div class="opts"><label class="cbline"><input type="checkbox" id="'+i('stopProb')+'" data-f="stopProb"'+ck(d.stopProb)+'>'+
+        '<span class="lbl">Pause accrual</span></label></div>',
       ' data-when="limited" data-kinds="std"');
 
     /* settings most policies never need: nothing is shown until the admin adds it */
