@@ -14594,8 +14594,6 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     if(!eolOut) todo(EOY,'Choose what happens to unused leave at year end.');
     else if(eolOut==='discard') add(EOY,'Unused leave is <b>discarded</b> when the accrual year ends.');
     else if(eolOut==='payout') add(EOY,'Unused leave is <b>paid out</b> when the accrual year ends.');
-    if(!ALT&&(eolOut==='payout'||(eolOut==='carry'&&get(panel,'eolCarry')==='max'&&get(panel,'eolPayRest'))))
-      add(EOY,'Payouts are made at the <b>base pay rate</b> in the <b>next payroll cycle</b>.');
     else{
       /* when carried-over leave expires is folded into the carry-over sentence */
       var exp=get(panel,'eolExp'),expTail=' and <b>never expires</b>.',expTodo='';
@@ -14634,11 +14632,9 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       amt(PQ,'eolMaxPayOn','eolMaxPay',function(v){return 'Each payout can be at most <b>'+qty(v,u)+'</b>.';},
         'Enter the maximum payout.');
       if(!on(panel,'eolReq')) add(PQ,'Payout requests are <b>not allowed</b>.');
-      add(PQ,'Payouts are made at the <b>base pay rate</b> in the <b>next payroll cycle</b>.');
     }else if(ALT) add(PQ,'Payout requests are <b>not allowed</b>.');
     else if(on(panel,'eolReq')){
       add('requests','Employees can <b>request a payout</b> during the accrual year.');
-      add('requests','Payouts are made at the <b>base pay rate</b> in the <b>next payroll cycle</b>.');
       amt('requests','eolMinPayOn','eolMinPay',function(v){return 'Each payout request must be at least <b>'+qty(v,u)+'</b>.';},
         'Enter the minimum payout.');
       amt('requests','eolMaxPayOn','eolMaxPay',function(v){return 'Each payout request can be at most <b>'+qty(v,u)+'</b>.';},
