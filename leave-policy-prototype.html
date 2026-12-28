@@ -3856,7 +3856,7 @@ body[data-v="5"] #v5-drawer .mscombo .menu-item:focus-visible .label::before{out
 /* search block above the list (reference/multi-select/MultiSelect.tsx): 8px 8px 4px around a 36px field */
 body[data-v="5"] #v5-drawer .mscombo .dropdown__search{flex:none;padding:8px 8px 4px}
 body[data-v="5"] #v5-drawer .mscombo .dropdown__searchbox{position:relative}
-body[data-v="5"] #v5-drawer .mscombo .dropdown__searchbox > svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#667085;pointer-events:none}
+body[data-v="5"] #v5-drawer .mscombo .dropdown__searchbox > :is(svg,.ph){position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#667085;pointer-events:none}
 body[data-v="5"] #v5-drawer .mscombo .mssearch{display:block;width:100%;height:36px;box-sizing:border-box;margin:0;padding:0 12px 0 34px;
   border:1px solid #D0D5DD;border-radius:8px;outline:none;box-shadow:none;background:#fff;font:inherit;font-size:14px;font-weight:400;color:#101828;
   -webkit-appearance:none;appearance:none}
@@ -4097,6 +4097,14 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:im
 body[data-v="5"] #v5-panels .sentence > .v5wu{display:inline-flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0}
 body[data-v="5"]:not(.v5next) #v5-panels .sentence > .v5wu{display:none!important}
 body[data-v="5"].v5next #v5-panels .sentence > [data-unitworked]{display:none!important}
+/* Weekly Hours Limit — its groups sit under the limit line, each led by a small heading */
+body[data-v="5"] #v5-panels .setting[data-add="weekHrs"] > .ctl{row-gap:24px}
+body[data-v="5"] #v5-panels .v5wkgrp{display:grid;row-gap:12px}
+body[data-v="5"] #v5-panels .v5wk .v5catlbl{font-weight:500}
+body[data-v="5"] #v5-panels .v5wk .pickcombo{width:320px}
+body[data-v="5"] #v5-panels .v5wk .mscombo{width:320px;max-width:100%}
+body[data-v="5"] #v5-panels .notebanner.v5warnnote{background:#FFFAEB;border-color:#FEDF89;max-width:62ch}
+body[data-v="5"] #v5-panels .notebanner.v5warnnote .ph-fill{color:#DC6803}
 /* V1 (data-v="5") — accrual cycle without Scenarios › Pick the day in each period: "at anniversary date" as text */
 body[data-v="5"]:not(.v5addat) #v5-drawer .accstart > .pickcombo[data-pick="addAt"]{display:none!important}
 body[data-v="5"]:not(.v5addat) #v5-drawer .v5tat[data-at="spread"] > :not(:first-child):not(.v5atfixed){display:none!important}
@@ -12568,7 +12576,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
                   ['p3','Northgate Distribution Center'],['p4','Lakeview Medical Campus'],
                   ['p5','Harbor Bridge Retrofit'],['p6','Sunset Ridge Apartments']];
     /* a dropdown that takes several answers at once, each one a chip in the field */
-    function multi(f,cur,opts,placeholder){
+    /* noSearch: the reference's no-search variant, for a short list */
+    function multi(f,cur,opts,placeholder,noSearch){
       var chosen=String(cur||'').split(',').filter(Boolean);
       return '<div class="combo mscombo" data-ms="'+f+'">'+
         '<input type="hidden" id="'+i(f)+'" data-f="'+f+'" value="'+chosen.join(',')+'">'+
@@ -12579,12 +12588,12 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
         '</button>'+
         '<div class="menu msmenu" hidden>'+
           /* search block, as in reference/multi-select/MultiSelect.tsx: it sits above the list and doesn't scroll */
-          '<div class="dropdown__search"><div class="dropdown__searchbox">'+
+          (noSearch?'':'<div class="dropdown__search"><div class="dropdown__searchbox">'+
             '<i class="ph ph-magnifying-glass ic16" aria-hidden="true"></i>'+
             '<input type="search" class="mssearch" placeholder="Search" aria-label="Search" autocomplete="off">'+
             '<button type="button" class="msclear" aria-label="Clear search" title="Clear" hidden>'+
               '<i class="ph ph-x ic16" aria-hidden="true"></i>'+
-            '</button></div></div>'+
+            '</button></div></div>')+
           '<div class="menu-list" role="listbox" aria-multiselectable="true">'+
           opts.map(function(o){
             return '<button type="button" class="menu-item" role="option" data-value="'+o[0]+'"'+
@@ -12818,21 +12827,17 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       '</div>',' data-when="earning" data-kinds="std unpaid"');
 
     /* which hours count as worked is its own decision, so it gets its own setting */
-    H+=row('Which hours count toward earning leave?','Count the following hours toward the earning:',
+    H+=row('Which hours count toward earning leave?','',
       '<div class="opts">'+
-        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours (always included)</span></label>'+
-        /* clock-in hours are the only ones tied to a job, so the limit hangs off them */
-        '<div class="nestopt">'+
-          /* regular hours always count; overtime and double overtime are the admin's call */
-          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
-          '<label class="opt"><input type="checkbox" id="'+i('countOt')+'" data-f="countOt"'+ck(d.countOt)+'><span class="lbl">Overtime</span></label>'+
-          '<label class="opt"><input type="checkbox" id="'+i('countDot')+'" data-f="countDot"'+ck(d.countDot)+'><span class="lbl">Double overtime</span></label>'+
-          '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
-            '<span class="lbl">Limit to specific projects</span></label>'+
-          '<div data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
-        '</div>'+
+        /* one flat list: regular hours always count; overtime and double overtime are the admin's call */
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('countOt')+'" data-f="countOt"'+ck(d.countOt)+'><span class="lbl">Overtime</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('countDot')+'" data-f="countDot"'+ck(d.countDot)+'><span class="lbl">Double overtime</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countHoliday')+'" data-f="countHoliday"'+ck(d.countHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countPto')+'" data-f="countPto"'+ck(d.countPto)+'><span class="lbl">Paid time off</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
+          '<span class="lbl">Limit to specific projects</span></label>'+
+        '<div class="nestopt" data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
       '</div>',' data-when="worked" data-q="countHours" data-kinds="std"');
 
     /* added on demand; it sits below which hours count, as both are about hours worked, and asks the same of its own minimum */
@@ -12840,12 +12845,9 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       addedAmount('minWorkedOn','minWorked','1','hours per pay period','','Minimum hours worked per pay period')+
       /* which hours count toward the minimum: the same nested group, kept separately */
       '<div class="opts minhrs">'+
-        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours (always included)</span></label>'+
-        '<div class="nestopt">'+
-          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
-          '<label class="opt"><input type="checkbox" id="'+i('minOt')+'" data-f="minOt"'+ck(d.minOt)+'><span class="lbl">Overtime</span></label>'+
-          '<label class="opt"><input type="checkbox" id="'+i('minDot')+'" data-f="minDot"'+ck(d.minDot)+'><span class="lbl">Double overtime</span></label>'+
-        '</div>'+
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('minOt')+'" data-f="minOt"'+ck(d.minOt)+'><span class="lbl">Overtime</span></label>'+
+        '<label class="opt"><input type="checkbox" id="'+i('minDot')+'" data-f="minDot"'+ck(d.minDot)+'><span class="lbl">Double overtime</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('minHoliday')+'" data-f="minHoliday"'+ck(d.minHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('minPto')+'" data-f="minPto"'+ck(d.minPto)+'><span class="lbl">Paid time off</span></label>'+
       '</div>'+
@@ -12904,6 +12906,50 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       addedAmount('maxBalOn','maxBal','0.25','#','','Maximum accrual'),
       ' data-add="maxBal" data-kinds="std" hidden');
 
+    /* a weekly cap on paid hours (e.g. regular + sick ≤ 40). Added on demand, so adding the row is the "on" */
+    function wcb(f,lbl){ return '<label class="opt"><input type="checkbox" id="'+i(f)+'" data-f="'+f+'"'+ck(d[f]===undefined?0:d[f])+'><span class="lbl">'+lbl+'</span></label>'; }
+    H+=row('Weekly Hours Limit','Stop leave from taking a user’s paid hours past a weekly maximum. Applies from the next payroll week after it’s saved.',
+      /* the limit and the hours it counts are one group (12px apart); the row's groups are 24px apart */
+      '<div class="v5wkgrp">'+
+      '<div class="cbrow">'+
+        '<input type="hidden" id="'+i('weekHrsOn')+'" data-f="weekHrsOn" value="0">'+
+        pick('weekBasis',d.weekBasis||'shift',[
+          ['shift','Allocated shift hours','Each user’s scheduled shift hours for the week, from Scheduler.'],
+          ['fixed','Fixed hours','The same weekly limit for every user.']])+
+        '<span class="atwhen" data-when="weekFixed">'+
+          '<input class="num" type="number" min="0.25" max="80" step="0.25" id="'+i('weekHrs')+'" data-f="weekHrs" data-req value="'+(d.weekHrs||40)+'" aria-label="Weekly hours limit">'+
+          '<span class="unit">hours per week</span></span>'+
+      '</div>'+
+      '<p class="err" hidden>Enter between 0.25 and 80 hours.</p>'+
+      /* which hours count toward the limit: the same group Minimum Hours Worked shows under its field */
+      '<div class="opts minhrs">'+
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">This policy (always included)</span></label>'+
+        /* the same flat list as Minimum Hours Worked: regular hours always count; overtime and double overtime are the admin's call */
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours (always included)</span></label>'+
+        wcb('wkOt','Overtime')+wcb('wkDot','Double overtime')+
+        wcb('wkHoliday','Paid holiday')+
+        wcb('wkOther','Other paid leave policies')+
+        '<div class="nestopt" data-when="wkOther">'+multi('wkOtherCats',d.wkOtherCats,[
+          ['vac','Vacation'],['sick','Sick Leave'],['loa','Paid Leave of Absence (LOA)'],['ber','Bereavement'],
+          ['az','Sick Leave(AZ)'],['co','Sick Leave(CO)']],'Select leave categories')+'</div>'+
+      '</div>'+
+      '</div>'+
+      /* the row's dropdowns are labelled fields (label above the field), as in Add Category */
+      '<div class="v5catfld v5wk"><span class="v5catlbl">When a request goes over the limit</span>'+
+        pick('weekOver',d.weekOver||'alert',[
+          ['alert','Allow and alert','The request goes through, and the people below are alerted.'],
+          ['block','Block','Users can’t submit it. Admins and foremen can still approve it, with a reason.']])+
+        '<div class="notebanner v5warnnote" data-when="weekSickBlock" role="note"><i class="ph-fill ph-warning" aria-hidden="true"></i>'+
+          '<span>Blocking sick requests can stop employees recording a protected absence under state sick leave laws (e.g. Colorado HFWA). Consider Allow and alert, or check with your employment counsel.</span></div>'+
+      '</div>'+
+      '<div class="v5catfld v5wk"><span class="v5catlbl">Notify</span>'+
+        multi('wkNotify',d.wkNotify===undefined?'appr':d.wkNotify,[['appr','Approvers'],['pay','Payroll admins'],['emp','Employee']],'Notify',true)+
+      '</div>'+
+      '<div class="v5catfld v5wk"><span class="v5catlbl">Notify via</span>'+
+        multi('wkVia',d.wkVia===undefined?'inapp,push':d.wkVia,[['inapp','In-app'],['push','Push'],['email','Email']],'Notify via',true)+
+      '</div>',
+      ' data-add="weekHrs" data-kinds="std" hidden');
+
     H+='<div class="addwrap" data-needs="earn" data-kinds="std unpaid">'+
         '<button type="button" class="addbtn" aria-haspopup="menu" aria-expanded="false">'+
           '<i class="ph ph-plus" aria-hidden="true"></i><span>Additional Options</span></button>'+
@@ -12911,6 +12957,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
           '<button type="button" role="menuitem" data-addopt="minWorked" data-kinds="std">Minimum Hours Worked</button>'+
           '<button type="button" role="menuitem" data-addopt="minBal">Minimum Balance</button>'+
           '<button type="button" role="menuitem" data-addopt="maxBal" data-kinds="std">Maximum Accrual</button>'+
+          '<button type="button" role="menuitem" data-addopt="weekHrs" data-kinds="std">Weekly Hours Limit</button>'+
         '</div></div>';
 
     /* ---------- the accrual year: when it renews, and what happens to unused leave at its end ---------- */
@@ -13311,7 +13358,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     var spread=fixed&&mode==='spread';
     var payoutOn=limited&&get(panel,'payout')!=='none';
     var relevant={shiftOnly:limited,minWorked:worked||spread,usage:limited,minBal:limited,maxBal:worked,minReq:limited,reqStep:limited,
-                  maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolPay,eolMaxPay:eolPay};
+                  maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolPay,eolMaxPay:eolPay,
+                  weekHrs:limited};
     panel.querySelectorAll('[data-add]').forEach(function(r){
       var key=r.getAttribute('data-add'), kOk=kindOk(r), ok=!!relevant[key]&&kOk;
       if(!ok) r.removeAttribute('data-added');
@@ -13340,6 +13388,13 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
 
 
     show(panel,'custom',limited&&get(panel,'reset')==='custom');
+
+    /* Weekly hours limit: a fixed number of hours, or each user's shift hours; the sick-leave note only when blocking sick requests */
+    show(panel,'weekFixed',get(panel,'weekBasis')!=='shift');
+    show(panel,'wkOther',isOn(panel,'wkOther'));
+    var catTxt=document.querySelector('#v5-leaveCategory .txt'), catName=catTxt?catTxt.textContent.trim():'',
+        catM=window.__catMeta5?window.__catMeta5.get(catName):null;
+    show(panel,'weekSickBlock',get(panel,'weekOver')==='block'&&(/sick/i.test(catName)||!!(catM&&catM.type==='sick')));
 
     /* a group with nothing left to show is pointless */
     panel.querySelectorAll('.more').forEach(function(m){
@@ -13600,7 +13655,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     panel.querySelectorAll('input.num[data-req]').forEach(function(inp){
       if(inp.disabled||!visible(inp,panel)) return;
       var v=parseFloat(inp.value);
-      if(inp.value===''||isNaN(v)||(v<=0&&!inp.hasAttribute('data-neg'))){
+      if(inp.value===''||isNaN(v)||(v<=0&&!inp.hasAttribute('data-neg'))||(inp.max!==''&&v>parseFloat(inp.max))){
         inp.classList.add('bad');
         var r=inp.closest('.indent')||inp.closest('.ctl'), e=r&&r.querySelector('.err');
         if(e) e.hidden=false;
@@ -14549,12 +14604,12 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       var extra=[get(panel,'countOt')?'overtime':'',get(panel,'countDot')?'double overtime':'',
         get(panel,'countHoliday')?'paid holiday':'',get(panel,'countPto')?'paid time off':''].filter(Boolean);
       /* "A, B and C" */
-      var all=['Clock-in hours'].concat(extra);
+      var all=['Regular hours'].concat(extra);
       add('accruals','<b>'+(all.length>1?all.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+all[all.length-1]:all[0])+'</b> count as hours worked.');
       if(on(panel,'projLimit')){
         var jobs=String(get(panel,'projects')||'').split(',').filter(Boolean).length;
-        if(jobs) add('accruals','Only clock-in hours on <b>'+jobs+(jobs===1?' project':' projects')+'</b> count.');
-        else todo('accruals','Select the projects whose clock-in hours count.');
+        if(jobs) add('accruals','Only hours on <b>'+jobs+(jobs===1?' project':' projects')+'</b> count.');
+        else todo('accruals','Select the projects whose hours count.');
       }
     }
 
@@ -14594,7 +14649,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       'Enter the minimum hours worked.');
     /* what counts toward that minimum, said as the hours-worked line is */
     if(on(panel,'minWorkedOn')&&set(panel,'minWorked')){
-      var minAll=['Clock-in hours'].concat([get(panel,'minOt')?'overtime':'',get(panel,'minDot')?'double overtime':'',
+      var minAll=['Regular hours'].concat([get(panel,'minOt')?'overtime':'',get(panel,'minDot')?'double overtime':'',
         get(panel,'minHoliday')?'paid holiday':'',get(panel,'minPto')?'paid time off':''].filter(Boolean));
       add('accruals','<b>'+(minAll.length>1?minAll.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+minAll[minAll.length-1]:minAll[0])+'</b> count toward the minimum.');
     }
@@ -14607,6 +14662,21 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     }
     amt('accruals','maxBalOn','maxBal',function(v){return 'Balances are capped at <b>'+qty(v,u)+'</b>; earning pauses until some is used.';},
       'Enter the maximum accrual.');
+    /* Weekly hours limit */
+    if(on(panel,'weekHrsOn')){
+      var wkShift=get(panel,'weekBasis')==='shift', wkH=parseFloat(get(panel,'weekHrs'));
+      if(!wkShift&&!(wkH>0&&wkH<=80)) todo('accruals','Enter the weekly hours limit.');
+      else{
+        var wkCount=['this policy','regular hours',get(panel,'wkOt')?'overtime':'',get(panel,'wkDot')?'double overtime':'',
+          get(panel,'wkHoliday')?'paid holiday':'',get(panel,'wkOther')?'other paid leave':''].filter(Boolean);
+        add('accruals','Paid hours are limited to <b>'+(wkShift?'each user\u2019s shift hours':wkH+' hours')+'</b> a week, counting <b>'+
+          (wkCount.length>1?wkCount.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+wkCount[wkCount.length-1]:wkCount[0])+'</b>.');
+        var wkSel=String(get(panel,'wkNotify')||'').split(','), wkWho=[wkSel.indexOf('appr')>-1?'approvers':'',
+          wkSel.indexOf('pay')>-1?'payroll admins':'',wkSel.indexOf('emp')>-1?'the employee':''].filter(Boolean);
+        add('accruals','Requests over it are '+(get(panel,'weekOver')==='block'?'<b>blocked</b>':'<b>allowed with an alert</b>')+
+          (wkWho.length?' and <b>'+(wkWho.length>1?wkWho.slice(0,-1).join(', ')+' and '+wkWho[wkWho.length-1]:wkWho[0])+'</b> are notified':'')+'.');
+      }
+    }
 
     /* ---- requests ---- */
     amt('requests','usageOn','usage',function(v){return 'Employees can use up to <b>'+qty(v,u)+'</b> per accrual year.';},
