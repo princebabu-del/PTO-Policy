@@ -4093,6 +4093,10 @@ body[data-v="5"] :is(.ph,.ph-fill).ph-play-circle{--fig:url("data:image/svg+xml,
 body[data-v="5"] :is(.ph,.ph-fill).ph-eye{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10.0003 4.16699C5.74617 4.16699 2.95461 7.92103 2.01677 9.40601C1.90328 9.58571 1.84654 9.67556 1.81477 9.81415C1.79091 9.91824 1.79091 10.0824 1.81477 10.1865C1.84654 10.3251 1.90328 10.4149 2.01677 10.5946C2.95461 12.0796 5.74617 15.8337 10.0003 15.8337C14.2545 15.8337 17.0461 12.0796 17.9839 10.5946C18.0974 10.4149 18.1541 10.3251 18.1859 10.1865C18.2098 10.0824 18.2098 9.91824 18.1859 9.81415C18.1541 9.67556 18.0974 9.58571 17.9839 9.40601C17.0461 7.92103 14.2545 4.16699 10.0003 4.16699ZM12.5003 10.0003C12.5003 11.381 11.381 12.5003 10.0003 12.5003C8.61962 12.5003 7.50034 11.381 7.50034 10.0003C7.50034 8.61961 8.61962 7.50033 10.0003 7.50033C11.381 7.50033 12.5003 8.61961 12.5003 10.0003Z' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-eye-slash{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M8.95245 4.2436C9.29113 4.19353 9.64051 4.16667 10.0003 4.16667C14.2545 4.16667 17.0461 7.9207 17.9839 9.40569C18.0974 9.58542 18.1542 9.67528 18.1859 9.81389C18.2098 9.91799 18.2098 10.0822 18.1859 10.1863C18.1541 10.3249 18.097 10.4154 17.9827 10.5963C17.7328 10.9918 17.3518 11.5476 16.8471 12.1504M5.6036 5.59586C3.80187 6.81808 2.57871 8.51615 2.01759 9.4044C1.90357 9.58489 1.84656 9.67514 1.81478 9.81373C1.79091 9.91783 1.7909 10.082 1.81476 10.1861C1.84652 10.3247 1.90328 10.4146 2.01678 10.5943C2.95462 12.0793 5.74618 15.8333 10.0003 15.8333C11.7157 15.8333 13.1932 15.223 14.4073 14.3972M2.50035 2.5L17.5003 17.5M8.23258 8.23223C7.78017 8.68464 7.50035 9.30964 7.50035 10C7.50035 11.3807 8.61963 12.5 10.0003 12.5C10.6907 12.5 11.3157 12.2202 11.7681 11.7678' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
 body[data-v="5"] :is(.ph,.ph-fill).ph-arrow-counter-clockwise{--fig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M1.66675 8.33333C1.66675 8.33333 3.33757 6.05685 4.69494 4.69854C6.05232 3.34022 7.92808 2.5 10.0001 2.5C14.1422 2.5 17.5001 5.85786 17.5001 10C17.5001 14.1421 14.1422 17.5 10.0001 17.5C6.58084 17.5 3.69601 15.2119 2.79322 12.0833M6.66675 8.33333H1.66675V3.33333' stroke-width='1.66667' stroke-linecap='round' stroke-linejoin='round' stroke='black'/%3E%3C/svg%3E")}
+/* V1 (data-v="5") — Scenarios › Upcoming changes: hours worked counted in hours or days, picked beside the rate */
+body[data-v="5"] #v5-panels .sentence > .v5wu{display:inline-flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0}
+body[data-v="5"]:not(.v5next) #v5-panels .sentence > .v5wu{display:none!important}
+body[data-v="5"].v5next #v5-panels .sentence > [data-unitworked]{display:none!important}
 /* V1 (data-v="5") — accrual cycle without Scenarios › Pick the day in each period: "at anniversary date" as text */
 body[data-v="5"]:not(.v5addat) #v5-drawer .accstart > .pickcombo[data-pick="addAt"]{display:none!important}
 body[data-v="5"]:not(.v5addat) #v5-drawer .v5tat[data-at="spread"] > :not(:first-child):not(.v5atfixed){display:none!important}
@@ -4204,6 +4208,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-addAtOpt" aria-checked="false"><b>Pick the day in each period</b></button>
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-prorOpt" aria-checked="false"><b>Prorate leave for new hires</b></button>
     </div>
+    <div class="scsec" id="v5-nextSec" data-for="5" role="group" aria-labelledby="scNext">
+      <h3 id="scNext">Upcoming changes</h3>
+      <button type="button" class="scopt sccheck" role="checkbox" id="v5-nextOpt" aria-checked="false"><b>Show upcoming changes</b></button>
+    </div>
   </div>
   <div class="scfoot"><button type="button" class="screset">Reset demo</button></div>
 </div>
@@ -4219,6 +4227,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       if(b.closest('#v5-tenMode')) return;
       /* Accrual cycle's day picker is open too */
       if(b.closest('#v5-addAtSec')) return;
+      /* so are the upcoming changes */
+      if(b.closest('#v5-nextSec')) return;
       /* V1 and V5 (Carryover & payout) can be switched between */
       if(b.dataset.v==='5') return;
       if(b.getAttribute('aria-checked')==='true'&&b.getAttribute('role')==='radio') return;
@@ -4282,6 +4292,21 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   }
   opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
   var saved=null; try{saved=localStorage.getItem('lp-v5addat');}catch(e){}
+  apply(saved==='1');
+})();
+/* V1's upcoming changes (body.v5next) are off unless ticked: changes still being tried go behind this one checkbox.
+   So far: Based on hours worked asks whether the hours worked are counted in hours or days */
+(function(){
+  "use strict";
+  var opt=document.getElementById('v5-nextOpt');
+  function apply(on){
+    document.body.classList.toggle('v5next',on);
+    opt.setAttribute('aria-checked',on?'true':'false');
+    try{localStorage.setItem('lp-v5next',on?'1':'0');}catch(e){}
+    document.dispatchEvent(new Event('v5look'));
+  }
+  opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
+  var saved=null; try{saved=localStorage.getItem('lp-v5next');}catch(e){}
   apply(saved==='1');
 })();
 /* V1's Prorate leave for new hires is off (not asked) unless ticked */
@@ -12492,19 +12517,19 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
      Every tier starts unlimited: the admin sees one question until they say there is a limit. */
   var DEFAULTS={
     t1:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
+        per:1,every:'',everyUnit:'hours',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:0,usage:'',maxBalOn:1,maxBal:80,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'custom',resetMonth:'1',resetDay:'1',carryOn:0,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'none',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
         eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'all',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:0,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t2:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
+        per:1,every:'',everyUnit:'hours',countOt:1,countDot:1,countHoliday:1,countPto:0,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:1,usage:60,maxBalOn:1,maxBal:120,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'custom',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'max',carryMax:40,carryMaxUnit:'hours',carryExp:'months',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'reset',payout:'annual',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
         eolReset:'custom',eolResetMonth:'12',eolResetDay:'31',eolOutcome:'discard',eolCarry:'max',eolCarryMax:'',eolCarryMaxUnit:'hours',eolExp:'never',eolExpMonths:6,eolExpMonth:'',eolExpDay:'',eolNeg:'reset',eolReq:1,eolMinPayOn:0,eolMinPay:'',eolMaxPayOn:0,eolMaxPay:''},
     t3:{limited:'0',earn:'',unit:'hours',fixedAmount:'',mode:'once',timing:'payperiod',when:'start',prorate:1,prorateBasis:'day',
-        per:1,every:'',countOt:1,countDot:1,countHoliday:1,countPto:1,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
+        per:1,every:'',everyUnit:'hours',countOt:1,countDot:1,countHoliday:1,countPto:1,projLimit:0,projects:'',minWorkedOn:1,minWorked:'',minOt:1,minDot:1,minHoliday:1,minPto:0,
         usageOn:0,usage:'',maxBalOn:1,maxBal:160,minBalOn:1,minBal:'',minReqOn:0,minReq:'',reqStepOn:0,reqStep:'',
         reset:'anniversary',resetMonth:'1',resetDay:'1',carryOn:1,carryMode:'all',carryMax:40,carryMaxUnit:'hours',carryExp:'never',carryExpMonths:6,carryExpMonth:'',carryExpDay:'',
         neg:'carry',payout:'request',payoutRate:'base',payoutCustom:'18.50',maxPayOn:0,maxPay:40,minPayOn:0,minPay:8,payoutEnd:0,
@@ -12692,7 +12717,11 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
             '<input type="hidden" id="'+i('per')+'" data-f="per" value="1">'+
             '<span class="unit">Earn 1 <span data-unitword="per"></span> per</span>'+
             '<input class="num" type="number" min="0" step="1" id="'+i('every')+'" data-f="every" data-req value="'+d.every+'" aria-label="Hours worked">'+
-            '<span data-unitworked>hours worked</span></div>'+
+            '<span data-unitworked>hours worked</span>'+
+            /* Scenarios › Upcoming changes: the hours worked can be counted in hours or days */
+            '<span class="v5wu"><select class="sel" id="'+i('everyUnit')+'" data-f="everyUnit" aria-label="Worked in">'+
+              sel('everyUnit',d.everyUnit||'hours',[['hours','Hours'],['days','Days']])+
+            '</select><span class="unit">worked</span></span></div>'+
           '<p class="err" hidden>Enter amounts greater than 0.</p>'+
           '<div class="notebanner" data-sub-wrap="rate"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
             '<span data-sub="rate"></span></div>'+
@@ -13352,7 +13381,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     if(rs2){
       var per=parseFloat(get(panel,'per'))||0, ev=parseFloat(get(panel,'every'))||0;
       /* the example is always a 40-hour pay period; with days it is the same 40 hours as 5 eight-hour days */
-      var pp=unit==='days'?5:40;
+      var wu=document.body.classList.contains('v5next')?(get(panel,'everyUnit')||'hours'):unit, pp=wu==='days'?5:40;
       rs2.innerHTML=(per&&ev)?('Someone working <b>40 hours</b> in a pay period earns about <b>'+(Math.round(per*pp/ev*10)/10)+' '+words(unit)+'</b> of leave.'):'';
       /* an empty banner is just a blue box, so it hides with its text */
       rs2.parentNode.hidden=!rs2.textContent;
@@ -14459,6 +14488,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   function on(panel,f){var v=get(panel,f);return v===true||v==='1';}
   /* a limit that is switched on but left blank is not worth a line in the summary */
   function set(panel,f){var v=parseFloat(get(panel,f));return !isNaN(v)&&v>0;}
+  /* what the hours worked are counted in: the policy's unit, or with Scenarios › Upcoming changes the admin's pick */
+  function workU(panel,u){ return document.body.classList.contains('v5next')?(get(panel,'everyUnit')||'hours'):u; }
   function qty(n,u){
     var v=parseFloat(n);
     if(isNaN(v)) return '—';
@@ -14513,7 +14544,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
         : 'New employees get the <b>full amount</b> in their first year.');
     }else{
       if(set(panel,'every'))
-        add('accruals','Employees earn <b>'+qty(1,u)+'</b> for every <b>'+get(panel,'every')+' '+(u==='days'?'days':'hours')+' worked</b>.');
+        add('accruals','Employees earn <b>'+qty(1,u)+'</b> for every <b>'+get(panel,'every')+' '+(workU(panel,u)==='days'?'days':'hours')+' worked</b>.');
       else add('accruals','Employees earn leave based on <b>hours worked</b>.');
       var extra=[get(panel,'countOt')?'overtime':'',get(panel,'countDot')?'double overtime':'',
         get(panel,'countHoliday')?'paid holiday':'',get(panel,'countPto')?'paid time off':''].filter(Boolean);
@@ -15310,12 +15341,15 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     tiers().forEach(function(t){ var p=P(t.id), u=p.querySelector('[data-unlimited]'); if(u&&!limitedOn(p)) u.checked=true; });
   }
 
-  /* the rows: the type of leave of each tier, then the settings the reference tier's form has switched on */
+  /* the rows: the type of leave of each tier, then the settings any tier's form has switched on
+     (tiers can mix methods, so the rate shows for an hours-worked tier and the amount and cycle for a fixed one) */
   function cols(){
-    var r=P(ref()), u=val(r,'unit')||'hours', w=words(u), c=[];
-    function shown(f){ return shownIn(r,f); }
+    var r=P(ref()), u=val(r,'unit')||'hours', w=words(u), c=[], all=tiers();
+    function shown(f){ return all.some(function(t){ return shownIn(P(t.id),f); }); }
     c.push({f:'earnType',h:'How much leave can users take?',type:true});
-    if(shown('every')) c.push({f:'every',h:'Based on hours worked',one:'1 '+(u==='days'?'day':'hour')+' per',post:w+' worked'});
+    /* with Scenarios › Upcoming changes, the hours worked are counted in the unit picked in the form */
+    var wu=body.classList.contains('v5next')?(val(r,'everyUnit')||'hours'):u;
+    if(shown('every')) c.push({f:'every',h:'Based on hours worked',one:'1 '+(u==='days'?'day':'hour')+' per',post:words(wu)+' worked'});
     if(shown('fixedAmount')) c.push({f:'fixedAmount',h:'Fixed amount per year',post:w});
     if(shown('freq')) c.push({f:'freq',h:'Accrual cycle',opts:CYCLE,at:[{f:'onceAt',opts:ONCE,pre:'at the',when:'once'},{f:'addAt',opts:ADDAT,pre:'at',when:'spread'}]});
     if(shown('minWorked')) c.push({f:'minWorked',h:'Minimum hours worked',post:'hours'});
@@ -15365,11 +15399,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       var lock=p.dataset.tier!==r;
       p.querySelectorAll(SH).forEach(function(e){ e.disabled=lock&&!(tn&&e.getAttribute('data-f')==='earn'); });
       if(!tn) return;
-      /* hours worked and a fixed amount can't be mixed across tiers; Unlimited can sit beside either */
-      var others=all.filter(function(t){ return t.id!==p.dataset.tier&&typeSet[t.id]; }).map(function(t){ return types[t.id]; });
-      var w=others.indexOf('worked')>-1, f=others.indexOf('fixed')>-1;
-      var rw=p.querySelector('[data-f="earn"][value="worked"]'), rf=p.querySelector('[data-f="earn"][value="fixed"]');
-      if(rw) rw.disabled=f; if(rf) rf.disabled=w;
+      /* each tier picks its own method: hours worked in one tier and a fixed amount in another is fine */
+      p.querySelectorAll('[data-f="earn"]').forEach(function(e){ e.disabled=false; });
     });
   }
   window.__tiered5=function(){ return tiered(); };
@@ -15428,12 +15459,10 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       if(inp.dataset.tf==='onceAt'||inp.dataset.tf==='addAt') inp.value=inp.value||'start';
       if(window.__fitNum5) window.__fitNum5(inp);
     });
-    /* hours worked and a fixed amount can't be mixed (either can sit beside Unlimited), counting only tiers the admin has set (a pre-filled one follows the tier above); an unlimited tier has no other settings */
+    /* each tier picks its own type: Unlimited, hours worked or a fixed amount, whatever the other tiers use; an unlimited tier has no other settings */
     var types={}; list.forEach(function(t){ types[t.id]=typeOf(t.id); });
     box.querySelectorAll('select[data-tf="earnType"]').forEach(function(sl){
-      var others=list.filter(function(t){ return t.id!==sl.dataset.tier&&typeSet[t.id]; }).map(function(t){ return types[t.id]; });
-      var hasW=others.indexOf('worked')>-1, hasF=others.indexOf('fixed')>-1;
-      [].forEach.call(sl.options,function(o){ o.disabled=o.value===''||(o.value==='fixed'&&hasW)||(o.value==='worked'&&hasF); });
+      [].forEach.call(sl.options,function(o){ o.disabled=o.value===''; });
     });
     box.querySelectorAll('.v5tcell').forEach(function(cell){
       var ctl=cell.querySelector('[data-tf]'), f=ctl.dataset.tf; if(f==='earnType') return;
