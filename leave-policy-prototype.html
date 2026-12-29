@@ -3897,17 +3897,17 @@ body[data-v="5"] #v5-drawer :is(.opt,.cbline):has(> .help){align-items:start}
 body[data-v="5"] #v5-drawer :is(.opt,.cbline):has(> .help) > input{margin-top:2px}
 
 /* multi-select field: chips in pick order on one 46px line */
-body[data-v="5"] #v5-drawer .combo > .msbtn{height:46px;padding:6px 40px 6px 8px;gap:6px}
+body[data-v="5"] #v5-drawer .combo > .msbtn{height:40px;padding:0 40px 0 8px;gap:6px}
 body[data-v="5"] #v5-drawer .msbtn .mschips{flex:1;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow:hidden;contain:inline-size}
 body[data-v="5"] #v5-drawer .msbtn .mschips:empty::before{content:attr(data-phold);padding:0 6px;color:#98A2B3}
-body[data-v="5"] #v5-drawer .msbtn .mschip{flex:none;display:inline-flex;align-items:center;gap:2px;box-sizing:border-box;height:30px;padding:0 4px 0 10px;
+body[data-v="5"] #v5-drawer .msbtn .mschip{flex:none;display:inline-flex;align-items:center;gap:2px;box-sizing:border-box;height:24px;padding:0 4px 0 10px;
   border:1px solid #EAECF0;border-radius:6px;background:#F9FAFB;font-size:14px;font-weight:500;line-height:20px;color:#344054;white-space:nowrap}
 body[data-v="5"] #v5-drawer .msbtn .mschip[hidden]{display:none}
-body[data-v="5"] #v5-drawer .msbtn .mschip .x{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:4px;
+body[data-v="5"] #v5-drawer .msbtn .mschip .x{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:4px;
   background:none;color:#98A2B3;cursor:pointer}
 body[data-v="5"] #v5-drawer .msbtn .mschip .x:hover{background:#EAECF0;color:#344054}
 body[data-v="5"] #v5-drawer .msbtn .mschip .x svg{display:block}
-body[data-v="5"] #v5-drawer .msbtn .msmore{flex:none;display:inline-flex;align-items:center;box-sizing:border-box;height:30px;padding:0 8px;border-radius:6px;
+body[data-v="5"] #v5-drawer .msbtn .msmore{flex:none;display:inline-flex;align-items:center;box-sizing:border-box;height:24px;padding:0 8px;border-radius:6px;
   background:#F2F4F7;font-size:14px;font-weight:500;line-height:20px;color:#344054;white-space:nowrap}
 body[data-v="5"] #v5-drawer .msbtn .msmore[hidden]{display:none}
 /* ==== V2 buttons, per reference/button (Button.tsx, IconButton.tsx, button.css) ====
@@ -4100,15 +4100,13 @@ body[data-v="5"].v5next #v5-panels .sentence > [data-unitworked]{display:none!im
 /* Weekly Hours Limit — its groups sit under the limit line, each led by a small heading */
 body[data-v="5"] #v5-panels .setting[data-add="weekHrs"] > .ctl{row-gap:24px}
 body[data-v="5"] #v5-panels .setting[data-add="minWorked"] > .ctl{row-gap:12px}
-/* the hours that count, side by side: 24px apart, wrapping when they run out of room */
-body[data-v="5"] #v5-panels .v5hrsrow{display:flex;flex-wrap:wrap;gap:12px 24px}
 body[data-v="5"] #v5-panels .v5wkgrp{display:grid;row-gap:12px}
 body[data-v="5"] #v5-panels .v5wk .v5catlbl{font-weight:500}
-/* a label over a checkbox group sits 12px above it (a dropdown keeps the field's 8px) */
-body[data-v="5"] #v5-panels .v5wk:has(> .v5hrsrow){gap:12px}
 body[data-v="5"] #v5-panels .v5wk .pickcombo{width:320px}
+/* the Notify … via sentence's fields keep the base 200px, as the accrual sentences' do; the limit dropdown is a 320px setting field */
+body[data-v="5"] #v5-panels .setting[data-add="weekHrs"] > .ctl > .cbrow > :is(.pickcombo,.mscombo){width:200px}
 body[data-v="5"] #v5-panels .v5wk .mscombo{width:320px;max-width:100%}
-body[data-v="5"] #v5-panels .setting[data-add="weekHrs"] .cbrow > .mscombo{width:240px}
+
 body[data-v="5"] #v5-panels .notebanner.v5warnnote{background:#FFFAEB;border-color:#FEDF89;max-width:62ch}
 body[data-v="5"] #v5-panels .notebanner.v5warnnote .ph-fill{color:#DC6803}
 /* V1 (data-v="5") — accrual cycle without Scenarios › Pick the day in each period: "at anniversary date" as text */
@@ -12835,16 +12833,19 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     /* which hours count as worked is its own decision, so it gets its own setting */
     H+=row('Which hours count toward earning leave?','',
       '<div class="opts">'+
-        /* one row: regular hours always count; overtime and double overtime are the admin's call */
-        '<div class="v5hrsrow">'+'<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
-        '<label class="opt"><input type="checkbox" id="'+i('countOt')+'" data-f="countOt"'+ck(d.countOt)+'><span class="lbl">Overtime</span></label>'+
-        '<label class="opt"><input type="checkbox" id="'+i('countDot')+'" data-f="countDot"'+ck(d.countDot)+'><span class="lbl">Double overtime</span></label>'+
+        /* clock-in hours always count, and under them: regular hours always; overtime and double overtime are the admin's call */
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours</span></label>'+
+        '<div class="nestopt">'+
+          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('countOt')+'" data-f="countOt"'+ck(d.countOt)+'><span class="lbl">Overtime</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('countDot')+'" data-f="countDot"'+ck(d.countDot)+'><span class="lbl">Double overtime</span></label>'+
+          /* clock-in hours are the only ones tied to a project, so the limit sits with them */
+          '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
+            '<span class="lbl">Limit to specific projects</span></label>'+
+          '<div data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
+        '</div>'+
         '<label class="opt"><input type="checkbox" id="'+i('countHoliday')+'" data-f="countHoliday"'+ck(d.countHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('countPto')+'" data-f="countPto"'+ck(d.countPto)+'><span class="lbl">Paid time off</span></label>'+
-        '</div>'+
-        '<label class="opt"><input type="checkbox" id="'+i('projLimit')+'" data-f="projLimit"'+ck(d.projLimit)+'>'+
-          '<span class="lbl">Limit to specific projects</span></label>'+
-        '<div class="nestopt" data-when="projLimit">'+multi('projects',d.projects,PROJECTS,'Select projects')+'</div>'+
       '</div>',' data-when="worked" data-q="countHours" data-kinds="std"');
 
     /* added on demand; it sits below which hours count, as both are about hours worked, and asks the same of its own minimum */
@@ -12852,12 +12853,14 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       addedAmount('minWorkedOn','minWorked','1','hours per pay period','','Minimum hours worked per pay period')+
       /* which hours count toward the minimum: the same nested group, kept separately */
       '<div class="opts minhrs">'+
-        '<div class="v5hrsrow">'+'<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
-        '<label class="opt"><input type="checkbox" id="'+i('minOt')+'" data-f="minOt"'+ck(d.minOt)+'><span class="lbl">Overtime</span></label>'+
-        '<label class="opt"><input type="checkbox" id="'+i('minDot')+'" data-f="minDot"'+ck(d.minDot)+'><span class="lbl">Double overtime</span></label>'+
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours</span></label>'+
+        '<div class="nestopt">'+
+          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('minOt')+'" data-f="minOt"'+ck(d.minOt)+'><span class="lbl">Overtime</span></label>'+
+          '<label class="opt"><input type="checkbox" id="'+i('minDot')+'" data-f="minDot"'+ck(d.minDot)+'><span class="lbl">Double overtime</span></label>'+
+        '</div>'+
         '<label class="opt"><input type="checkbox" id="'+i('minHoliday')+'" data-f="minHoliday"'+ck(d.minHoliday)+'><span class="lbl">Paid holiday</span></label>'+
         '<label class="opt"><input type="checkbox" id="'+i('minPto')+'" data-f="minPto"'+ck(d.minPto)+'><span class="lbl">Paid time off</span></label>'+
-        '</div>'+
       '</div>'+
       /* only hourly users log time, so the minimum can only hold them back */
       '<div class="notebanner" role="note"><i class="ph-fill ph-info" aria-hidden="true"></i>'+
@@ -12931,14 +12934,15 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       '<p class="err" hidden>Enter between 0.25 and 80 hours.</p>'+
       /* which hours count toward the limit: the same group Minimum Hours Worked shows under its field */
       '<div class="opts minhrs">'+
-        '<div class="v5hrsrow">'+
         '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">This policy</span></label>'+
-        /* the same flat list as Minimum Hours Worked: regular hours always count; overtime and double overtime are the admin's call */
-        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
-        wcb('wkOt','Overtime')+wcb('wkDot','Double overtime')+
+        /* the same nested group as Minimum Hours Worked: regular hours always count; overtime and double overtime are the admin's call */
+        '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Clock-in hours</span></label>'+
+        '<div class="nestopt">'+
+          '<label class="opt"><input type="checkbox" checked disabled><span class="lbl">Regular hours</span></label>'+
+          wcb('wkOt','Overtime')+wcb('wkDot','Double overtime')+
+        '</div>'+
         wcb('wkHoliday','Paid holiday')+
         wcb('wkOther','Other paid leave policies')+
-        '</div>'+
         '<div class="nestopt" data-when="wkOther">'+multi('wkOtherCats',d.wkOtherCats,[
           ['vac','Vacation'],['sick','Sick Leave'],['loa','Paid Leave of Absence (LOA)'],['ber','Bereavement'],
           ['az','Sick Leave(AZ)'],['co','Sick Leave(CO)']],'Select leave categories')+'</div>'+
@@ -12952,7 +12956,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
         '<div class="notebanner v5warnnote" data-when="weekSickBlock" role="note"><i class="ph-fill ph-warning" aria-hidden="true"></i>'+
           '<span>Blocking sick requests can stop employees recording a protected absence under state sick leave laws (e.g. Colorado HFWA). Consider Allow and alert, or check with your employment counsel.</span></div>'+
       '</div>'+
-      /* who is notified and how, as one sentence: the accrual sentences' row (.cbrow) with the Projects multi-select in it */
+      /* who is notified and how, as one sentence: the accrual sentences' row (.cbrow) with the editor's multi-select (multi, no search) */
       '<div class="cbrow">'+
         '<span class="unit">Notify</span>'+
         multi('wkWho',d.wkWho===undefined?'appr':d.wkWho,[['appr','Approvers'],['pay','Payroll admins'],['emp','Employee']],'Notify',true)+
@@ -14410,6 +14414,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   function refit(){ requestAnimationFrame(function(){ panels.querySelectorAll('.mscombo').forEach(paint); }); }
   panels.addEventListener('change',function(e){ if(!e.target.closest('.mscombo')) refit(); });
   window.addEventListener('resize',refit);
+  /* a row added from Additional Options was hidden when its chips were drawn, so they are fitted once it shows */
+  panels.addEventListener('click',function(e){ if(e.target.closest('[data-addopt]')) refit(); });
 })();
 
 /* ---- the month-and-day calendar: the date repeats every year, so no year is asked for ---- */
@@ -14615,12 +14621,12 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       var extra=[get(panel,'countOt')?'overtime':'',get(panel,'countDot')?'double overtime':'',
         get(panel,'countHoliday')?'paid holiday':'',get(panel,'countPto')?'paid time off':''].filter(Boolean);
       /* "A, B and C" */
-      var all=['Regular hours'].concat(extra);
+      var all=['Clock-in hours'].concat(extra);
       add('accruals','<b>'+(all.length>1?all.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+all[all.length-1]:all[0])+'</b> count as hours worked.');
       if(on(panel,'projLimit')){
         var jobs=String(get(panel,'projects')||'').split(',').filter(Boolean).length;
-        if(jobs) add('accruals','Only hours on <b>'+jobs+(jobs===1?' project':' projects')+'</b> count.');
-        else todo('accruals','Select the projects whose hours count.');
+        if(jobs) add('accruals','Only clock-in hours on <b>'+jobs+(jobs===1?' project':' projects')+'</b> count.');
+        else todo('accruals','Select the projects whose clock-in hours count.');
       }
     }
 
@@ -14660,7 +14666,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       'Enter the minimum hours worked.');
     /* what counts toward that minimum, said as the hours-worked line is */
     if(on(panel,'minWorkedOn')&&set(panel,'minWorked')){
-      var minAll=['Regular hours'].concat([get(panel,'minOt')?'overtime':'',get(panel,'minDot')?'double overtime':'',
+      var minAll=['Clock-in hours'].concat([get(panel,'minOt')?'overtime':'',get(panel,'minDot')?'double overtime':'',
         get(panel,'minHoliday')?'paid holiday':'',get(panel,'minPto')?'paid time off':''].filter(Boolean));
       add('accruals','<b>'+(minAll.length>1?minAll.slice(0,-1).join('</b>, <b>')+'</b> and <b>'+minAll[minAll.length-1]:minAll[0])+'</b> count toward the minimum.');
     }
