@@ -3887,7 +3887,7 @@ body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):indeterminat
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):is(:checked,:indeterminate):hover:not(:disabled),
 body[data-v="5"] #v5-drawer label:hover > input[type=checkbox]:not([role=switch]):is(:checked,:indeterminate):not(:disabled){border-color:#155EEF;background-color:#155EEF}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled{border-color:#D0D5DD;background-color:#F2F4F7;cursor:not-allowed}
-body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23D0D5DD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):disabled:checked{background-color:#D0D5DD;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.7 3.5 5.5 9.8 2.3 6.6' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body[data-v="5"] #v5-drawer input[type=checkbox]:not([role=switch]):focus-visible{outline:2px solid #2970FF;outline-offset:2px}
 /* box and label sit centred on each other; with a description under the label, the box lines up with the label's line instead */
 body[data-v="5"] #v5-drawer :is(.opt,.cbline){align-items:center}
@@ -4219,6 +4219,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       <h3 id="scAddAt">Accruals</h3>
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-addAtOpt" aria-checked="false"><b>Pick the day in each period</b></button>
       <button type="button" class="scopt sccheck" role="checkbox" id="v5-prorOpt" aria-checked="false"><b>Prorate leave for new hires</b></button>
+      <button type="button" class="scopt sccheck" role="checkbox" id="v5-wkOpt" aria-checked="false"><b>Weekly hours limit</b></button>
     </div>
     <div class="scsec" id="v5-nextSec" data-for="5" role="group" aria-labelledby="scNext">
       <h3 id="scNext">Upcoming changes</h3>
@@ -4232,13 +4233,13 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
    saved choices are dropped before the scenarios read them, and once the page is up every option that isn't selected is disabled */
 (function(){
   "use strict";
-  try{ ['lp-version6','lp-v5look','lp-v5prob','lp-v5elig','lp-v5vacview'].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+  try{ ['lp-version6','lp-v5look','lp-v5prob','lp-v5elig','lp-v5vacview','lp-v5wkhrs'].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
   document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('#scPanel .scopt').forEach(function(b){
       /* Tenure (Tabs or Table) is open */
       if(b.closest('#v5-tenMode')) return;
       /* Accrual cycle's day picker is open too */
-      if(b.closest('#v5-addAtSec')) return;
+      if(b.closest('#v5-addAtSec')&&b.id!=='v5-wkOpt') return;
       /* so are the upcoming changes */
       if(b.closest('#v5-nextSec')) return;
       /* V1 and V5 (Carryover & payout) can be switched between */
@@ -4319,6 +4320,20 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
   }
   opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
   var saved=null; try{saved=localStorage.getItem('lp-v5next');}catch(e){}
+  apply(saved==='1');
+})();
+/* V1's Weekly Hours Limit (Accruals › Additional Options) is off (not offered) unless ticked */
+(function(){
+  "use strict";
+  var opt=document.getElementById('v5-wkOpt');
+  function apply(on){
+    document.body.classList.toggle('v5wkhrs',on);
+    opt.setAttribute('aria-checked',on?'true':'false');
+    try{localStorage.setItem('lp-v5wkhrs',on?'1':'0');}catch(e){}
+    document.dispatchEvent(new Event('v5look'));
+  }
+  opt.addEventListener('click',function(){ if(document.body.dataset.v==='5') apply(opt.getAttribute('aria-checked')!=='true'); });
+  var saved=null; try{saved=localStorage.getItem('lp-v5wkhrs');}catch(e){}
   apply(saved==='1');
 })();
 /* V1's Prorate leave for new hires is off (not asked) unless ticked */
@@ -13374,7 +13389,8 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     var payoutOn=limited&&get(panel,'payout')!=='none';
     var relevant={shiftOnly:limited,minWorked:worked||spread,usage:limited,minBal:limited,maxBal:worked,minReq:limited,reqStep:limited,
                   maxPay:payoutOn,minPay:payoutOn,eolMinPay:eolPay,eolMaxPay:eolPay,
-                  weekHrs:limited};
+                  /* Scenarios › Accruals › Weekly hours limit */
+                  weekHrs:limited&&document.body.classList.contains('v5wkhrs')};
     panel.querySelectorAll('[data-add]').forEach(function(r){
       var key=r.getAttribute('data-add'), kOk=kindOk(r), ok=!!relevant[key]&&kOk;
       if(!ok) r.removeAttribute('data-added');
@@ -13386,7 +13402,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
       if(flag) flag.value=r.hidden?'0':'1';
       var choice=panel.querySelector('[data-addopt="'+key+'"]');
       if(choice){
-        choice.hidden=r.hasAttribute('data-added')||!kOk;
+        choice.hidden=r.hasAttribute('data-added')||!kOk||(key==='weekHrs'&&!document.body.classList.contains('v5wkhrs'));
         choice.disabled=!ok;
         if(ok) choice.removeAttribute('data-tip');
         else choice.setAttribute('data-tip',WHY[key]||'');
@@ -14680,7 +14696,7 @@ body[data-v="5"] .addmenu button{box-sizing:border-box;min-height:40px;padding-t
     amt('accruals','maxBalOn','maxBal',function(v){return 'Balances are capped at <b>'+qty(v,u)+'</b>; earning pauses until some is used.';},
       'Enter the maximum accrual.');
     /* Weekly hours limit */
-    if(on(panel,'weekHrsOn')){
+    if(document.body.classList.contains('v5wkhrs')&&on(panel,'weekHrsOn')){
       var wkShift=get(panel,'weekBasis')==='shift', wkH=parseFloat(get(panel,'weekHrs'));
       if(!wkShift&&!(wkH>0&&wkH<=80)) todo('accruals','Enter the weekly hours limit.');
       else{
